@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />
+  <Project Path="DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
+  <Project Path="DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />
+</Solution>

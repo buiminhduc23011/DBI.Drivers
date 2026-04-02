@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>DBI.Drivers.Delta.PLC</PackageId>
+    <Version>1.1.1</Version>
+    <Authors>DBI Team</Authors>
+    <Company>DBI</Company>
+    <Description>Delta PLC driver library supporting Modbus TCP, ASCII, and RTU protocols. Bridges Delta DVP/AS series PLCs to industrial automation systems.</Description>
+    <PackageTags>Delta;PLC;Modbus;TCP;RTU;ASCII;DVP;AS;Industrial</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/buiminhduc23011/DBI.Drivers/tree/main/DBI.Drivers.Delta.PLC</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/buiminhduc23011/DBI.Drivers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="9.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DBI.Drivers.Modbus\DBI.Drivers.Modbus.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" Condition="Exists('README.md')" />
+  </ItemGroup>
+
+</Project>
