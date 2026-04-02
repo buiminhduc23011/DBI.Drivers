@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>DBI.Drivers.Delta.PLC</PackageId>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Authors>DBI Team</Authors>
     <Company>DBI</Company>
     <Description>Delta PLC driver library supporting Modbus TCP, ASCII, and RTU protocols. Bridges Delta DVP/AS series PLCs to industrial automation systems.</Description>
