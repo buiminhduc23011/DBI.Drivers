@@ -131,9 +131,21 @@ namespace DBI.Drivers.Modbus.TCP
                     throw new ModbusInvalidResponseException(
                         $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
+                // PLC exception codes are protocol-valid MBAP frames — do NOT close session (soft / ADR-001).
+                byte respFunc = response[7];
+                if ((respFunc & 0x80) != 0)
+                {
+                    byte errorCode = response.Length > 8 ? response[8] : (byte)0xFF;
+                    throw new ModbusCommunicationException(
+                        $"PLC exception (function=0x{respFunc & 0x7F:X2}, error code={errorCode})");
+                }
+
                 int byteCount = response[8];
                 if (response.Length < 9 + byteCount)
                     throw new ModbusInvalidResponseException($"Response length không khớp ByteCount ({byteCount})");
+                if (byteCount < expectedCount * 2)
+                    throw new ModbusInvalidResponseException(
+                        $"ByteCount {byteCount} too small for {expectedCount} registers");
 
                 ushort[] values = new ushort[expectedCount];
                 for (int i = 0; i < expectedCount; i++)
@@ -159,9 +171,21 @@ namespace DBI.Drivers.Modbus.TCP
                     throw new ModbusInvalidResponseException(
                         $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
+                // PLC exception codes are protocol-valid MBAP frames — do NOT close session (soft / ADR-001).
+                byte respFunc = response[7];
+                if ((respFunc & 0x80) != 0)
+                {
+                    byte errorCode = response.Length > 8 ? response[8] : (byte)0xFF;
+                    throw new ModbusCommunicationException(
+                        $"PLC exception (function=0x{respFunc & 0x7F:X2}, error code={errorCode})");
+                }
+
                 int byteCount = response[8];
                 if (response.Length < 9 + byteCount)
                     throw new ModbusInvalidResponseException($"Response length không khớp ByteCount ({byteCount})");
+                if (byteCount * 8 < expectedCount)
+                    throw new ModbusInvalidResponseException(
+                        $"ByteCount {byteCount} too small for {expectedCount} coils");
 
                 bool[] values = new bool[expectedCount];
                 for (int i = 0; i < expectedCount; i++)
@@ -181,6 +205,11 @@ namespace DBI.Drivers.Modbus.TCP
             {
                 if (response.Length < 8)
                     throw new ModbusInvalidResponseException("Write response quá ngắn");
+
+                ushort respTransId = (ushort)((response[0] << 8) | response[1]);
+                if (respTransId != _messageBuilder.LastTransactionId)
+                    throw new ModbusInvalidResponseException(
+                        $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
                 byte respUnit = response[6];
                 byte respFunc = response[7];
