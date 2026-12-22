@@ -55,7 +55,7 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
     Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected) =>
         _options.Frame == McFrame.Binary1E
             ? Mc1E.RoundTripAsync(io, request, expected)
-            : McBinary.RoundTripAsync(io, request, expected);
+            : McBinary.RoundTripAsync(io, request, expected, _options.Frame == McFrame.Binary4E);
 
     byte[] Batch(McDevice device, bool bits, int count, ushort[]? values)
     {
@@ -89,7 +89,7 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         var request = McBinary.Request(_options, 0x0403, 0, payload);
         return _session.ExchangeAsync(false, async io =>
         {
-            byte[] bytes = await McBinary.RoundTripAsync(io, request, n * 2 + m * 4).ConfigureAwait(false);
+            byte[] bytes = await RoundTripAsync(io, request, n * 2 + m * 4).ConfigureAwait(false);
             var result = new McRandomResult(new ushort[n], new uint[m]);
             for (int i = 0; i < n; i++) result.Words[i] = McBinary.Get16(bytes, i * 2);
             for (int i = 0; i < m; i++) result.DoubleWords[i] = BinaryPrimitives.ReadUInt32LittleEndian(bytes.AsSpan(n * 2 + i * 4));

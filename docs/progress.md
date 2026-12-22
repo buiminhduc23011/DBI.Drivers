@@ -30,3 +30,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `Mc1E.cs`, `MitsubishiProfile.cs`, `Fx3uTests` v? `Fx3uContract`. X/Y b?t ph?n, relay c?n 16, l?nh 00?03, l?i 5B v? ki?m tra ??m 256 ?i?m.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Fx3u|FullyQualifiedName~McProtocolTests"` ??t 33 / 0 / 0. Ch? ?p d?ng ENET-ADP. Ti?p theo l? Q/L v? iQ-R.
+
+
+### Q/L/iQ-R v?i module Ethernet
+
+- `ModularMcTests`, `McBinary.cs` v? `MitsubishiProfile.cs`. Ki?m tra b?ng ??a ch? t?ng model, serial 4E, reserved, x?c nh?n ghi v? t? ch?i c?p frame sai.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModularMcTests` ban ??u 10 / 3 / 0. ?? s?a byte order c?a subcommand 0001H ? vector test th?nh 01 00 theo ?8.2, sau ?? 13 / 0 / 0. Ch?a x?c minh c?ng t?ch h?p. Ti?p theo l? UDP v? ASCII ch?n l?c.

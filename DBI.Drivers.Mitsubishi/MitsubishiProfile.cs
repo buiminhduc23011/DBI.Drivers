@@ -27,6 +27,20 @@ internal sealed class MitsubishiProfile
         new("R", (byte)'R', 10, 32768, false, true)
     ];
 
+    // Q/L compatible commands, default allocations without optional SRAM. No automatic file block switching.
+    static MitsubishiArea[] Modular(int io, int m, int d, int zr) =>
+    [
+        new("D", 0xA8, 10, d, false, true),
+        new("M", 0x90, 10, m, true, true),
+        new("X", 0x9C, 16, io, true, false),
+        new("Y", 0x9D, 16, io, true, true),
+        new("W", 0xB4, 16, 8192, false, true),
+        new("B", 0xA0, 16, 8192, true, true),
+        new("R", 0xAF, 10, zr > 0 ? 32768 : 0, false, true),
+        new("ZR", 0xB0, 16, zr, false, true),
+        new("L", 0x92, 10, 8192, true, true)
+    ];
+
     readonly Dictionary<string, MitsubishiArea> _areas;
     internal bool OneE { get; }
     internal IReadOnlyCollection<MitsubishiArea> Areas => _areas.Values;
@@ -39,6 +53,9 @@ internal sealed class MitsubishiProfile
         {
             MitsubishiModel.Fx5U => Fx5U,
             MitsubishiModel.Fx3UEnetAdp => Fx3U,
+            MitsubishiModel.Q03UdvCpuQj71E71 => Modular(8192, 9216, 13312, 98304),
+            MitsubishiModel.L02CpuLj71E71 => Modular(8192, 8192, 12288, 65536),
+            MitsubishiModel.R04CpuRj71En71 => Modular(12288, 12288, 18432, 0),
             _ => throw new ArgumentOutOfRangeException(nameof(options.Model))
         };
         _areas = areas.ToDictionary(x => x.Name, StringComparer.Ordinal);

@@ -15,3 +15,12 @@ Tra cứu ngày 22-12-2026. Số trang dưới đây là số in trên trang. C�
 - [KEYENCE KV Series, danh mục manual](https://www.keyence.com/support/user/controls/plc/manual/building/). Cần đối chiếu manual CPU và giao tiếp trước khi dùng ánh xạ relay hoặc MC.
 - [OPC 10000-4 v1.05.07, Services](https://reference.opcfoundation.org/specs/OPC-10000-4/5.9.3), §5.9 Browse/BrowseNext và [UA-.NETStandard](https://github.com/OPCFoundation/UA-.NETStandard). Phải thu hồi continuation point khi dừng.
 - [Sharp7](https://github.com/fbarresi/Sharp7/blob/master/LICENSE) 1.1.84, [System.IO.Ports](https://www.nuget.org/packages/System.IO.Ports/9.0.8) 9.0.8, MIT. Theo nuspec tại nuget.org, Microsoft.NET.Test.Sdk 17.14.1 MIT, xUnit 2.9.3 và runner VS 3.1.5 Apache-2.0 chỉ dùng cho test.
+
+
+### Profile module Ethernet Q, L v? iQ-R
+
+Tra 22-12-2026, b?ng Specifications c?a h?ng, trang HTML kh?ng ghi revision. L?y s? ?i?m thi?t b?, kh?ng l?y s? ch?n I/O v?t l? l?m s? ?i?m X/Y. Gi? nguy?n ph?n b? m?c ??nh v? kh?ng g?n SRAM m? r?ng.
+
+- [Q03UDVCPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDVCPU_Q03UDVCPU_3827&lang=2&category=ex&id=spec) v? [L02CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L02CPU_7&lang=2&category=ex&id=spec), Number of I/O device points, No. of device points, File register.
+- [R04CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnCPU_R04CPU_3322&lang=2&category=ex&id=spec), Number of user device points v? Number of file register points. [CPU Module User?s Manual SH-082488ENG-F](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh082488eng/sh082488engf.pdf), b?ng Input, Output.
+- SH-080008-AB tr. 21, 42?43, 48, 61, 68?69, 87?96, module QJ71E71-100, LJ71E71-100, RJ71EN71. 4E c? serial little-endian v? 2 byte d? ph?ng b?ng 0. Ch? d?ng c?c l?nh con t??ng th?ch Q/L tr?n iQ-R. R decimal theo block hi?n t?i, ZR hex tr?n wire. Kh?ng d?ng file register theo t?ng program.

@@ -61,3 +61,16 @@ Bool trên vùng bit dùng 0401/1401 subcommand 0001. Kiểu word trên vùng bi
 | B, W, L, ZR | t? ch?i | ch?a c? trong profile n?y |
 
 L?nh 00/02 ??c t?i ?a 256 bit (??m 00) v? ghi 160 bit. 01/03 cho ph?p ??c 32 word, ghi 10 word tr?n relay, ??c/ghi 64 word tr?n D/R. Timer 10 ? 250 ms. M? 5B c? hai byte b? sung, gi? g?p m? ph? nh? 0x5B12. Kh?ng k?ch ho?t 0403, remote control hay v?ng ??c bi?t. Ki?m tra b?ng `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fx3u`.
+
+
+## C?c CPU module r?i
+
+D?ng `Model` trong b?ng v? `Frame = McFrame.Binary3E` ho?c `McFrame.Binary4E`. C?ng TCP tr?n module r?i, route tr?c ti?p v? timer 10. Ch?n 3E m?c ??nh. C?c c?t l? **s? ?i?m** t?nh t? 0 theo [b?ng h?ng](../protocol-sources.md). R block hi?n t?i, ZR theo ??a ch? tuy?n t?nh h? 16. M? X/Y/B/W d?ng h? 16, D/M/L/R h? 10. ??n v? v? quy?n nh? FX5U, ZR l? word ??c ghi khi ???c c?p ph?t.
+
+| Model | CPU v? module | X/Y | M | D | B/L/W | R | ZR |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q03UdvCpuQj71E71 | Q03UDVCPU + QJ71E71-100 | 8192 | 9216 | 13312 | 8192 | 32768 | 98304 |
+| L02CpuLj71E71 | L02CPU + LJ71E71-100 | 8192 | 8192 | 12288 | 8192 | 32768 | 65536 |
+| R04CpuRj71En71 | R04CPU + RJ71EN71 | 12288 | 12288 | 18432 | 8192 | 0 | 0 |
+
+?? ki?m th? m? ph?ng 0401/1401 v?i `ModularMcTests`. 4E ki?m c? serial v? d? ph?ng. H?n m?c ??nh th?n tr?ng 960 word, 3584 bit. D?ng c?u h?nh thu h?p khi c?n. Ch?a tri?n khai extension, ??a ch? d?i ho?c t? ??i block, kh?ng coi c?ng built-in l? module r?i.

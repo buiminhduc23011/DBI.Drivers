@@ -21,7 +21,7 @@ public sealed record McLimits(int Words = 960, int Bits = 3584, int RandomPoints
     }
 }
 
-public enum McFrame { Binary3E, Binary1E }
+public enum McFrame { Binary3E, Binary1E, Binary4E }
 
 public sealed record McOptions(PlcConnectionOptions Connection)
 {

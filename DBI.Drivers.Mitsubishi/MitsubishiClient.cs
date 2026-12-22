@@ -16,12 +16,17 @@ public sealed class MitsubishiClient : RegisterClient
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(options.Limits);
         _profile = new(options);
-        if (options.Limits.Bits > 3584) throw new ArgumentOutOfRangeException(nameof(options.Limits));
+        var frame = options.Frame ?? (_profile.OneE ? McFrame.Binary1E : McFrame.Binary3E);
+        if ((frame == McFrame.Binary1E) != _profile.OneE ||
+            options.Model == MitsubishiModel.Fx5U && frame != McFrame.Binary3E)
+            throw new ArgumentException("Frame is unavailable on this profile.");
+        if (options.Model == MitsubishiModel.Fx5U && options.Limits.Bits > 3584)
+            throw new ArgumentOutOfRangeException(nameof(options.Limits));
         _mc = new(new McOptions(options.Connection)
         {
             Limits = options.Limits,
-            Frame = _profile.OneE ? McFrame.Binary1E : McFrame.Binary3E,
-            MonitoringTimer = _profile.OneE ? (ushort)10 : (ushort)0
+            Frame = frame,
+            MonitoringTimer = options.Model == MitsubishiModel.Fx5U ? (ushort)0 : (ushort)10
         }, services);
     }
 

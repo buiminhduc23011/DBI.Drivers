@@ -49,11 +49,27 @@ internal static class McBinary
         return frame;
     }
 
-    internal static async Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected)
+    internal static async Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected, bool fourE)
     {
-        await io.SendAsync(request).ConfigureAwait(false);
         byte[] header = new byte[11];
-        await io.ReadExactlyAsync(header).ConfigureAwait(false);
+        if (fourE)
+        {
+            // The remainder starting at the network byte is identical to the 3E envelope.
+            ushort serial = unchecked((ushort)io.RequestId);
+            byte[] frame = [0x54, 0, (byte)serial, (byte)(serial >> 8), 0, 0, .. request.AsSpan(2)];
+            await io.SendAsync(frame).ConfigureAwait(false);
+            var prefix = new byte[6];
+            await io.ReadExactlyAsync(prefix).ConfigureAwait(false);
+            if (Get16(prefix, 0) != 0xd4 || Get16(prefix, 2) != serial || Get16(prefix, 4) != 0)
+                throw PlcException.Frame("Invalid MC 4E serial or reserved bytes.");
+            header[0] = 0xd0;
+            await io.ReadExactlyAsync(header.AsMemory(2)).ConfigureAwait(false);
+        }
+        else
+        {
+            await io.SendAsync(request).ConfigureAwait(false);
+            await io.ReadExactlyAsync(header).ConfigureAwait(false);
+        }
         if (header[0] != 0xd0 || header[1] != 0 || !header.AsSpan(2, 5).SequenceEqual(request.AsSpan(2, 5)))
             throw PlcException.Frame("Wrong MC response subheader or route.");
         int length = Get16(header, 7);
