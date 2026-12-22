@@ -26,6 +26,11 @@ public interface IModbusProfile
     ModbusPoint Resolve(PlcTagRequest tag, int units, bool write);
 }
 
+internal interface IModbusTransportProfile
+{
+    void ValidateTransport(byte unit, ModbusSerialMode? mode);
+}
+
 public sealed class ModbusPduProfile(WordOrder wordOrder) : IModbusProfile
 {
     public WordOrder WordOrder { get; } = wordOrder;

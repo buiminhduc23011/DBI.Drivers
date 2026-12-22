@@ -22,6 +22,7 @@ public sealed class ModbusSerialClient : ModbusProfileClient
         if (unitId is 0 or > 247) throw new ArgumentOutOfRangeException(nameof(unitId));
         if (baudRate is < 300 or > 12000000) throw new ArgumentOutOfRangeException(nameof(baudRate));
         if (!Enum.IsDefined(mode)) throw new ArgumentOutOfRangeException(nameof(mode));
+        (profile as IModbusTransportProfile)?.ValidateTransport(unitId, mode);
         _mode = mode;
         // Serial Line V1.02 §2.5.1.1. Round up to whole milliseconds for Task.Delay.
         if (mode == ModbusSerialMode.Rtu)

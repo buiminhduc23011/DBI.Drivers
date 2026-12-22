@@ -158,3 +158,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `PanasonicAddress`, `MewtocolFrame`, `MewtocolClient` và `samples/PanasonicLoopback`. Sáu profile CPU, hai header, tham chiếu trực tiếp X0 và giới hạn 507/509. RC/WC kiểm tra RF sang R10 và ranh giới 8 điểm.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Mewtocol` đạt 47 / 0 / 0. `dotnet run --project samples/PanasonicLoopback -c Release` trả 12345678h, true và false. Chưa xác minh địa chỉ đặc biệt và COM thật. Tiếp theo là profile Modbus Inovance.
+
+### Inovance H3U, H5U và AM
+
+- `InovanceModbusProfile`, kiểm tra mode của adapter, `InovanceTests` và `samples/InovanceLoopback`. Đã kiểm tra %QX theo byte, khoảng trống M, C205..208, trần, quyền và thứ tự word. Không tạo thêm master.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Inovance|FullyQualifiedName~ModbusSerial|FullyQualifiedName~ModbusProfile"` ban đầu 71 / 1 / 0 do peer chờ D7999 trước nhóm D8000 mà caller yêu cầu trước. Đã chỉnh peer và thêm ca Y1777, đạt 73 / 0 / 0. `dotnet run --project samples/InovanceLoopback -c Release` đọc lại -123456 và true trên bốn profile. AM600 cần so firmware với tài liệu. Tiếp theo Schneider.

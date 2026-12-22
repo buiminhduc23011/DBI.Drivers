@@ -31,3 +31,5 @@ var reply = await serial.ReadAsync<ushort>(new("d", "HR4096", PlcDataType.UInt16
 Test `ModbusRtuContract`, `ModbusAsciiContract` và `ModbusSerialTests` dùng stream giả qua loopback, không mở COM. Cần FAT kiểm tra timing thực và adapter serial.
 
 Profile có thể hạ trần số điểm bằng `IModbusProfile.Limits`. [DeltaModbusProfile](delta.plc.md) có mapping riêng theo CPU EH, AS và AH. Không tự chuyển giữa các dòng.
+
+Xem [profile Inovance H3U, H5U và AM](inovance.md) trong cùng DLL. Profile kiểm tra địa chỉ và quyền truy cập trước khi gọi adapter.

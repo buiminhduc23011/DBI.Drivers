@@ -9,7 +9,8 @@ public sealed class ModbusTcpClient : ModbusProfileClient
 {
     public ModbusTcpClient(PlcConnectionOptions connection, byte unitId, IModbusProfile profile,
         PlcSessionServices? services = null)
-        : base(connection, unitId, profile, services) { }
+        : base(connection, unitId, profile, services)
+        => (profile as IModbusTransportProfile)?.ValidateTransport(unitId, null);
 
     private protected override async Task<byte[]> TransactAsync(WireExchange io, byte[] frame)
     {
