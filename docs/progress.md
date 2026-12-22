@@ -123,3 +123,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `Loopback/OmronTcpTests.cs` ban đầu 1 / 14 / 0. Thêm kiểm tra node, route, chiều dài, giá trị bit, dùng một hạn cho giao dịch và đóng session hỏng trong `FinsEthernetAdapter`, `FinsMessage`, `FinsTcpMaster`. Lần sau 64 / 1 / 0 do tham chiếu System.Memory mới. Đã bỏ phụ thuộc và dùng kiểm tra byte trực tiếp.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Omron|FullyQualifiedName~Fins|FullyQualifiedName~LegacyTests"` đạt 65 / 0 / 0. Kiểm tra solution đủ 4 bước đạt 426 / 0 / 0, build 0 lỗi và 0 cảnh báo. Chạy lại DeltaLoopback và OmronTcpLoopback với Release --no-build thành công. `dotnet artifacts/compat-phase3/LegacyConsumer.dll` cùng binary đã build với mốc 22c7bca, thay đúng 4 DLL Release, trả Legacy consumer OK. Chưa FAT. Tiếp theo là migration và EtherNet/IP.
+
+### Kiểm tra consumer cũ tái lập được
+
+- `scripts/test-legacy-consumer.ps1`, `samples/LegacyConsumer` và `docs/compatibility.md`. Lần đầu Git qua file batch không giữ ký tự mũ trong tên đối tượng. Đã dùng trực tiếp SHA đầy đủ.
+- Chạy lại bằng PowerShell, build gốc và build mới thành công. Hai lần chạy cùng một binary đạt 2 / 0 / 0, xác nhận không cần thêm DLL cho bộ cũ. Kiểm tra cần checkout có commit gốc. Tiếp theo là EtherNet/IP Explicit.
