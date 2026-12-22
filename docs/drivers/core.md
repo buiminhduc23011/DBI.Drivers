@@ -21,3 +21,7 @@ static async Task<ushort> ReadSample(IPlcClient client, CancellationToken stop)
 - Planner giới hạn 1024 tag, 65536 đơn vị kết quả, 256 request trước retry. Vượt tổng hạn mức ném `PlcException` loại Capacity trước I/O. Chỉ gộp khoảng không hở cùng vùng, bước, pha và loại truy cập. Một request tại một thời điểm. Mỗi lần thử có hạn riêng cho toàn bộ giao dịch khi đã vào phiên. Queue mặc định tối đa 32 tác vụ gồm cả tác vụ đang chạy. Hủy khi chờ bằng token. Hạn mở 5 s, giao dịch 3 s, retry đọc mặc định 0, tối đa 3, nghỉ tăng tuyến tính. Cấu hình sai ném ArgumentException trước mở socket.
 - `PlcSessionServices` nhận TimeProvider và factory stream duplex mới tuân thủ cancellation. `TrafficCapacity` bằng 0 tắt chẩn đoán. Bật để đọc channel của `IPlcTrafficSource`, bỏ sự kiện cũ khi đầy, chỉ có ID, hướng TX/RX, độ dài, thời gian và lỗi. Không chứa frame.
 - Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~RegisterCodecTests`. Không phụ thuộc SDK hãng.
+
+## Stream serial hoặc giả lập
+
+`PlcStreamOptions` nhận factory tạo mới một `Stream` duplex mỗi lần kết nối, với cùng tùy chọn timeout và hàng đợi như `PlcConnectionOptions`. Caller cấu hình cổng, baud, parity và thời gian quay vòng. Factory phải tôn trọng token mở cổng, chuyển quyền sở hữu cho session và bảo đảm Dispose giải phóng cổng, đánh thức thao tác đọc chờ. Hết hạn giữa frame serial sẽ đóng stream ngay cả khi driver bỏ qua token truyền vào ReadAsync. Không dùng lại stream đã hủy.

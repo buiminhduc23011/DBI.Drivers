@@ -14,7 +14,7 @@ public abstract class FinsMemoryClient : WireRegisterClient
     readonly int _writeBytes;
     readonly int _emBanks;
 
-    private protected FinsMemoryClient(PlcConnectionOptions connection, PlcSessionServices services,
+    private protected FinsMemoryClient(PlcSessionOptions connection, PlcSessionServices services,
         int readBytes, int writeBytes, int emBanks)
         : base(new(ByteOrder.BigEndian, WordOrder.LowFirst), connection, services)
     {

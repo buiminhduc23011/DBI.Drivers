@@ -1,6 +1,27 @@
 namespace DBI.Drivers.Core;
 
-public sealed record PlcConnectionOptions(string Host, int Port)
+public sealed record PlcConnectionOptions(string Host, int Port) : PlcSessionOptions
+{
+    public override void Validate()
+    {
+        base.Validate();
+        if (string.IsNullOrWhiteSpace(Host) || Host.Length > 255 || Uri.CheckHostName(Host) == UriHostNameType.Unknown)
+            throw new ArgumentException("Specify an IP address or a DNS host name.", nameof(Host));
+        if (Port is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(Port));
+    }
+}
+
+/// <summary>Fresh, owned duplex stream per connection. The factory must honor its cancellation token.</summary>
+public sealed record PlcStreamOptions(Func<CancellationToken, ValueTask<Stream>> OpenStream) : PlcSessionOptions
+{
+    public override void Validate()
+    {
+        base.Validate();
+        ArgumentNullException.ThrowIfNull(OpenStream);
+    }
+}
+
+public abstract record PlcSessionOptions
 {
     public TimeSpan ConnectTimeout { get; init; } = TimeSpan.FromSeconds(5);
     public TimeSpan TransactionTimeout { get; init; } = TimeSpan.FromSeconds(3);
@@ -8,11 +29,8 @@ public sealed record PlcConnectionOptions(string Host, int Port)
     public TimeSpan RetryDelay { get; init; } = TimeSpan.FromMilliseconds(100);
     public int MaxPending { get; init; } = 32;
 
-    public void Validate()
+    public virtual void Validate()
     {
-        if (string.IsNullOrWhiteSpace(Host) || Host.Length > 255 || Uri.CheckHostName(Host) == UriHostNameType.Unknown)
-            throw new ArgumentException("Specify an IP address or a DNS host name.", nameof(Host));
-        if (Port is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(Port));
         if (ReadRetries is < 0 or > 3) throw new ArgumentOutOfRangeException(nameof(ReadRetries));
         if (MaxPending is < 1 or > 1024) throw new ArgumentOutOfRangeException(nameof(MaxPending));
         CheckTimeout(ConnectTimeout, nameof(ConnectTimeout));

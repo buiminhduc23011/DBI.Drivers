@@ -7,7 +7,7 @@ public abstract class WireRegisterClient : RegisterClient
 {
     protected WireSession Session { get; }
 
-    protected WireRegisterClient(RegisterCodec codec, PlcConnectionOptions connection, PlcSessionServices? services)
+    protected WireRegisterClient(RegisterCodec codec, PlcSessionOptions connection, PlcSessionServices? services)
         : base(codec, services?.Clock ?? TimeProvider.System)
         => Session = new(connection, services);
 

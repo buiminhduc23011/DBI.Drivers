@@ -6,7 +6,7 @@ namespace DBI.Drivers.Core.Transport;
 /// <summary>A single outstanding operation, explicit connect, bounded admission and read-only recovery.</summary>
 public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
 {
-    readonly PlcConnectionOptions _options;
+    readonly PlcSessionOptions _options;
     readonly Func<CancellationToken, ValueTask<Stream>> _open;
     readonly Channel<PlcTraffic>? _traffic;
     readonly SemaphoreSlim _serial = new(1);
@@ -23,14 +23,19 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
     public PlcConnectionState State => _state;
     public ChannelReader<PlcTraffic>? Traffic => _traffic?.Reader;
 
-    public WireSession(PlcConnectionOptions options, PlcSessionServices? services = null)
+    public WireSession(PlcSessionOptions options, PlcSessionServices? services = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         options.Validate();
         _options = options;
         services ??= new();
         Clock = services.Clock ?? throw new ArgumentNullException(nameof(services.Clock));
-        _open = services.OpenStream ?? OpenTcpAsync;
+        _open = services.OpenStream ?? (options switch
+        {
+            PlcConnectionOptions network => ct => OpenTcpAsync(network, ct),
+            PlcStreamOptions stream => stream.OpenStream,
+            _ => throw new ArgumentException("Missing transport factory.", nameof(options))
+        });
         if (services.TrafficCapacity is < 0 or > 65536) throw new ArgumentOutOfRangeException(nameof(services.TrafficCapacity));
         if (services.TrafficCapacity > 0)
             _traffic = Channel.CreateBounded<PlcTraffic>(new BoundedChannelOptions(services.TrafficCapacity)
@@ -40,12 +45,12 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
             });
     }
 
-    async ValueTask<Stream> OpenTcpAsync(CancellationToken ct)
+    static async ValueTask<Stream> OpenTcpAsync(PlcConnectionOptions options, CancellationToken ct)
     {
         var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
         try
         {
-            await socket.ConnectAsync(_options.Host, _options.Port, ct).ConfigureAwait(false);
+            await socket.ConnectAsync(options.Host, options.Port, ct).ConfigureAwait(false);
             return new NetworkStream(socket, ownsSocket: true);
         }
         catch
@@ -141,24 +146,36 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
     {
         using var timer = new CancellationTokenSource(_options.TransactionTimeout, Clock);
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(timer.Token, lifetime);
+        // Some serial drivers ignore the cancellation token passed to ReadAsync. Close the owned
+        // stream on cancellation so the next operation cannot consume a delayed serial reply.
+        using var abort = _options is PlcStreamOptions ? deadline.Token.UnsafeRegister(static stream =>
+        {
+            try { ((Stream)stream!).Dispose(); }
+            catch (IOException) { }
+        }, _stream) : default;
         var io = new WireExchange(++_nextId, _stream!, deadline.Token, Clock, _traffic?.Writer);
         try
         {
             var value = await operation(io).ConfigureAwait(false);
+            abort.Dispose();
+            if (_options is PlcStreamOptions) deadline.Token.ThrowIfCancellationRequested();
             _state = PlcConnectionState.Communicating;
             io.Complete(null);
             return value;
         }
         catch (PlcException ex) when (ex.Error.Kind == PlcErrorKind.Device)
         {
-            _state = PlcConnectionState.Communicating;
+            abort.Dispose();
+            if (_options is PlcStreamOptions && deadline.IsCancellationRequested) Drop();
+            else _state = PlcConnectionState.Communicating;
             io.Complete(ex.Error);
             throw;
         }
         catch (Exception ex)
         {
+            abort.Dispose();
             var failure = AsPlcException(ex, lifetime, timer.Token, write && io.Started);
-            if (io.Started || failure.Error.Kind is PlcErrorKind.Frame or PlcErrorKind.Transport) Drop();
+            if (io.Started || _options is PlcStreamOptions || failure.Error.Kind is PlcErrorKind.Frame or PlcErrorKind.Transport) Drop();
             io.Complete(failure.Error);
             throw failure;
         }

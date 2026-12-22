@@ -68,3 +68,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `FinsMemoryClient.cs`, `FinsUdpClient.cs`, `samples/OmronLoopback`. Không thay đổi DLL Omron hoặc ép thêm dependency. Các enum UDP, Hostlink hiện chưa có implementation trong lớp cũ. Dùng profile local unicast, tách lệnh đọc qua biên 999 word và kiểm tra SID cả khi wrap.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FinsUdpTests` đạt 26 / 0 / 0. `dotnet run --project samples/OmronLoopback -c Release` trả WR5..6 bằng 0x12345678. Cần xác minh chế độ học cổng nguồn trên ETN21. Tiếp theo là Host Link trực tiếp.
+
+### Core cho transport stream
+
+- `PlcStreamOptions`, `WireSession`, `StreamSessionTests`. Tách cấu hình stream khỏi endpoint IP. Hủy hoặc timeout đóng stream sở hữu khi driver bỏ qua token. Mở lại bằng factory mới.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~StreamSessionTests|FullyQualifiedName~Contract|FullyQualifiedName~FinsUdpTests"` đạt 74 / 0 / 0. Chưa dùng COM thật. Tiếp theo là FINS Host Link.
