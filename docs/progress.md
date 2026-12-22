@@ -108,3 +108,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `Loopback/LegacyDeltaTests.cs` chạy DeltaClient qua TCP giả lập DVP và AS. Kiểm tra lệnh ASCII typed, RTU builder và raw ADU/PDU, ngoại lệ, CRC/LRC và địa chỉ D/M/C/T/X/Y. Đối chiếu X10 cũ là index 10 thập phân, D4096 cũ là 2000h. Giữ API và hành vi.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~LegacyDelta|FullyQualifiedName~LegacyTests"` đạt 13 / 0 / 0. Adapter serial chỉ giả lập, chưa xác minh UART. Tiếp theo là mapping tách DVP-EH, AS và AH thay cho suy diễn từ enum.
+
+### 23-12-2026 · Modbus serial bất đồng bộ
+
+- `ModbusProfileClient` lập kế hoạch theo giới hạn profile. `ModbusSerialClient` dùng PDU cũ, kiểm CRC/LRC và unit trên stream riêng mỗi phiên. `ModbusSerialContract.cs` chạy đủ contract cho ASCII và RTU.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Modbus|FullyQualifiedName~LegacyTests"` đạt 97 / 0 / 0. Chưa đo khoảng cách ký tự vật lý. Bước tiếp theo là dùng profile Delta với 3 transport.

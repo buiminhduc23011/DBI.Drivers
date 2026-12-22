@@ -6,7 +6,7 @@
     <Version>1.0.0</Version>
     <Authors>DBI Team</Authors>
     <Company>DBI</Company>
-    <Description>Asynchronous Modbus TCP adapter and zero-based mapping profiles using DBI.Drivers.Modbus.</Description>
+    <Description>Asynchronous Modbus TCP, RTU and ASCII adapters and mapping profiles using DBI.Drivers.Modbus.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/buiminhduc23011/DBI.Drivers</RepositoryUrl>

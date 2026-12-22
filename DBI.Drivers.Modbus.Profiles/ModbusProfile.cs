@@ -8,9 +8,21 @@ public enum ModbusArea : byte { Coil = 1, DiscreteInput = 2, HoldingRegister = 3
 /// <summary>Zero-based address. Window separates bank, access and model-specific batch boundaries.</summary>
 public readonly record struct ModbusPoint(ModbusArea Area, int Address, string Window = "");
 
+/// <summary>Model limits may reduce the Modbus PDU maxima. A write never spans multiple PDUs.</summary>
+public sealed record ModbusLimits(int ReadBits = 2000, int ReadWords = 125, int WriteBits = 1968, int WriteWords = 123)
+{
+    internal void Validate()
+    {
+        if (ReadBits is < 1 or > 2000 || ReadWords is < 1 or > 125 ||
+            WriteBits is < 1 or > 1968 || WriteWords is < 1 or > 123)
+            throw new ArgumentOutOfRangeException(nameof(ModbusLimits));
+    }
+}
+
 public interface IModbusProfile
 {
     WordOrder WordOrder { get; }
+    ModbusLimits Limits => new();
     ModbusPoint Resolve(PlcTagRequest tag, int units, bool write);
 }
 
