@@ -13,3 +13,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `DBI.Drivers.Core/Contracts.cs`, `Transport`, `Registers/RegisterCodec.cs` v? `Unit/RegisterCodecTests.cs`. Phi?n tu?n t?, ch?n ?o?n qua channel c? gi?i h?n, endian do t?ng driver ch?n, tuple gi? tr? v? quality, kh?ng ?p ki?u m?t d? li?u.
 - `dotnet test tests/DBI.Drivers.Tests -c Release` ??t 8 / 0 / 0. C?n ki?m tra timeout, ph?c h?i v? s? l??t I/O tr?n simulator MC.
+
+### MC 3E binary
+
+- `McProtocolClient.cs`, `McBinary.cs`, `Loopback/McProtocolTests.cs`. C?c vector ??c l?p 0401/1401 v? 0403 t? JY997D56001K tr. 70?75, 80, k?m ki?m tra route, timer, length, nibble, l?i c? ho?c thi?u detail. CPU t?ch h?p y?u c?u timer 0 (tr. 27), h?n ph?a client v?n b?t bu?c.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests` ??t 19 / 0 / 0. Ti?p theo l? v?ng ??i, profile v? ??c nh?m FX5U.
