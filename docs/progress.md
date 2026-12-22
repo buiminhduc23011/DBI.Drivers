@@ -38,3 +38,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `DatagramStream.cs`, `McAscii.cs`, `Fx5uAsciiContract`, `McTransportTests`. Căn cứ JY997D56201U ch. 5 tr. 40, JY997D56001K tr. 12, 19, 57, 66–67, 70–75. Chỉ bật binary 3E UDP và 3E ASCII OCT TCP cho profile FX5U.
 - Đã sửa thiếu import khi build, kiểm tra solution đạt 109 / 0 / 0, 0 cảnh báo. Cổng nguồn thay đổi cần được peer chấp nhận. Tiếp theo là phân biệt MC và Host Link của KV, rồi OPC UA.
+
+### Hủy giữa frame trên Windows
+
+- Khi mở rộng contract đã tái hiện reset lúc peer kiểm tra EOF, rồi lỗi bị phân loại Transport thay cho Cancelled. `PlcClientContract` chờ sự kiện RX đầu tiên trước khi hủy. `WireSession` kiểm tra token và deadline cả khi hệ điều hành trả lỗi socket hoặc I/O.
+- Chạy 24 vòng `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter "FullyQualifiedName~Cancel_after_send|FullyQualifiedName~Dispose_aborts"` với 5 client, mỗi vòng 15 / 0 / 0. Không tăng timeout hoặc bỏ kiểm tra lỗi. Tiếp tục kiểm tra khi thêm các client khác.

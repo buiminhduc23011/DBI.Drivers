@@ -123,12 +123,19 @@ public abstract class PlcClientContract
         {
             await ExpectAsync(s, write ? Write : Read, ct);
             await s.WriteAsync(Hex(write ? Ack : Success).AsMemory(0, 1), ct);
-            await sent.CancelAsync();
             // Stay connected until the client aborts. A simultaneous peer FIN would race cancellation.
             Assert.Equal(0, await s.ReadAsync(new byte[1], ct));
         });
-        await using var client = Create(Settings(peer));
+        await using var client = Create(Settings(peer), new() { TrafficCapacity = 16 });
         await client.ConnectAsync();
+        var reader = ((IPlcTrafficSource)client).Traffic!;
+        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+        async Task CancelOnFirstByteAsync()
+        {
+            while ((await reader.ReadAsync(guard.Token)).Direction != TrafficDirection.Receive) { }
+            await sent.CancelAsync();
+        }
+        var cancel = CancelOnFirstByteAsync();
         if (write)
         {
             var result = await client.WriteAsync(Tag, Sample, sent.Token);
@@ -136,6 +143,7 @@ public abstract class PlcClientContract
             Assert.Equal(PlcErrorKind.Cancelled, result.Error?.Kind);
         }
         else Assert.Equal(PlcErrorKind.Cancelled, (await client.ReadAsync<ushort>(Tag, sent.Token)).Error?.Kind);
+        await cancel;
         Assert.Equal(PlcConnectionState.Disconnected, client.State);
     }
 

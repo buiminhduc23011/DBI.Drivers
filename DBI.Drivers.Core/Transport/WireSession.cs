@@ -102,8 +102,8 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         catch (Exception ex)
         {
             Drop();
-            if (ex is OperationCanceledException && token.IsCancellationRequested) throw;
-            throw AsPlcException(ex, token, false);
+            token.ThrowIfCancellationRequested();
+            throw AsPlcException(ex, token, timeout.Token, false);
         }
     }
 
@@ -157,19 +157,23 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         }
         catch (Exception ex)
         {
-            var failure = AsPlcException(ex, lifetime, write && io.Started);
+            var failure = AsPlcException(ex, lifetime, timer.Token, write && io.Started);
             if (io.Started || failure.Error.Kind is PlcErrorKind.Frame or PlcErrorKind.Transport) Drop();
             io.Complete(failure.Error);
             throw failure;
         }
     }
 
-    static PlcException AsPlcException(Exception ex, CancellationToken lifetime, bool uncertain)
+    static PlcException AsPlcException(Exception ex, CancellationToken lifetime, CancellationToken deadline, bool uncertain)
     {
         PlcError error = ex switch
         {
             PlcException p => p.Error,
-            OperationCanceledException when lifetime.IsCancellationRequested => new(PlcErrorKind.Cancelled, "Operation cancelled."),
+            // Windows may report an aborted socket read as IOException instead of OperationCanceledException.
+            IOException or SocketException or ObjectDisposedException or OperationCanceledException when lifetime.IsCancellationRequested
+                => new(PlcErrorKind.Cancelled, "Operation cancelled."),
+            IOException or SocketException or ObjectDisposedException when deadline.IsCancellationRequested
+                => new(PlcErrorKind.Timeout, "Deadline expired."),
             OperationCanceledException or TimeoutException => new(PlcErrorKind.Timeout, "Deadline expired."),
             SocketException s => new(PlcErrorKind.Transport, "Socket error.", (uint)s.SocketErrorCode),
             IOException or ObjectDisposedException => new(PlcErrorKind.Transport, "Transport closed or failed."),
