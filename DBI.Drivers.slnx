@@ -14,6 +14,7 @@
     <Project Path="samples/OmronLoopback/OmronLoopback.csproj" />
     <Project Path="samples/OmronTcpLoopback/OmronTcpLoopback.csproj" />
     <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
+    <Project Path="samples/PanasonicLoopback/PanasonicLoopback.csproj" />
     <Project Path="samples/SiemensBlocks/SiemensBlocks.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -35,5 +36,6 @@
   <Project Path="DBI.Drivers.Omron.Fins/DBI.Drivers.Omron.Fins.csproj" />
   <Project Path="DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />
   <Project Path="DBI.Drivers.OpcUa/DBI.Drivers.OpcUa.csproj" />
+  <Project Path="DBI.Drivers.Panasonic/DBI.Drivers.Panasonic.csproj" />
   <Project Path="DBI.Drivers.Siemens/DBI.Drivers.Siemens.csproj" />
 </Solution>

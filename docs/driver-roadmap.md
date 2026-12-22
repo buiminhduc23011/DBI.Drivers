@@ -24,7 +24,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 4 | [CompactLogix 5069 và ControlLogix 1756](drivers/allenbradley.md) tag, MSP và phân đoạn | Đã kiểm thử mô phỏng |
 | 4 | [XGT FEnet TCP XGK, XGI, XGB](drivers/ls.md) | Đã kiểm thử mô phỏng |
 | 4 | [XGT Cnet XGK, XGI, XGB](drivers/ls.md#cnet-serial) | Đã kiểm thử mô phỏng |
-| 5 | Panasonic, Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
+| 5 | [Panasonic FP0R, FP-X, FP7 MEWTOCOL-COM](drivers/panasonic.md) | Đã kiểm thử mô phỏng |
+| 5 | Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
 
 ## Mức bằng chứng
 

@@ -153,3 +153,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `CnetCommand`, `CnetClient`, `CnetContract`, `CnetTests`. SS, SB, hai cấu trúc phản hồi, trạm, BCC và kiểm tra ranh giới. `dotnet run --project samples/CnetLoopback -c Release` trả M230 = 255.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Cnet` đạt 27 / 0 / 0. Đã khôi phục, build Release --no-restore, test solution --no-build và `git diff --check`. Đạt 562 / 0 / 0, 0 cảnh báo. LsLoopback chạy lại thành công. Cần xác minh bit cao trên Cnet XGK và XBC, chưa FAT serial. Tiếp theo là Panasonic.
+
+### Panasonic MEWTOCOL-COM
+
+- `PanasonicAddress`, `MewtocolFrame`, `MewtocolClient` và `samples/PanasonicLoopback`. Sáu profile CPU, hai header, tham chiếu trực tiếp X0 và giới hạn 507/509. RC/WC kiểm tra RF sang R10 và ranh giới 8 điểm.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Mewtocol` đạt 47 / 0 / 0. `dotnet run --project samples/PanasonicLoopback -c Release` trả 12345678h, true và false. Chưa xác minh địa chỉ đặc biệt và COM thật. Tiếp theo là profile Modbus Inovance.

@@ -35,5 +35,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.EtherNetIP\DBI.Drivers.EtherNetIP.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.AllenBradley\DBI.Drivers.AllenBradley.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.LS\DBI.Drivers.LS.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Panasonic\DBI.Drivers.Panasonic.csproj" />
   </ItemGroup>
 </Project>
