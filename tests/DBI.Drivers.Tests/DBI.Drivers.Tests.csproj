@@ -16,6 +16,8 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <Using Include="Xunit" />
     <Compile Include="../../samples/Fx5uLoopback/Fx5uSimulator.cs" Link="Loopback/Fx5uSimulator.cs" />
+    <Compile Include="../../samples/OpcUaLoopback/UaLoopback.cs" Link="Loopback/UaLoopback.cs" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Server" Version="1.5.378.210" />
     <None Include="../../docs/api/*.txt" Link="api/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
@@ -23,5 +25,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.McProtocol\DBI.Drivers.McProtocol.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Mitsubishi\DBI.Drivers.Mitsubishi.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Keyence\DBI.Drivers.Keyence.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.OpcUa\DBI.Drivers.OpcUa.csproj" />
   </ItemGroup>
 </Project>

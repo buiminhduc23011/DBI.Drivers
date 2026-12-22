@@ -53,3 +53,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - Lần kiểm tra solution khi thêm OPC UA đạt 155 / 1 / 0. Gọi lặp `Fx5uTests.Batch_keeps_order_duplicates_overlap_and_holes_and_maps_device_error` trên 5 luồng trong chương trình tạm tại artifacts tái hiện 150 lỗi trên 2.000 lượt do Stop đua với Accept. Chờ worker kết thúc sau CancelAsync còn 2 lỗi OperationAborted trên 2.000 lượt ở Windows.
 - `samples/Fx5uLoopback/Fx5uSimulator.cs` xử lý đúng lỗi OperationAborted trong lúc hủy và dừng listener sau khi thoát Accept. Bổ sung test đóng 32 lần ở `Fx5uTests`. `dotnet run --project artifacts/soak -c Release -- 2500` trên máy kiểm thử đạt 2.500 / 0 / 0. Chương trình tạm chỉ gọi test trên, không phải dependency. Tiếp theo chạy lại solution.
+
+### OPC UA · kiểm tra pha 2
+
+- `OpcUaClient`, `OpcUaWatch`, `samples/OpcUaLoopback` và `OpcUaTests`. Discovery theo policy, kiểm tra trust, ba loại identity, browse phân trang và trả continuation point, status từng node, chống tự chia ghi, timestamp và theo dõi sau khi index namespace thay đổi. SDK trả ServiceResultException khi hủy ở một số đường chạy, đã chuẩn hóa hủy và timeout. Khi server giữ phản hồi sau khi áp dụng ghi, cả hai trả Unknown và chỉ một Write đến server.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~OpcUaTests` đạt 8 / 0 / 0. Sau sửa vòng đời simulator FX5U, kiểm tra solution đủ bốn bước đạt 157 / 0 / 0, build 0 cảnh báo. `dotnet run --project samples/OpcUaLoopback -c Release --no-build` duyệt 5 node và đọc lại 42 từ 17. Chưa thử server ngoài SDK. Bước tiếp theo là Web API của Factory I/O theo yêu cầu bổ sung và pha 3.

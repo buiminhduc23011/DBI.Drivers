@@ -2,6 +2,7 @@
   <Folder Name="/samples/">
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
     <Project Path="samples/KeyenceLoopback/KeyenceLoopback.csproj" />
+    <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DBI.Drivers.Tests/DBI.Drivers.Tests.csproj" />
@@ -13,5 +14,6 @@
   <Project Path="DBI.Drivers.Mitsubishi/DBI.Drivers.Mitsubishi.csproj" />
   <Project Path="DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
   <Project Path="DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />
+  <Project Path="DBI.Drivers.OpcUa/DBI.Drivers.OpcUa.csproj" />
   <Project Path="DBI.Drivers.Siemens/DBI.Drivers.Siemens.csproj" />
 </Solution>
