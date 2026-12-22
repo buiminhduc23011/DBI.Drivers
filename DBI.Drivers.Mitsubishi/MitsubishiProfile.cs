@@ -1,0 +1,58 @@
+using DBI.Drivers.Core;
+using DBI.Drivers.Core.Registers;
+
+namespace DBI.Drivers.Mitsubishi;
+
+internal sealed class MitsubishiProfile
+{
+    // FX5 CPU: SLMP JY997D56001K pp. 66–67 and Application JY997D55401AD p. 82.
+    static readonly MitsubishiArea[] Fx5U =
+    [
+        new("D", 0xA8, 10, 8000, false, true),
+        new("M", 0x90, 10, 32768, true, true),
+        new("X", 0x9C, 16, 1024, true, false),
+        new("Y", 0x9D, 16, 1024, true, true),
+        new("W", 0xB4, 16, 32768, false, true),
+        new("B", 0xA0, 16, 32768, true, true),
+        new("R", 0xAF, 10, 32768, false, true),
+        new("L", 0x92, 10, 32768, true, true)
+    ];
+
+    readonly Dictionary<string, MitsubishiArea> _areas;
+    internal IReadOnlyCollection<MitsubishiArea> Areas => _areas.Values;
+    internal MitsubishiArea this[string area] => _areas[area];
+
+    internal MitsubishiProfile(MitsubishiOptions options)
+    {
+        if (options.Model != MitsubishiModel.Fx5U) throw new ArgumentOutOfRangeException(nameof(options.Model));
+        _areas = Fx5U.ToDictionary(x => x.Name, StringComparer.Ordinal);
+        if (options.DeviceSizes is null) return;
+        foreach (var (name, count) in options.DeviceSizes)
+        {
+            if (!_areas.TryGetValue(name, out var area) || count < 0 || count > area.Points)
+                throw new ArgumentException("Device allocation exceeds the CPU profile.", nameof(options.DeviceSizes));
+            _areas[name] = area with { Points = count };
+        }
+    }
+
+    internal RegisterLocation Resolve(PlcTagRequest tag, int units, bool write)
+    {
+        var address = tag.Address.ToUpperInvariant();
+        string prefix = address.StartsWith("ZR", StringComparison.Ordinal) ? "ZR" : address[..1];
+        if (!_areas.TryGetValue(prefix, out var area) || address.Length <= prefix.Length || area.Points == 0)
+            throw PlcException.Address("Unknown or disabled Mitsubishi device.");
+        if (write && !area.Writable) throw PlcException.Unsupported("Device is read-only.");
+        int number = 0;
+        foreach (char c in address.AsSpan(prefix.Length))
+        {
+            int digit = c is >= '0' and <= '9' ? c - '0' : c is >= 'A' and <= 'F' ? c - 'A' + 10 : 16;
+            if (digit >= area.Radix || (number = number * area.Radix + digit) >= area.Points)
+                throw PlcException.Address("Invalid device number or radix.");
+        }
+        bool bits = tag.DataType == PlcDataType.Bool;
+        if (bits && !area.IsBit) throw PlcException.Unsupported("Use a word type for word devices.");
+        int stride = area.IsBit && !bits ? 16 : 1;
+        if ((long)number + (long)units * stride > area.Points) throw PlcException.Address("Device span is out of range.");
+        return new(area.Name, number, bits, stride);
+    }
+}

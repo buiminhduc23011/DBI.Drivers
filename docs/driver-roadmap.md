@@ -4,7 +4,7 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 
 | Pha | Phạm vi cần xác minh | Trạng thái ban đầu |
 | --- | --- | --- |
-| 1 | Core, MC 3E TCP binary, FX5U Ethernet tích hợp, 0401/1401 bit và word, 0403 | Chưa triển khai |
+| 1 | [Core](drivers/core.md), [FX5U](drivers/mitsubishi.md) Ethernet tích hợp 3E TCP binary 0401/1401 bit và word, [0403 cấp thấp](drivers/mcprotocol.md) | Đã kiểm thử mô phỏng |
 | 1 | FX3U-ENET-ADP 1E, Q/L, iQ-R, 4E, UDP, ASCII theo từng module | Chưa triển khai |
 | 2 | KV-3000/5000/7000/8000 Host Link và MC theo bảng thiết bị riêng, OPC UA client | Chưa triển khai |
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |

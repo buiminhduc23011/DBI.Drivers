@@ -15,10 +15,12 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <Compile Include="../../samples/Fx5uLoopback/Fx5uSimulator.cs" Link="Loopback/Fx5uSimulator.cs" />
     <None Include="../../docs/api/*.txt" Link="api/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\DBI.Drivers.Core\DBI.Drivers.Core.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.McProtocol\DBI.Drivers.McProtocol.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Mitsubishi\DBI.Drivers.Mitsubishi.csproj" />
   </ItemGroup>
 </Project>

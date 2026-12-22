@@ -18,3 +18,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `McProtocolClient.cs`, `McBinary.cs`, `Loopback/McProtocolTests.cs`. C?c vector ??c l?p 0401/1401 v? 0403 t? JY997D56001K tr. 70?75, 80, k?m ki?m tra route, timer, length, nibble, l?i c? ho?c thi?u detail. CPU t?ch h?p y?u c?u timer 0 (tr. 27), h?n ph?a client v?n b?t bu?c.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests` ??t 19 / 0 / 0. Ti?p theo l? v?ng ??i, profile v? ??c nh?m FX5U.
+
+### FX5U t?ch h?p ? m?c ch?y ??u ti?n
+
+- `DBI.Drivers.Mitsubishi`, `samples/Fx5uLoopback`, `Contract/PlcClientContract.cs` v? `Loopback/Fx5uTests.cs`. Hai request cho 5 tag D/M, ghi gi? l?p v? ??c l?i th?nh c?ng trong t?ng s? 6 request. Ki?m tra v?ng, bi?n, h?y, l?i, hai caller, timeout sau ghi, reconnect v? split.
+- `dotnet restore DBI.Drivers.slnx`, `dotnet build DBI.Drivers.slnx -c Release --no-restore`, `dotnet test DBI.Drivers.slnx -c Release --no-build`, `git diff --check` v? `dotnet run --project samples/Fx5uLoopback -c Release --no-build`. L?n ??u 62 / 1 / 0 do peer ??ng ??ng l?c h?y. ?? cho peer ??i client ??ng ?? t?ch EOF v? cancellation. K?t qu? 63 / 0 / 0, ki?m l?i 8 v?ng contract, m?i v?ng 9 / 0 / 0. Build 0 l?i, 0 c?nh b?o.
+- C?c l?nh ki?m tra b?n b??c ? tr?n ???c g?i l? **ki?m tra solution** trong c?c m?c sau. Ch?a ki?m tra ph?n c?ng. Ti?p theo l? 1E v? c?c c?u h?nh MC c? t?i li?u.
