@@ -44,3 +44,5 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 
 - [SYSMAC CS/CJ/CP Communications Commands Reference Manual, W342-E1-18](https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010), §3-3 tr. 32–34, §3-4 tr. 35–36, 43 (D00010..19), §5-1-3 tr. 155–162, §5-2 tr. 163–167, §5-3 tr. 171–175. End code, cờ CPU, SID, địa chỉ, giới hạn FINS, 0101 và 0102.
 - [CS1W-ETN21, CJ1W-ETN21 Operation Manual, W420-E1-06](https://files.omron.eu/downloads/latest/manual/en/w420_cj1w-etn21_cs1w-etn21_ethernet_units_-_construction_of_networks_operation_manual_en.pdf?v=1), §5-2 tr. 96–102 và bảng FINS Communications Service Specifications tr. 117. Port 9600 cấu hình được, message tối đa 2.012 byte, hạn chế ETN11-compatible.
+
+- W342-E1-18 §2-2 tr. 9 và 13 (unit và XOR FCS), §3-5-3 tr. 46–49 (sơ đồ lệnh và phản hồi FA nối trực tiếp, giới hạn và terminator). C-mode và FINS Host Link sử dụng cấu trúc khác nhau.

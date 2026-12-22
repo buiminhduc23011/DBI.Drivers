@@ -13,7 +13,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | Bổ sung | Factory I/O Modbus TCP cả hai vai trò | Chưa triển khai |
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
 | 3 | [CS1W-ETN21, CJ1W-ETN21 FINS/UDP 0101 và 0102](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
-| 3 | Omron Host Link, Modbus TCP server và RTU slave, Delta AH | Chưa triển khai |
+| 3 | [Omron FINS Host Link trực tiếp FA](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
+| 3 | Modbus TCP server và RTU slave, Delta AH | Chưa triển khai |
 | 4 | EtherNet/IP Explicit Messaging, Logix, XGT FEnet và Cnet | Chưa triển khai |
 | 5 | Panasonic, Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
 

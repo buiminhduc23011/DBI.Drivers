@@ -30,3 +30,17 @@ Chỉ unicast local network đến CPU CS/CJ qua CS1W-ETN21 hoặc CJ1W-ETN21, n
 Chọn đúng dung lượng CPU, phần bộ nhớ được cấu hình và quyền thực tế trước khi truy cập. Dùng `CIO10.13` cho bit 13, 0..15, mỗi bit dùng một byte 00/01. Word truyền big endian, số nhiều word mặc định low word ở địa chỉ thấp để tương thích converter cũ. INT/UINT 16–64, REAL/LREAL, byte[] và chuỗi cố định theo [Core](core.md). Không tự hiểu BCD hoặc đơn vị thời gian. `ReadManyAsync` gộp liền kề, tách theo giới hạn, giữ thứ tự và overlap. Ghi một lệnh duy nhất.
 
 Truyền token cho các lệnh. Thời hạn, retry đọc và traffic theo Core. Khi bị hủy hoặc mất xác nhận sau gửi, kiểm tra `Unknown` và đối soát, không tự phát lại. `NativeCode` giữ end code, ví dụ 1103h ngoài dải, 2101h chỉ đọc. Cờ cảnh báo CPU 0040h có thể đi cùng lệnh thành công nên kết quả ghi chưa rõ và không dùng dữ liệu đọc như Good. Xem [nguồn](../protocol-sources.md) và [FAT](../driver-roadmap.md).
+
+## FINS Host Link trực tiếp
+
+`OmronHostLinkClient` dùng chung bảng trên, mã FA theo W342 §3-5-3. Chỉ CPU kết nối trực tiếp, không relay, không dùng C-mode RD/WD. Unit 00..31 biểu diễn bằng hai chữ số, ResponseWait10Ms 0..15 (một chữ số hex), ICF 00/40, DA2, SA2 và SID bằng 00. FCS là XOR từ @ đến hết data rồi hai ký tự hex và `*\r`. Tối đa 538 byte dữ liệu đọc và 534 byte dữ liệu ghi, tương đương 269/267 word.
+
+```csharp
+// openStream trả về một stream duplex mới thuộc quyền sở hữu của session.
+var transport = new PlcStreamOptions(openStream) { TransactionTimeout = TimeSpan.FromSeconds(2) };
+await using var serial = new OmronHostLinkClient(new(transport, 12));
+await serial.ConnectAsync(ct);
+var value = await serial.ReadAsync<ushort>(new("d", "DM10", PlcDataType.UInt16), ct);
+```
+
+Thiết lập cổng trùng cấu hình PLC và loại bỏ phản hồi trễ trước khi cấp stream mới. Khi ngắt giữa frame, hủy stream cũ. Test truyền qua stream loopback bằng `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~OmronHostLink`, không mở COM. Xem factory mẫu trong `OmronHostLinkContract`.

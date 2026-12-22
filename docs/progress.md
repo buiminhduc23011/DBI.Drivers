@@ -73,3 +73,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `PlcStreamOptions`, `WireSession`, `StreamSessionTests`. Tách cấu hình stream khỏi endpoint IP. Hủy hoặc timeout đóng stream sở hữu khi driver bỏ qua token. Mở lại bằng factory mới.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~StreamSessionTests|FullyQualifiedName~Contract|FullyQualifiedName~FinsUdpTests"` đạt 74 / 0 / 0. Chưa dùng COM thật. Tiếp theo là FINS Host Link.
+
+### Omron Host Link FA
+
+- `OmronHostLinkClient`, `OmronHostLinkContract`, `OmronHostLinkTests`. Kiểm tra FCS và frame theo hình tr. 46 và 48, tách C-mode khỏi FINS kết nối trực tiếp. Sửa lỗi biên dịch về overload AsSpan.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~OmronHostLink` đạt 18 / 0 / 0. Cần FAT serial. Tiếp theo là store chung, server TCP và RTU slave.
