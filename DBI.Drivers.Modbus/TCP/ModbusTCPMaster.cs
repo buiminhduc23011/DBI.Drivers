@@ -1,9 +1,9 @@
 using DBI.Drivers.Modbus.Comm;
+using DBI.Drivers.Modbus.DataTypes;
 using DBI.Drivers.Modbus.Exceptions;
 using System;
 using System.IO;
 using System.Net.Sockets;
-// ModbusTCPMessage lives in namespace DBI.Drivers.Modbus
 
 namespace DBI.Drivers.Modbus.TCP
 {
@@ -24,37 +24,80 @@ namespace DBI.Drivers.Modbus.TCP
             _messageBuilder = new ModbusTCPMessage();
         }
 
+        public ModbusTCPMaster(string ipAddress, int port, ModbusConnectionOptions options)
+        {
+            _adapter = new ModbusEthernetAdapter(ipAddress, port, options);
+            _messageBuilder = new ModbusTCPMessage();
+        }
+
         public void Connect()    => _adapter.Connect();
         public void Disconnect() => _adapter.Close();
         public bool IsConnected  => _adapter.IsConnected;
         public void Dispose()    => Disconnect();
 
+        public event EventHandler<ModbusTrafficEventArgs>? Traffic;
+
+        public byte[] TransactPdu(byte unitId, byte[] pdu) => TransactPdu(unitId, pdu, true);
+
+        public byte[] TransactPdu(byte unitId, byte[] pdu, bool expectResponse)
+        {
+            var response = Transact(_messageBuilder.BuildRaw(unitId, pdu), expectResponse);
+            return expectResponse ? response[7..] : [];
+        }
+
+        public byte[] TransactAdu(byte[] request) => TransactAdu(request, true);
+
+        public byte[] TransactAdu(byte[] request, bool expectResponse)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+            if (request.Length < 8 || request.Length > 260 || request[2] != 0 || request[3] != 0 || ((request[4] << 8) | request[5]) != request.Length - 6)
+                throw new ArgumentException("Invalid Modbus TCP ADU", nameof(request));
+            return Transact(request, expectResponse);
+        }
+
+        public byte[] ReadDeviceIdentification(byte unitId, byte readDeviceIdCode, byte objectId = 0)
+        {
+            if (readDeviceIdCode is < 1 or > 4) throw new ArgumentOutOfRangeException(nameof(readDeviceIdCode));
+            byte[] response = TransactPdu(unitId, [0x2b, 0x0e, readDeviceIdCode, objectId]);
+            if (response.Length < 7 || response[1] != 0x0e || response[2] != readDeviceIdCode)
+                throw new ModbusInvalidResponseException("Invalid device identification response");
+            int offset = 7;
+            for (int i = 0; i < response[6]; i++)
+            {
+                if (offset + 2 > response.Length || offset + 2 + response[offset + 1] > response.Length)
+                    throw new ModbusInvalidResponseException("Invalid device identification object");
+                offset += 2 + response[offset + 1];
+            }
+            if (offset != response.Length) throw new ModbusInvalidResponseException("Invalid device identification length");
+            return response;
+        }
+
         // ================== READ ==================
 
         public ushort[] ReadHoldingRegisters(byte slaveId, uint startAddress, ushort numberOfPoints)
         {
-            ValidateAddress(startAddress);
+            ValidateRange(startAddress, numberOfPoints, 125);
             var frame = _messageBuilder.ReadHoldingRegisters(slaveId, (ushort)startAddress, numberOfPoints);
             return ParseRegistersResponse(Transact(frame), numberOfPoints);
         }
 
         public ushort[] ReadInputRegisters(byte slaveId, uint startAddress, ushort numberOfPoints)
         {
-            ValidateAddress(startAddress);
+            ValidateRange(startAddress, numberOfPoints, 125);
             var frame = _messageBuilder.ReadInputRegisters(slaveId, (ushort)startAddress, numberOfPoints);
             return ParseRegistersResponse(Transact(frame), numberOfPoints);
         }
 
         public bool[] ReadCoils(byte slaveId, uint startAddress, ushort numberOfPoints)
         {
-            ValidateAddress(startAddress);
+            ValidateRange(startAddress, numberOfPoints, 2000);
             var frame = _messageBuilder.ReadCoils(slaveId, (ushort)startAddress, numberOfPoints);
             return ParseCoilsResponse(Transact(frame), numberOfPoints);
         }
 
         public bool[] ReadDiscreteInputs(byte slaveId, uint startAddress, ushort numberOfPoints)
         {
-            ValidateAddress(startAddress);
+            ValidateRange(startAddress, numberOfPoints, 2000);
             var frame = _messageBuilder.ReadDiscreteInputs(slaveId, (ushort)startAddress, numberOfPoints);
             return ParseCoilsResponse(Transact(frame), numberOfPoints);
         }
@@ -70,7 +113,8 @@ namespace DBI.Drivers.Modbus.TCP
 
         public void WriteMultipleRegisters(byte slaveId, uint startAddress, ushort[] values)
         {
-            ValidateAddress(startAddress);
+            ArgumentNullException.ThrowIfNull(values);
+            ValidateRange(startAddress, values.Length, 123);
             var frame = _messageBuilder.WriteMultipleRegisters(slaveId, (ushort)startAddress, values);
             ValidateWriteResponse(Transact(frame), slaveId, 0x10);
         }
@@ -84,7 +128,8 @@ namespace DBI.Drivers.Modbus.TCP
 
         public void WriteMultipleCoils(byte slaveId, uint startAddress, bool[] values)
         {
-            ValidateAddress(startAddress);
+            ArgumentNullException.ThrowIfNull(values);
+            ValidateRange(startAddress, values.Length, 1968);
             var frame = _messageBuilder.WriteMultipleCoils(slaveId, (ushort)startAddress, values);
             ValidateWriteResponse(Transact(frame), slaveId, 0x0F);
         }
@@ -95,16 +140,28 @@ namespace DBI.Drivers.Modbus.TCP
         /// Write request then receive one framed MBAP response.
         /// Transport/session failures close the adapter so IsConnected becomes false.
         /// </summary>
-        private byte[] Transact(byte[] request)
+        private byte[] Transact(byte[] request, bool expectResponse = true)
         {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 _adapter.Write(request, 0, request.Length);
-                return _adapter.ReadMbapFrame();
+                Traffic?.Invoke(this, new ModbusTrafficEventArgs(true, request, DateTimeOffset.UtcNow, watch.Elapsed, null));
+                if (!expectResponse) return [];
+                var response = _adapter.ReadMbapFrame();
+                Traffic?.Invoke(this, new ModbusTrafficEventArgs(false, response, DateTimeOffset.UtcNow, watch.Elapsed, null));
+                ValidateResponse(request, response);
+                return response;
             }
             catch (Exception ex) when (IsSessionError(ex))
             {
+                Traffic?.Invoke(this, new ModbusTrafficEventArgs(false, Array.Empty<byte>(), DateTimeOffset.UtcNow, watch.Elapsed, ex));
                 _adapter.Close();
+                throw;
+            }
+            catch (ModbusProtocolException ex)
+            {
+                Traffic?.Invoke(this, new ModbusTrafficEventArgs(false, Array.Empty<byte>(), DateTimeOffset.UtcNow, watch.Elapsed, ex));
                 throw;
             }
         }
@@ -116,6 +173,41 @@ namespace DBI.Drivers.Modbus.TCP
             or SocketException
             or TimeoutException
             or ObjectDisposedException;
+
+        private static void ValidateResponse(byte[] request, byte[] response)
+        {
+            if (response.Length < 8) throw new ModbusInvalidResponseException("Response too short");
+            if (response[0] != request[0] || response[1] != request[1])
+                throw new ModbusInvalidResponseException("Transaction ID mismatch");
+            if (response[6] != request[6]) throw new ModbusInvalidResponseException("Unit ID mismatch");
+            byte function = request[7];
+            if (response[7] == (function | 0x80))
+            {
+                if (response.Length != 9) throw new ModbusInvalidResponseException("Invalid exception length");
+                throw new ModbusProtocolException(function, response[8]);
+            }
+            if (response[7] != function) throw new ModbusInvalidResponseException("Function mismatch");
+            if (function is >= 1 and <= 4)
+            {
+                if (request.Length != 12) throw new ModbusInvalidResponseException("Invalid read request length");
+                int quantity = (request[10] << 8) | request[11];
+                int expected = function <= 2 ? (quantity + 7) / 8 : quantity * 2;
+                if (response.Length != 9 + expected || response[8] != expected)
+                    throw new ModbusInvalidResponseException("Byte count or length mismatch");
+            }
+            else if (function is 5 or 6 or 15 or 16)
+            {
+                if (request.Length < 12 || response.Length != 12 || !response.AsSpan(8, 4).SequenceEqual(request.AsSpan(8, 4)))
+                    throw new ModbusInvalidResponseException("Write response mismatch");
+            }
+        }
+
+        private static void ValidateRange(uint address, int count, int maximum)
+        {
+            ValidateAddress(address);
+            if (count < 1 || count > maximum || address + (long)count > 65536)
+                throw new ArgumentOutOfRangeException(nameof(count));
+        }
 
         // ================== PARSERS ==================
 
@@ -131,21 +223,9 @@ namespace DBI.Drivers.Modbus.TCP
                     throw new ModbusInvalidResponseException(
                         $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
-                // PLC exception codes are protocol-valid MBAP frames — do NOT close session (soft / ADR-001).
-                byte respFunc = response[7];
-                if ((respFunc & 0x80) != 0)
-                {
-                    byte errorCode = response.Length > 8 ? response[8] : (byte)0xFF;
-                    throw new ModbusCommunicationException(
-                        $"PLC exception (function=0x{respFunc & 0x7F:X2}, error code={errorCode})");
-                }
-
                 int byteCount = response[8];
                 if (response.Length < 9 + byteCount)
                     throw new ModbusInvalidResponseException($"Response length không khớp ByteCount ({byteCount})");
-                if (byteCount < expectedCount * 2)
-                    throw new ModbusInvalidResponseException(
-                        $"ByteCount {byteCount} too small for {expectedCount} registers");
 
                 ushort[] values = new ushort[expectedCount];
                 for (int i = 0; i < expectedCount; i++)
@@ -171,21 +251,9 @@ namespace DBI.Drivers.Modbus.TCP
                     throw new ModbusInvalidResponseException(
                         $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
-                // PLC exception codes are protocol-valid MBAP frames — do NOT close session (soft / ADR-001).
-                byte respFunc = response[7];
-                if ((respFunc & 0x80) != 0)
-                {
-                    byte errorCode = response.Length > 8 ? response[8] : (byte)0xFF;
-                    throw new ModbusCommunicationException(
-                        $"PLC exception (function=0x{respFunc & 0x7F:X2}, error code={errorCode})");
-                }
-
                 int byteCount = response[8];
                 if (response.Length < 9 + byteCount)
                     throw new ModbusInvalidResponseException($"Response length không khớp ByteCount ({byteCount})");
-                if (byteCount * 8 < expectedCount)
-                    throw new ModbusInvalidResponseException(
-                        $"ByteCount {byteCount} too small for {expectedCount} coils");
 
                 bool[] values = new bool[expectedCount];
                 for (int i = 0; i < expectedCount; i++)
@@ -205,11 +273,6 @@ namespace DBI.Drivers.Modbus.TCP
             {
                 if (response.Length < 8)
                     throw new ModbusInvalidResponseException("Write response quá ngắn");
-
-                ushort respTransId = (ushort)((response[0] << 8) | response[1]);
-                if (respTransId != _messageBuilder.LastTransactionId)
-                    throw new ModbusInvalidResponseException(
-                        $"Transaction ID mismatch (expected {_messageBuilder.LastTransactionId}, got {respTransId})");
 
                 byte respUnit = response[6];
                 byte respFunc = response[7];

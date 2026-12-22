@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace DBI.Drivers.Modbus
@@ -12,6 +12,13 @@ namespace DBI.Drivers.Modbus
         /// Transaction ID của request gần nhất — dùng để verify response (BUG-12).
         /// </summary>
         public ushort LastTransactionId => transactionId;
+
+        public byte[] BuildRaw(byte unitId, byte[] pdu)
+        {
+            ArgumentNullException.ThrowIfNull(pdu);
+            if (pdu.Length < 1 || pdu.Length > 253) throw new ArgumentOutOfRangeException(nameof(pdu));
+            return BuildRequest(unitId, pdu[0], pdu[1..]);
+        }
 
         // ========== Hàm tiện ích ==========
         private byte[] BuildRequest(ushort unitId, byte functionCode, byte[] pduData)

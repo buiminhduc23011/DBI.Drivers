@@ -18,6 +18,9 @@ namespace DBI.Drivers.Modbus.Comm
 
         private readonly string ipAddress;
         private readonly int port;
+        private readonly bool keepAlive;
+        private readonly int connectTimeoutMs = DEFAULT_CONNECT_TIMEOUT_MS;
+        private readonly int responseTimeoutMs = 2000;
 
         /// <summary>
         /// Leftover RX bytes after extracting one MBAP frame (sticky multi-PDU on one socket read).
@@ -40,6 +43,15 @@ namespace DBI.Drivers.Modbus.Comm
             this.port = port;
         }
 
+        public ModbusEthernetAdapter(string ipAddress, int port, ModbusConnectionOptions options) : this(ipAddress, port)
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            options.Validate();
+            keepAlive = options.KeepAlive;
+            connectTimeoutMs = options.ConnectTimeoutMs;
+            responseTimeoutMs = options.ResponseTimeoutMs;
+        }
+
         /// <summary>
         /// Kết nối tới PLC qua Modbus TCP với timeout 5 giây.
         /// Dispose TcpClient cũ trước khi tạo mới để tránh socket zombie.
@@ -53,25 +65,26 @@ namespace DBI.Drivers.Modbus.Comm
 
             _rxLeftover.Clear();
             tcpClient = new TcpClient();
-            tcpClient.ReceiveTimeout = 2000;
-            tcpClient.SendTimeout = 2000;
+            tcpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, keepAlive);
+            tcpClient.ReceiveTimeout = responseTimeoutMs;
+            tcpClient.SendTimeout = responseTimeoutMs;
 
-            using var cts = new CancellationTokenSource(DEFAULT_CONNECT_TIMEOUT_MS);
+            using var cts = new CancellationTokenSource(connectTimeoutMs);
             try
             {
-                var connectTask = tcpClient.ConnectAsync(IPAddress.Parse(ipAddress), port);
-                if (!connectTask.Wait(DEFAULT_CONNECT_TIMEOUT_MS, cts.Token))
+                var connectTask = tcpClient.ConnectAsync(ipAddress, port);
+                if (!connectTask.Wait(connectTimeoutMs, cts.Token))
                 {
                     tcpClient.Close();
                     tcpClient = null;
-                    throw new TimeoutException($"Không thể kết nối tới {ipAddress}:{port} trong {DEFAULT_CONNECT_TIMEOUT_MS}ms");
+                    throw new TimeoutException($"Không thể kết nối tới {ipAddress}:{port} trong {connectTimeoutMs}ms");
                 }
             }
             catch (OperationCanceledException)
             {
                 tcpClient?.Close();
                 tcpClient = null;
-                throw new TimeoutException($"Không thể kết nối tới {ipAddress}:{port} trong {DEFAULT_CONNECT_TIMEOUT_MS}ms");
+                throw new TimeoutException($"Không thể kết nối tới {ipAddress}:{port} trong {connectTimeoutMs}ms");
             }
 
             stream = tcpClient.GetStream();
