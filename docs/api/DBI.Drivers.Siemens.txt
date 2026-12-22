@@ -1,0 +1,128 @@
+assembly DBI.Drivers.Siemens, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+requires Sharp7, Version=1.1.84.0, Culture=neutral, PublicKeyToken=null
+requires System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Text.RegularExpressions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Siemens.ISiemensS7Client : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadBlock(None DBI.Drivers.Siemens.PlcDBBlockRead block)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Object ReadValue(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteValue(None DBI.Drivers.Siemens.PlcTag tag, None System.Object value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+Public, Sealed DBI.Drivers.Siemens.PlcAreaType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType Counter = 4
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType DataBlock = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType Input = 2
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType Memory = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType Output = 3
+  Public, Static, Literal, HasDefault DBI.Drivers.Siemens.PlcAreaType Timer = 5
+Public, BeforeFieldInit DBI.Drivers.Siemens.PlcConfig : System.Object
+  Public, HideBySig, SpecialName System.Boolean get_EnablePlcDebugLog()
+  Public, HideBySig, SpecialName System.Boolean get_UseTsapConnection()
+  Public, HideBySig, SpecialName System.Collections.Generic.List`1[DBI.Drivers.Siemens.PlcDBBlockRead] get_BlockTags()
+  Public, HideBySig, SpecialName System.Collections.Generic.List`1[DBI.Drivers.Siemens.PlcTag] get_Tags()
+  Public, HideBySig, SpecialName System.Int16 get_Rack()
+  Public, HideBySig, SpecialName System.Int16 get_Slot()
+  Public, HideBySig, SpecialName System.Int32 get_ScanRate()
+  Public, HideBySig, SpecialName System.String get_Ip()
+  Public, HideBySig, SpecialName System.String get_LocalTsap()
+  Public, HideBySig, SpecialName System.String get_Name()
+  Public, HideBySig, SpecialName System.String get_RemoteTsap()
+  Public, HideBySig, SpecialName System.Void set_BlockTags(None System.Collections.Generic.List`1[DBI.Drivers.Siemens.PlcDBBlockRead] value)
+  Public, HideBySig, SpecialName System.Void set_EnablePlcDebugLog(None System.Boolean value)
+  Public, HideBySig, SpecialName System.Void set_Ip(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_LocalTsap(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Name(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Rack(None System.Int16 value)
+  Public, HideBySig, SpecialName System.Void set_RemoteTsap(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_ScanRate(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_Slot(None System.Int16 value)
+  Public, HideBySig, SpecialName System.Void set_Tags(None System.Collections.Generic.List`1[DBI.Drivers.Siemens.PlcTag] value)
+  Public, HideBySig, SpecialName System.Void set_UseTsapConnection(None System.Boolean value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.PlcConverters : System.Object
+  Public, Static, HideBySig System.String ResolveAddress(None System.String address)
+  Public, Static, HideBySig System.Void ParseAddress(None System.String input, None System.String dataType, Out DBI.Drivers.Siemens.PlcAreaType& areaType, Out System.Int32& areaNumber, Out System.Int32& offset, Out System.Int32& bitNumber)
+  Public, Static, HideBySig System.Void ParseAddress(None System.String input, Out DBI.Drivers.Siemens.PlcAreaType& areaType, Out System.Int32& areaNumber, Out System.Int32& offset, Out System.Int32& bitNumber)
+Public, BeforeFieldInit DBI.Drivers.Siemens.PlcDBBlockRead : System.Object
+  Public, HideBySig, SpecialName DBI.Drivers.Siemens.PlcAreaType get_AreaType()
+  Public, HideBySig, SpecialName System.Int32 get_AreaNumber()
+  Public, HideBySig, SpecialName System.Int32 get_Length()
+  Public, HideBySig, SpecialName System.Int32 get_StartAddress()
+  Public, HideBySig, SpecialName System.Void set_AreaNumber(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_AreaType(None DBI.Drivers.Siemens.PlcAreaType value)
+  Public, HideBySig, SpecialName System.Void set_Length(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_StartAddress(None System.Int32 value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.PlcDefine : System.Object
+  Public, Static, HideBySig System.Int32 DataType(None System.String dataType, Optional, HasDefault System.Int32 length = 0)
+Public, BeforeFieldInit DBI.Drivers.Siemens.PlcTag : System.Object
+  Public, HideBySig, SpecialName System.Int32 get_DecimalPlaces()
+  Public, HideBySig, SpecialName System.Int32 get_Length()
+  Public, HideBySig, SpecialName System.Int32 get_MaxInputLength()
+  Public, HideBySig, SpecialName System.Object get_Value()
+  Public, HideBySig, SpecialName System.String get_Address()
+  Public, HideBySig, SpecialName System.String get_DataType()
+  Public, HideBySig, SpecialName System.String get_Description()
+  Public, HideBySig, SpecialName System.String get_Name()
+  Public, HideBySig, SpecialName System.String get_NamePlc()
+  Public, HideBySig, SpecialName System.Void set_Address(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_DataType(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_DecimalPlaces(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_Description(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Length(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_MaxInputLength(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_Name(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_NamePlc(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Value(None System.Object value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.PlcTagNumericScaling : System.Object
+  Public, Static, HideBySig System.Boolean AllowsFractionalInput(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Static, HideBySig System.Boolean IsSignedNumericType(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Static, HideBySig System.Boolean IsValidPartialInput(None DBI.Drivers.Siemens.PlcTag tag, None System.String text)
+  Public, Static, HideBySig System.Boolean TryParseInputText(None DBI.Drivers.Siemens.PlcTag tag, None System.String text, None System.Globalization.CultureInfo culture, Out System.Object& value)
+  Public, Static, HideBySig System.Boolean TryParseInputText(None DBI.Drivers.Siemens.PlcTag tag, None System.String text, Out System.Object& value)
+  Public, Static, HideBySig System.Boolean UsesFixedDecimalDisplay(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Static, HideBySig System.Boolean UsesScaledIntegerDisplay(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Static, HideBySig System.String FormatDisplayValue(None DBI.Drivers.Siemens.PlcTag tag, None System.Object value, Optional, HasDefault System.Globalization.CultureInfo culture = null)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.PlcTsap : System.Object
+  Public, Static, HideBySig System.Boolean TryParse(None System.String value, Out System.UInt16& tsap)
+  Public, Static, HideBySig System.String Format(None System.UInt16 tsap)
+  Public, Static, HideBySig System.String Normalize(None System.String value)
+  Public, Static, HideBySig System.UInt16 Parse(None System.String value, None System.String fieldName)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.PlcTypeConverter : System.Object
+  Public, Static, HideBySig System.Byte[] DoubleToBytes(None System.Double value)
+  Public, Static, HideBySig System.Byte[] Int16ToBytes(None System.Int16 value)
+  Public, Static, HideBySig System.Byte[] Int32ToBytes(None System.Int32 value)
+  Public, Static, HideBySig System.Byte[] S7StringToByteArray(None System.String text, None System.Int32 maxLength)
+  Public, Static, HideBySig System.Byte[] SingleToBytes(None System.Single value)
+  Public, Static, HideBySig System.Byte[] UInt16ToBytes(None System.UInt16 value)
+  Public, Static, HideBySig System.Byte[] UInt32ToBytes(None System.UInt32 value)
+  Public, Static, HideBySig System.Double ToDouble(None System.Byte[] buffer, None System.Int32 offset)
+  Public, Static, HideBySig System.Int16 ToInt16(None System.Byte[] buffer, None System.Int32 offset)
+  Public, Static, HideBySig System.Int32 ToInt32(None System.Byte[] buffer, None System.Int32 offset)
+  Public, Static, HideBySig System.Single ToSingle(None System.Byte[] buffer, None System.Int32 offset)
+  Public, Static, HideBySig System.String S7StringFromByteArray(None System.Byte[] buffer, None System.Int32 offset, None System.Int32 maxLength)
+  Public, Static, HideBySig System.UInt16 ToUInt16(None System.Byte[] buffer, None System.Int32 offset)
+  Public, Static, HideBySig System.UInt32 ToUInt32(None System.Byte[] buffer, None System.Int32 offset)
+Public, Sealed, BeforeFieldInit DBI.Drivers.Siemens.SiemensS7Client : System.Object, DBI.Drivers.Siemens.ISiemensS7Client, System.IDisposable
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Byte[] ReadBlock(None DBI.Drivers.Siemens.PlcDBBlockRead block)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Object ReadValue(None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteValue(None DBI.Drivers.Siemens.PlcTag tag, None System.Object value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None DBI.Drivers.Siemens.PlcConfig config)
+  Public, Static, HideBySig System.Collections.Generic.List`1[DBI.Drivers.Siemens.PlcDBBlockRead] BuildReadBlocks(None System.Collections.Generic.IEnumerable`1[DBI.Drivers.Siemens.PlcTag] tags)
+Public, Sealed, BeforeFieldInit DBI.Drivers.Siemens.SiemensS7Exception : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName System.Boolean get_IsTransportError()
+  Public, HideBySig, SpecialName System.Int32 get_Code()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Int32 code, Optional, HasDefault System.Exception innerException = null)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Siemens.SiemensS7ValueCodec : System.Object
+  Public, Static, HideBySig System.Object ConvertWriteValue(None System.Object value, None DBI.Drivers.Siemens.PlcTag tag)
+  Public, Static, HideBySig System.Object ParseValueFromBuffer(None System.Byte[] buffer, None System.Int32 byteOffset, None System.Int32 bitOffset, None System.String type, None System.Int32 length, None DBI.Drivers.Siemens.PlcAreaType areaType)

@@ -1,0 +1,17 @@
+# Căn cứ kỹ thuật
+
+Tra cứu ngày 22-12-2026. Số trang dưới đây là số in trên trang. Các vector kiểm thử do dự án lập từ mô tả trường và ví dụ công khai. Không phân phối tài liệu hãng hoặc dữ liệu thiết bị.
+
+## Mitsubishi Electric
+
+- [MELSEC Communication Protocol Reference Manual SH-080008-AB](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh080008/sh080008ab.pdf), §5.3 tr. 42 trở đi, §8.1–8.3. Subheader, route, length, timer, end code, mã thiết bị, 0401/1401 và 0403. Dùng bảng riêng cho từng module.
+- [MELSEC iQ-F FX5 User’s Manual (SLMP) JY997D56001K](https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d56001/jy997d56001k.pdf), §2.1 tr. 12, §3.1 tr. 16–33, §4.1 tr. 57–62, §4.2 tr. 65–80. CPU tích hợp dùng binary tối đa 960 word hoặc 3584 bit cho 0401/1401, ASCII 480 word hoặc 1792 bit. Không áp mức 7168 bit của bảng E71. 0403 binary tối đa 192 vị trí word cộng double word. Bảng tr. 67 loại ZR trên FX5, binary X/Y dùng hệ 16. Dạng hiển thị X/Y trong chương trình PLC có thể khác.
+- [FX5 User’s Manual (Application) JY997D55401AD](https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d55401/jy997d55401ad.pdf), §6.4 tr. 81–82. Phân bổ thiết bị điều chỉnh được. X/Y tối đa 1777 bát phân tương ứng 3FF hệ 16. Giới hạn cấu hình thực tế có thể nhỏ hơn bảng.
+- [FX5 User’s Manual (Ethernet Communication) JY997D56201U](https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d56201/jy997d56201u.pdf), phần SLMP communication và cấu hình cổng Ethernet.
+- [FX3U-ENET-ADP User’s Manual JY997D45801H](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d45801/jy997d45801h.pdf), §7.1–7.5 tr. 53 trở đi. Frame tương thích A 1E. Không suy từ 3E của FX5U.
+
+## Tra cứu cho các pha tiếp theo
+
+- [KEYENCE KV Series, danh mục manual](https://www.keyence.com/support/user/controls/plc/manual/building/). Cần đối chiếu manual CPU và giao tiếp trước khi dùng ánh xạ relay hoặc MC.
+- [OPC 10000-4 v1.05.07, Services](https://reference.opcfoundation.org/specs/OPC-10000-4/5.9.3), §5.9 Browse/BrowseNext và [UA-.NETStandard](https://github.com/OPCFoundation/UA-.NETStandard). Phải thu hồi continuation point khi dừng.
+- [Sharp7](https://github.com/fbarresi/Sharp7/blob/master/LICENSE) 1.1.84, [System.IO.Ports](https://www.nuget.org/packages/System.IO.Ports/9.0.8) 9.0.8, MIT. Theo nuspec tại nuget.org, Microsoft.NET.Test.Sdk 17.14.1 MIT, xUnit 2.9.3 và runner VS 3.1.5 Apache-2.0 chỉ dùng cho test.

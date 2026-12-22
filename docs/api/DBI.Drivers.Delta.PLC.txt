@@ -1,0 +1,144 @@
+assembly DBI.Drivers.Delta.PLC, Version=1.1.2.0, Culture=neutral, PublicKeyToken=null
+requires DBI.Drivers.Modbus, Version=1.1.1.0, Culture=neutral, PublicKeyToken=null
+requires System.IO.Ports, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+requires System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Delta.PLC.Converters.BcdConverter : System.Object
+  Public, Static, HideBySig System.Int32 ToInt(None System.UInt16 word)
+  Public, Static, HideBySig System.UInt16 FromInt(None System.Int32 value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Delta.PLC.Converters.DoubleWordConverter : System.Object
+  Public, Static, HideBySig System.Int32 ToInt32(None System.UInt16 lowWord, None System.UInt16 highWord)
+  Public, Static, HideBySig System.Int32[] ToInt32Array(None System.UInt16[] words)
+  Public, Static, HideBySig System.UInt16[] FromInt32Array(None System.Int32[] values)
+  Public, Static, HideBySig System.ValueTuple`2[System.UInt16,System.UInt16] FromInt32(None System.Int32 value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Delta.PLC.Converters.FloatConverter : System.Object
+  Public, Static, HideBySig System.Single ToFloat(None System.UInt16 lowWord, None System.UInt16 highWord)
+  Public, Static, HideBySig System.Single[] ToFloatArray(None System.UInt16[] words)
+  Public, Static, HideBySig System.UInt16[] FromFloatArray(None System.Single[] values)
+  Public, Static, HideBySig System.ValueTuple`2[System.UInt16,System.UInt16] FromFloat(None System.Single value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Delta.PLC.Converters.WordConverter : System.Object
+  Public, Static, HideBySig System.Int16 ToInt16(None System.UInt16 word)
+  Public, Static, HideBySig System.Int16[] ToInt16Array(None System.UInt16[] words)
+  Public, Static, HideBySig System.UInt16 FromInt16(None System.Int16 value)
+  Public, Static, HideBySig System.UInt16 ToUInt16(None System.UInt16 word)
+  Public, Static, HideBySig System.UInt16[] FromInt16Array(None System.Int16[] values)
+Public, Sealed DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType C = 6
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType D = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType M = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType S = 4
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType T = 5
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType X = 2
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType Y = 3
+Public, BeforeFieldInit DBI.Drivers.Delta.PLC.DataTypes.PlcTag : System.Object
+  Public, HideBySig, SpecialName DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType get_RegisterType()
+  Public, HideBySig, SpecialName System.Int32 get_Address()
+  Public, HideBySig, SpecialName System.Object get_Value()
+  Public, HideBySig, SpecialName System.String get_Name()
+  Public, HideBySig, SpecialName System.Type get_DataType()
+  Public, HideBySig, SpecialName System.Void set_Address(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_DataType(None System.Type value)
+  Public, HideBySig, SpecialName System.Void set_Name(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_RegisterType(None DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType value)
+  Public, HideBySig, SpecialName System.Void set_Value(None System.Object value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String name, None DBI.Drivers.Delta.PLC.DataTypes.DeltaRegisterType type, None System.Int32 address, None System.Type dataType)
+  Public, Virtual, HideBySig System.String ToString()
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Delta.PLC.DeltaAddressMap : System.Object
+  Public, Static, HideBySig System.UInt16 GetAddress(None System.String area, None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetCAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetDAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetEAddress(None System.Int32 index)
+  Public, Static, HideBySig System.UInt16 GetHCAddress(None System.Int32 index)
+  Public, Static, HideBySig System.UInt16 GetMAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetSAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetSRAddress(None System.Int32 index)
+  Public, Static, HideBySig System.UInt16 GetTAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetXAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+  Public, Static, HideBySig System.UInt16 GetYAddress(None System.Int32 index, Optional, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType type = 0)
+Public, BeforeFieldInit DBI.Drivers.Delta.PLC.DeltaClient : System.Object, DBI.Drivers.Delta.PLC.Interfaces.IDeltaClient, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCStatus(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadM(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadS(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadTStatus(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadX(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadY(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadC(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadD(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadT(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32 ReadBCD(None System.Int32 dRegister)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32 ReadDInt(None System.Int32 start)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32[] ReadDIntArray(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Object Read(None System.String address, Optional, HasDefault System.Int32 count = 1)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Single ReadFloat(None System.Int32 start)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Single[] ReadFloatArray(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Write(None System.String address, None System.Object value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteBCD(None System.Int32 dRegister, None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteC(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteD(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDInt(None System.Int32 start, None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDIntArray(None System.Int32 start, None System.Int32[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteFloat(None System.Int32 start, None System.Single value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteFloatArray(None System.Int32 start, None System.Single[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteM(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteS(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteT(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteY(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_AutoReconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Int32 get_MaxRetry()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Int32 get_ReconnectInterval()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_AutoReconnect(None System.Boolean value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_MaxRetry(None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_ReconnectInterval(None System.Int32 value)
+  Public, HideBySig System.Void StartReconnectLoop()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipOrPort, None System.Int32 portOrBaud, None DBI.Drivers.Delta.PLC.DeltaConnectionType type, Optional, HasDefault System.Byte slaveId = 1)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String portName, None System.Int32 baudRate, None DBI.Drivers.Delta.PLC.DeltaConnectionType type, None System.Int32 dataBits, None System.IO.Ports.StopBits stopBits, None System.IO.Ports.Parity parity, Optional, HasDefault System.Byte slaveId = 1)
+Public, Sealed DBI.Drivers.Delta.PLC.DeltaConnectionType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType Ascii = 3
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType Rtu = 2
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType TcpAS = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Delta.PLC.DeltaConnectionType TcpDVP = 0
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Delta.PLC.Interfaces.IDeltaClient : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadCStatus(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadM(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadS(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadTStatus(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadX(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadY(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadC(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadD(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadT(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32 ReadBCD(None System.Int32 dRegister)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32 ReadDInt(None System.Int32 start)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32[] ReadDIntArray(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Object Read(None System.String address, Optional, HasDefault System.Int32 count = 1)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Single ReadFloat(None System.Int32 start)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Single[] ReadFloatArray(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Write(None System.String address, None System.Object value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteBCD(None System.Int32 dRegister, None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteC(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteD(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDInt(None System.Int32 start, None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDIntArray(None System.Int32 start, None System.Int32[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteFloat(None System.Int32 start, None System.Single value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteFloatArray(None System.Int32 start, None System.Single[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteM(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteS(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteT(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteY(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_AutoReconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Int32 get_MaxRetry()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Int32 get_ReconnectInterval()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_AutoReconnect(None System.Boolean value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_MaxRetry(None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_ReconnectInterval(None System.Int32 value)

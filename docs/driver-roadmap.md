@@ -1,0 +1,29 @@
+# Lộ trình và tiêu chí nghiệm thu
+
+Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng chứng. Firmware chưa xác nhận nếu không ghi riêng. [Nguồn](protocol-sources.md) và [nhật ký](progress.md) ghi căn cứ, kết quả chạy và hạn chế. Không tự suy từ enum, tên dòng máy hay ví dụ của giao thức khác.
+
+| Pha | Phạm vi cần xác minh | Trạng thái ban đầu |
+| --- | --- | --- |
+| 1 | Core, MC 3E TCP binary, FX5U Ethernet tích hợp, 0401/1401 bit và word, 0403 | Chưa triển khai |
+| 1 | FX3U-ENET-ADP 1E, Q/L, iQ-R, 4E, UDP, ASCII theo từng module | Chưa triển khai |
+| 2 | KV-3000/5000/7000/8000 Host Link và MC theo bảng thiết bị riêng, OPC UA client | Chưa triển khai |
+| 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
+| 3 | Omron UDP và Host Link, Modbus TCP server và RTU slave, Delta AH | Chưa triển khai |
+| 4 | EtherNet/IP Explicit Messaging, Logix, XGT FEnet và Cnet | Chưa triển khai |
+| 5 | Panasonic, Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
+
+## Mức bằng chứng
+
+- **Chưa triển khai** khi chưa có đường chạy.
+- **Đã có code** khi có chức năng chạy được nhưng thiếu kiểm thử tương ứng.
+- **Đã kiểm thử mô phỏng** khi có kiểm thử bằng vector độc lập hoặc peer giả. Xem giới hạn theo từng chức năng.
+- **Đã xác minh phần cứng** cần biên bản FAT cho đúng phiên bản CPU, module, firmware và cấu hình.
+- **Bị chặn** ghi cụ thể tài liệu, SDK, quyền hoặc điều kiện cần bổ sung.
+
+## Checklist FAT chỉ thực hiện khi được phép
+
+1. Dùng mạng thử tách biệt, sao lưu cấu hình, xác nhận model, firmware, chế độ, quyền ghi, địa chỉ thử và đường truyền.
+2. So sánh mẫu đọc với phần mềm hãng cho từng radix, mép vùng, từng byte, dấu, số thực và chuỗi. Ghi lại giới hạn PDU, độ trễ và tốc độ polling.
+3. Chỉ ghi vùng thử đã cô lập. Kiểm tra đọc lại và vùng bên cạnh, đối soát thủ công khi mất xác nhận. Không kích đầu ra sản xuất.
+4. Kiểm tra từ chối quyền, ngắt đường truyền, khôi phục, dữ liệu cũ và đóng phiên khi có lệnh đang chờ.
+5. Khôi phục dữ liệu thử, lưu kết quả đã ẩn thông tin nhạy cảm và xác nhận của người phụ trách. Không chạy FAT trong bộ test mặc định.

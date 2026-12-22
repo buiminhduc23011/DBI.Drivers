@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DriverDirectory Condition="'$(DriverDirectory)' == ''">../../artifacts/legacy</DriverDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DBI.Drivers.Modbus">
+      <HintPath>$(DriverDirectory)/DBI.Drivers.Modbus.dll</HintPath>
+    </Reference>
+    <Reference Include="DBI.Drivers.Delta.PLC">
+      <HintPath>$(DriverDirectory)/DBI.Drivers.Delta.PLC.dll</HintPath>
+    </Reference>
+    <Reference Include="DBI.Drivers.Omron">
+      <HintPath>$(DriverDirectory)/DBI.Drivers.Omron.dll</HintPath>
+    </Reference>
+    <Reference Include="DBI.Drivers.Siemens">
+      <HintPath>$(DriverDirectory)/DBI.Drivers.Siemens.dll</HintPath>
+    </Reference>
+    <PackageReference Include="System.IO.Ports" Version="9.0.8" />
+    <PackageReference Include="Sharp7" Version="1.1.84" />
+  </ItemGroup>
+</Project>

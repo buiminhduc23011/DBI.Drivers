@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/DBI.Drivers.Tests/DBI.Drivers.Tests.csproj" />
+  </Folder>
   <Project Path="DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />
   <Project Path="DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
   <Project Path="DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />

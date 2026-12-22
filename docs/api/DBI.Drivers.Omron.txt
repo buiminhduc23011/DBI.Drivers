@@ -1,0 +1,279 @@
+assembly DBI.Drivers.Omron, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+requires System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Net.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Net.Sockets, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Public, BeforeFieldInit DBI.Drivers.Omron.Comm.FinsEthernetAdapter : System.Object, DBI.Drivers.Omron.Comm.IFinsTransport, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Byte[] Read()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Byte[] ReadExact(None System.Int32 length)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Close()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Write(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, Optional, HasDefault System.Int32 port = 9600)
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Omron.Comm.IFinsMaster : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] MemoryAreaRead(None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void MemoryAreaWrite(None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count, None System.Byte[] data)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Byte get_ClientNode()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Byte get_ServerNode()
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Omron.Comm.IFinsTransport : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] Read()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadExact(None System.Int32 length)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Close()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Write(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.Converters.BcdConverter : System.Object
+  Public, Static, HideBySig System.Int32 ToInt(None System.UInt16 word)
+  Public, Static, HideBySig System.UInt16 FromInt(None System.Int32 value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.Converters.DoubleWordConverter : System.Object
+  Public, Static, HideBySig System.Byte[] ToBytes(None System.Int32 value)
+  Public, Static, HideBySig System.Int32 ToInt32(None System.UInt16 highWord, None System.UInt16 lowWord)
+  Public, Static, HideBySig System.Int32 ToInt32FromBytes(None System.Byte[] data, Optional, HasDefault System.Int32 offset = 0)
+  Public, Static, HideBySig System.Int32[] ToInt32Array(None System.UInt16[] words)
+  Public, Static, HideBySig System.UInt16[] FromInt32Array(None System.Int32[] values)
+  Public, Static, HideBySig System.ValueTuple`2[System.UInt16,System.UInt16] FromInt32(None System.Int32 value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.Converters.FloatConverter : System.Object
+  Public, Static, HideBySig System.Byte[] ToBytes(None System.Single value)
+  Public, Static, HideBySig System.Single ToFloat(None System.UInt16 highWord, None System.UInt16 lowWord)
+  Public, Static, HideBySig System.Single ToFloatFromBytes(None System.Byte[] data, Optional, HasDefault System.Int32 offset = 0)
+  Public, Static, HideBySig System.Single[] ToFloatArray(None System.UInt16[] words)
+  Public, Static, HideBySig System.UInt16[] FromFloatArray(None System.Single[] values)
+  Public, Static, HideBySig System.ValueTuple`2[System.UInt16,System.UInt16] FromFloat(None System.Single value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.Converters.StringConverter : System.Object
+  Public, Static, HideBySig System.Byte[] ToBytes(None System.String value, None System.Int32 byteLength)
+  Public, Static, HideBySig System.String ToString(None System.UInt16[] words)
+  Public, Static, HideBySig System.String ToStringFromBytes(None System.Byte[] data)
+  Public, Static, HideBySig System.UInt16[] FromString(None System.String value, None System.Int32 maxWords)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.Converters.WordConverter : System.Object
+  Public, Static, HideBySig System.Byte[] ToBigEndianBytes(None System.UInt16[] words)
+  Public, Static, HideBySig System.Int16 ToInt16(None System.UInt16 word)
+  Public, Static, HideBySig System.Int16[] ToInt16Array(None System.UInt16[] words)
+  Public, Static, HideBySig System.Int16[] ToInt16ArrayFromBytes(None System.Byte[] data)
+  Public, Static, HideBySig System.UInt16 FromInt16(None System.Int16 value)
+  Public, Static, HideBySig System.UInt16 ToUInt16(None System.UInt16 word)
+  Public, Static, HideBySig System.UInt16[] FromBigEndianBytes(None System.Byte[] data)
+  Public, Static, HideBySig System.UInt16[] FromInt16Array(None System.Int16[] values)
+Public, Sealed DBI.Drivers.Omron.DataTypes.OmronMemoryArea : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea AR = 3
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea CIO = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea CNT = 7
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea DM = 4
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea EM = 5
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea HR = 2
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea TIM = 6
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.DataTypes.OmronMemoryArea WR = 1
+Public, BeforeFieldInit DBI.Drivers.Omron.DataTypes.OmronTag : System.Object
+  Public, HideBySig, SpecialName DBI.Drivers.Omron.DataTypes.OmronMemoryArea get_MemoryArea()
+  Public, HideBySig, SpecialName System.Int32 get_Address()
+  Public, HideBySig, SpecialName System.Int32 get_BitOffset()
+  Public, HideBySig, SpecialName System.Object get_Value()
+  Public, HideBySig, SpecialName System.String get_Name()
+  Public, HideBySig, SpecialName System.Type get_DataType()
+  Public, HideBySig, SpecialName System.Void set_Address(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_BitOffset(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_DataType(None System.Type value)
+  Public, HideBySig, SpecialName System.Void set_MemoryArea(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea value)
+  Public, HideBySig, SpecialName System.Void set_Name(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Value(None System.Object value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, BeforeFieldInit DBI.Drivers.Omron.Exceptions.FinsEndCodeException : DBI.Drivers.Omron.Exceptions.FinsException, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName System.Byte get_MainCode()
+  Public, HideBySig, SpecialName System.Byte get_SubCode()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Byte mainCode, None System.Byte subCode)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Byte mainCode, None System.Byte subCode, None System.String message)
+  Public, Static, HideBySig System.String GetMessage(None System.Byte mainCode, None System.Byte subCode)
+Public, BeforeFieldInit DBI.Drivers.Omron.Exceptions.FinsException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Omron.Exceptions.FinsNetworkException : DBI.Drivers.Omron.Exceptions.FinsException, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Omron.Interfaces.IOmronClient : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadAR(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadCIO(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadCNTStatus(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadHR(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadTIMStatus(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadWR(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadARWord(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadCIOWord(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadCNT(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadDM(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadEM(None System.Int32 bank, None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadHRWord(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadTIM(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int16[] ReadWRWord(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32 ReadBCD(None System.Int32 dmRegister)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32 ReadDMInt(None System.Int32 start)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Int32[] ReadDMIntArray(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Object Read(None System.String address, Optional, HasDefault System.Int32 count = 1)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Single ReadDMFloat(None System.Int32 start)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Single[] ReadDMFloatArray(None System.Int32 start, None System.Int32 count)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.String ReadString(None System.Int32 dmStart, None System.Int32 wordCount)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Write(None System.String address, None System.Object value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteBCD(None System.Int32 dmRegister, None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteCIO(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteCIOWord(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteCNT(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDM(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDMFloat(None System.Int32 start, None System.Single value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDMFloatArray(None System.Int32 start, None System.Single[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDMInt(None System.Int32 start, None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteDMIntArray(None System.Int32 start, None System.Int32[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteEM(None System.Int32 bank, None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteHR(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteHRWord(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteString(None System.Int32 dmStart, None System.String value, None System.Int32 maxWords)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteTIM(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteWR(None System.Int32 start, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteWRWord(None System.Int32 start, None System.Int16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_AutoReconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Int32 get_MaxRetry()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Int32 get_ReconnectInterval()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_AutoReconnect(None System.Boolean value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_MaxRetry(None System.Int32 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Void set_ReconnectInterval(None System.Int32 value)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.OmronAddressMap : System.Object
+  Public, Static, HideBySig System.Byte GetAreaCode(None System.String areaName, Optional, HasDefault System.Boolean isBit = False, Optional, HasDefault System.Int32 emBank = 0)
+  Public, Static, HideBySig System.Byte GetBitAreaCode(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea area, Optional, HasDefault System.Int32 emBank = 0)
+  Public, Static, HideBySig System.Byte GetWordAreaCode(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea area, Optional, HasDefault System.Int32 emBank = 0)
+  Public, Static, HideBySig System.UInt16 GetWireAddress(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea area, None System.Int32 index)
+  Public, Static, HideBySig System.ValueTuple`4[DBI.Drivers.Omron.DataTypes.OmronMemoryArea,System.Int32,System.Int32,System.Int32] ParseAddress(None System.String address)
+  Public, Static, HideBySig System.Void ValidateAddress(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea area, None System.Int32 index)
+  Public, Static, HideBySig System.Void ValidateRange(None DBI.Drivers.Omron.DataTypes.OmronMemoryArea area, None System.Int32 start, None System.Int32 count)
+  Public, Static, Literal, HasDefault System.Byte AR_BIT = 51
+  Public, Static, Literal, HasDefault System.Byte AR_WORD = 179
+  Public, Static, Literal, HasDefault System.Byte CIO_BIT = 48
+  Public, Static, Literal, HasDefault System.Byte CIO_WORD = 176
+  Public, Static, Literal, HasDefault System.Byte CNT_PV = 137
+  Public, Static, Literal, HasDefault System.Byte CNT_STATUS = 9
+  Public, Static, Literal, HasDefault System.Byte DM_BIT = 2
+  Public, Static, Literal, HasDefault System.Byte DM_WORD = 130
+  Public, Static, Literal, HasDefault System.Byte EM_BIT = 32
+  Public, Static, Literal, HasDefault System.Byte EM_WORD = 160
+  Public, Static, Literal, HasDefault System.Byte HR_BIT = 50
+  Public, Static, Literal, HasDefault System.Byte HR_WORD = 178
+  Public, Static, Literal, HasDefault System.Byte TIM_PV = 137
+  Public, Static, Literal, HasDefault System.Byte TIM_STATUS = 9
+  Public, Static, Literal, HasDefault System.Byte WR_BIT = 49
+  Public, Static, Literal, HasDefault System.Byte WR_WORD = 177
+  Public, Static, Literal, HasDefault System.Int32 CNT_ADDRESS_OFFSET = 32768
+  Public, Static, Literal, HasDefault System.Int32 MAX_EM_BANK = 12
+Public, BeforeFieldInit DBI.Drivers.Omron.OmronClient : System.Object, DBI.Drivers.Omron.Interfaces.IOmronClient, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadAR(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCIO(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCNTStatus(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadHR(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadTIMStatus(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadWR(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadARWord(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadCIOWord(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadCNT(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadDM(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadEM(None System.Int32 bank, None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadHRWord(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadTIM(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int16[] ReadWRWord(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32 ReadBCD(None System.Int32 dmRegister)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32 ReadDMInt(None System.Int32 start)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Int32[] ReadDMIntArray(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Object Read(None System.String address, Optional, HasDefault System.Int32 count = 1)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Single ReadDMFloat(None System.Int32 start)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Single[] ReadDMFloatArray(None System.Int32 start, None System.Int32 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.String ReadString(None System.Int32 dmStart, None System.Int32 wordCount)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Write(None System.String address, None System.Object value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteBCD(None System.Int32 dmRegister, None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteCIO(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteCIOWord(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteCNT(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDM(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDMFloat(None System.Int32 start, None System.Single value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDMFloatArray(None System.Int32 start, None System.Single[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDMInt(None System.Int32 start, None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteDMIntArray(None System.Int32 start, None System.Int32[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteEM(None System.Int32 bank, None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteHR(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteHRWord(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteString(None System.Int32 dmStart, None System.String value, None System.Int32 maxWords)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteTIM(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteWR(None System.Int32 start, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteWRWord(None System.Int32 start, None System.Int16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_AutoReconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Int32 get_MaxRetry()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Int32 get_ReconnectInterval()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_AutoReconnect(None System.Boolean value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_MaxRetry(None System.Int32 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Void set_ReconnectInterval(None System.Int32 value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, Optional, HasDefault System.Int32 port = 9600, Optional, HasDefault DBI.Drivers.Omron.OmronConnectionType connectionType = 0)
+Public, Sealed DBI.Drivers.Omron.OmronConnectionType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.OmronConnectionType FinsTcp = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.OmronConnectionType FinsUdp = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Omron.OmronConnectionType Hostlink = 2
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Omron.TCP.FinsMessage : System.Object
+  Public, Static, HideBySig System.Byte NextSid()
+  Public, Static, HideBySig System.Byte[] BuildFinsHeader(None System.Byte destNode, None System.Byte srcNode, None System.Byte sid)
+  Public, Static, HideBySig System.Byte[] BuildMemoryAreaRead(None System.Byte destNode, None System.Byte srcNode, None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count)
+  Public, Static, HideBySig System.Byte[] BuildMemoryAreaWrite(None System.Byte destNode, None System.Byte srcNode, None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count, None System.Byte[] data)
+  Public, Static, HideBySig System.Byte[] BuildNodeAddressRequest(Optional, HasDefault System.Byte clientNode = 0)
+  Public, Static, HideBySig System.Byte[] ExtractReadData(None System.Byte[] response)
+  Public, Static, HideBySig System.ValueTuple`2[System.Byte,System.Byte] ParseEndCode(None System.Byte[] response)
+  Public, Static, HideBySig System.ValueTuple`2[System.Byte,System.Byte] ParseNodeAddressResponse(None System.Byte[] response)
+  Public, Static, HideBySig System.Void ResetSid()
+  Public, Static, HideBySig System.Void ValidateResponseEcho(None System.Byte[] requestFrame, None System.Byte[] responseFrame)
+  Public, Static, Literal, HasDefault System.Byte CMD_MEMORY_AREA_READ_HI = 1
+  Public, Static, Literal, HasDefault System.Byte CMD_MEMORY_AREA_READ_LO = 1
+  Public, Static, Literal, HasDefault System.Byte CMD_MEMORY_AREA_WRITE_HI = 1
+  Public, Static, Literal, HasDefault System.Byte CMD_MEMORY_AREA_WRITE_LO = 2
+  Public, Static, Literal, HasDefault System.Byte DNA_LOCAL = 0
+  Public, Static, Literal, HasDefault System.Byte GCT = 2
+  Public, Static, Literal, HasDefault System.Byte ICF_COMMAND = 128
+  Public, Static, Literal, HasDefault System.Byte ICF_RESPONSE = 192
+  Public, Static, Literal, HasDefault System.Byte RSV = 0
+  Public, Static, Literal, HasDefault System.Byte UNIT_CPU = 0
+  Public, Static, Literal, HasDefault System.Int32 FINS_HEADER_SIZE = 10
+  Public, Static, Literal, HasDefault System.Int32 FINS_SID_OFFSET = 9
+  Public, Static, Literal, HasDefault System.Int32 TCP_HEADER_SIZE = 16
+Public, BeforeFieldInit DBI.Drivers.Omron.TCP.FinsTcpHeader : System.Object
+  Public, HideBySig System.Byte[] ToBytes()
+  Public, HideBySig, SpecialName System.UInt32 get_Command()
+  Public, HideBySig, SpecialName System.UInt32 get_ErrorCode()
+  Public, HideBySig, SpecialName System.UInt32 get_Length()
+  Public, HideBySig, SpecialName System.Void set_Command(None System.UInt32 value)
+  Public, HideBySig, SpecialName System.Void set_ErrorCode(None System.UInt32 value)
+  Public, HideBySig, SpecialName System.Void set_Length(None System.UInt32 value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig DBI.Drivers.Omron.TCP.FinsTcpHeader FromBytes(None System.Byte[] data)
+  Public, Static, InitOnly System.Byte[] FINS_MAGIC
+  Public, Static, Literal, HasDefault System.UInt32 CMD_FINS_FRAME = 2
+  Public, Static, Literal, HasDefault System.UInt32 CMD_NODE_ADDRESS_RECV = 1
+  Public, Static, Literal, HasDefault System.UInt32 CMD_NODE_ADDRESS_SEND = 0
+Public, BeforeFieldInit DBI.Drivers.Omron.TCP.FinsTcpMaster : System.Object, DBI.Drivers.Omron.Comm.IFinsMaster, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Byte[] MemoryAreaRead(None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void MemoryAreaWrite(None System.Byte areaCode, None System.UInt16 address, None System.Byte bitOffset, None System.UInt16 count, None System.Byte[] data)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Byte get_ClientNode()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Byte get_ServerNode()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, Optional, HasDefault System.Int32 port = 9600)

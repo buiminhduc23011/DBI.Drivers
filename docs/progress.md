@@ -1,0 +1,10 @@
+# Nhật ký kiểm chứng
+
+Mọi số liệu dưới đây của chính solution này. Thứ tự số là đạt / lỗi / bỏ qua. Chưa có kiểm tra phần cứng.
+
+## 22-12-2026 · Đường cơ sở
+
+- Git sạch tại `22c7bca`, Windows x64, SDK 11.0.101, runtime 8.0.26. Solution ban đầu có 4 thư viện, chưa có project test. Restore từ nuget.org và build Release thành công, 0 lỗi, 0 cảnh báo. Xem [dependency và API](compatibility.md).
+- Đã đọc các luồng tiêu thụ driver, test và quy tắc lập batch có sẵn ở chế độ chỉ đọc. Các yêu cầu rút ra gồm tránh đọc xuyên khoảng trống, phân biệt bit với word 16 điểm, theo dõi snapshot và hủy poll, kiểm tra route trước khi giải mã, giữ mã lỗi PLC, không dùng lại phiên sau frame thiếu. GUI và lịch polling thuộc ứng dụng.
+- `dotnet test tests/DBI.Drivers.Tests -c Release` cho 5 / 0 / 0. Consumer biên dịch từ DLL nền chạy thành công. Mốc chữ trong `docs/api`, không đưa DLL gốc vào Git.
+- Rủi ro còn lại là cấu hình vùng nhớ thực, biến thể lệnh và giới hạn riêng theo CPU. Bước kế tiếp là FX5U TCP 3E với peer độc lập.

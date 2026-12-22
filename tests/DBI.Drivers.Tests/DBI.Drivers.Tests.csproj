@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
+    <ProjectReference Include="../../DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />
+    <ProjectReference Include="../../DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />
+    <ProjectReference Include="../../DBI.Drivers.Siemens/DBI.Drivers.Siemens.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <Using Include="Xunit" />
+    <None Include="../../docs/api/*.txt" Link="api/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,430 @@
+assembly DBI.Drivers.Modbus, Version=1.1.1.0, Culture=neutral, PublicKeyToken=null
+requires System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.ComponentModel.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.IO.Ports, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+requires System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+requires System.Net.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Net.Sockets, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+requires System.Threading.Thread, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+Public, BeforeFieldInit DBI.Drivers.Modbus.ASCII.ModbusASCIIMaster : System.Object, DBI.Drivers.Modbus.Comm.IUnifiedModbusMaster, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadDiscreteInputs(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadHoldingRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadInputRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleCoil(None System.Byte slaveId, None System.UInt32 address, None System.Boolean value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleRegister(None System.Byte slaveId, None System.UInt32 address, None System.UInt16 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig System.Byte[] TransactAdu(None System.Byte[] adu, Optional, HasDefault System.Boolean expectResponse = True)
+  Public, HideBySig System.Byte[] TransactPdu(None System.Byte unitId, None System.Byte[] pdu, Optional, HasDefault System.Boolean expectResponse = True)
+  Public, HideBySig, SpecialName System.Void add_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName System.Void remove_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None DBI.Drivers.Modbus.Comm.ModbusSerialPortAdapter adapter, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.IO.Ports.SerialPort sp, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.IO.Ports.SerialPort sp, Optional, HasDefault System.Int32 readTimeoutMs = 500)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String portName, None System.Int32 baudRate, None System.Int32 dataBits, None System.IO.Ports.StopBits stopBits, None System.IO.Ports.Parity parity, Optional, HasDefault System.Int32 readTimeoutMs = 500)
+  Public, Static, HideBySig System.Byte[] DecodeResponse(None System.String request, None System.String response)
+Public, BeforeFieldInit DBI.Drivers.Modbus.ASCII.ModbusASCIIMessage : DBI.Drivers.Modbus.Comm.BaseMessage
+  Public, HideBySig System.String ReadCoilStatusMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.String ReadHoldingRegistersMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.String ReadInputRegistersMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.String ReadInputStatusMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.String ReportSlaveIDMessage(None System.Byte slaveAddress)
+  Public, HideBySig System.String WriteMultipleCoilsMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values, None System.Int32 coilCount)
+  Public, HideBySig System.String WriteMultipleRegistersMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values)
+  Public, HideBySig System.String WriteSingleCoilMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Boolean value)
+  Public, HideBySig System.String WriteSingleRegisterMessage(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte ComputeLrc(None System.ReadOnlySpan`1[System.Byte] data)
+Public, Abstract, BeforeFieldInit DBI.Drivers.Modbus.Comm.BaseMessage : System.Object
+  Family, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_01 = 1
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_02 = 2
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_03 = 3
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_04 = 4
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_05 = 5
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_06 = 6
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_15 = 15
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_16 = 16
+  Family, Static, Literal, HasDefault System.Byte FUNCTION_17 = 17
+  Family, Static, Literal, HasDefault System.String CONNECTED = "CONNECTED"
+  Family, Static, Literal, HasDefault System.String DISCONNECTED = "DISCONNECTED"
+  Public, HideBySig System.Void ModbusExcetion(None System.Byte[] messageReceived)
+  Public, Static, HideBySig System.Collections.Generic.Dictionary`2[System.Int32,System.String] GetCommands()
+Public, Sealed DBI.Drivers.Modbus.Comm.EventConnectionStateChanged : System.MulticastDelegate, System.ICloneable, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Object object, None System.IntPtr method)
+  Public, Virtual, HideBySig, VtableLayoutMask System.IAsyncResult BeginInvoke(None System.String status, None System.AsyncCallback callback, None System.Object object)
+  Public, Virtual, HideBySig, VtableLayoutMask System.Void EndInvoke(None System.IAsyncResult result)
+  Public, Virtual, HideBySig, VtableLayoutMask System.Void Invoke(None System.String status)
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Modbus.Comm.IModbusMaster :
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadCoilStatus(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadHoldingRegisters(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadInputRegisters(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] ReadInputStatus(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] WriteMultipleCoils(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] WriteMultipleRegisters(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] WriteSingleCoil(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Boolean value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] WriteSingleRegister(None System.Byte slaveAddress, None System.UInt32 startAddress, None System.Byte[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connection()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnection()
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Modbus.Comm.IModbusTCPMaster :
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadCoils(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.UInt16[] ReadHoldingRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.UInt16[] ReadInputRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteMultipleRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteSingleCoil(None System.UInt16 unitId, None System.UInt16 address, None System.Boolean value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteSingleRegister(None System.UInt16 unitId, None System.UInt16 address, None System.UInt16 value)
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Modbus.Comm.IModbusTransport : , System.IDisposable
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Byte[] Read()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Close()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Write(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+Public, ClassSemanticsMask, Abstract, BeforeFieldInit DBI.Drivers.Modbus.Comm.IUnifiedModbusMaster :
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Boolean[] ReadDiscreteInputs(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.UInt16[] ReadHoldingRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.UInt16[] ReadInputRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Connect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void Disconnect()
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteMultipleCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.Boolean[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteMultipleRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16[] values)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteSingleCoil(None System.Byte slaveId, None System.UInt32 address, None System.Boolean value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract System.Void WriteSingleRegister(None System.Byte slaveId, None System.UInt32 address, None System.UInt16 value)
+  Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName System.Boolean get_IsConnected()
+Public, Sealed, BeforeFieldInit DBI.Drivers.Modbus.Comm.ModbusConnectionOptions : System.Object
+  Public, HideBySig, SpecialName System.Boolean get_DtrEnable()
+  Public, HideBySig, SpecialName System.Boolean get_KeepAlive()
+  Public, HideBySig, SpecialName System.Boolean get_RemoveEcho()
+  Public, HideBySig, SpecialName System.Boolean get_RtsEnable()
+  Public, HideBySig, SpecialName System.Boolean get_ToggleRtsOnWrite()
+  Public, HideBySig, SpecialName System.IO.Ports.Handshake get_Handshake()
+  Public, HideBySig, SpecialName System.Int32 get_ConnectTimeoutMs()
+  Public, HideBySig, SpecialName System.Int32 get_InterFrameDelayMs()
+  Public, HideBySig, SpecialName System.Int32 get_ResponseTimeoutMs()
+  Public, HideBySig, SpecialName System.Int32 get_RtsPostDelayMs()
+  Public, HideBySig, SpecialName System.Int32 get_RtsPreDelayMs()
+  Public, HideBySig, SpecialName System.Void set_ConnectTimeoutMs(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_DtrEnable(None System.Boolean value)
+  Public, HideBySig, SpecialName System.Void set_Handshake(None System.IO.Ports.Handshake value)
+  Public, HideBySig, SpecialName System.Void set_InterFrameDelayMs(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_KeepAlive(None System.Boolean value)
+  Public, HideBySig, SpecialName System.Void set_RemoveEcho(None System.Boolean value)
+  Public, HideBySig, SpecialName System.Void set_ResponseTimeoutMs(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_RtsEnable(None System.Boolean value)
+  Public, HideBySig, SpecialName System.Void set_RtsPostDelayMs(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_RtsPreDelayMs(None System.Int32 value)
+  Public, HideBySig, SpecialName System.Void set_ToggleRtsOnWrite(None System.Boolean value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, BeforeFieldInit DBI.Drivers.Modbus.Comm.ModbusEthernetAdapter : System.Object, System.IDisposable
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, HideBySig System.Byte[] Read()
+  Public, HideBySig System.Byte[] ReadExact(None System.Int32 length)
+  Public, HideBySig System.Byte[] ReadMbapFrame()
+  Public, HideBySig System.Void Close()
+  Public, HideBySig System.Void Connect()
+  Public, HideBySig System.Void FailSession()
+  Public, HideBySig System.Void Write(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Public, HideBySig, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, None System.Int32 port)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, None System.Int32 port, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, Static, Literal, HasDefault System.Int32 MaxMbapLength = 260
+Public, BeforeFieldInit DBI.Drivers.Modbus.Comm.ModbusSerialPortAdapter : System.Object, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Int32 ReadEchoByte()
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void DrainOutput()
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void SendBytes(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void SetRts(None System.Boolean enabled)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, HideBySig System.Byte[] Read()
+  Public, HideBySig System.Byte[] ReadBytes(None System.Int32 expectedBytes, Optional, HasDefault System.Int32 timeoutMs = 500)
+  Public, HideBySig System.Byte[] ReadRtuResponse(None System.Int32 normalLength, None System.Int32 timeoutMs)
+  Public, HideBySig System.Void Close()
+  Public, HideBySig System.Void Connect()
+  Public, HideBySig System.Void WriteLine(None System.String data)
+  Public, HideBySig, SpecialName System.Boolean get_IsOpen()
+  Public, HideBySig, SpecialName System.Void add_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName System.Void remove_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.IO.Ports.SerialPort serialPort)
+  Public, Virtual, HideBySig, VtableLayoutMask System.Byte[] ReadDelimitedRtu(None System.Int32 timeoutMs)
+  Public, Virtual, HideBySig, VtableLayoutMask System.String ReadLine()
+  Public, Virtual, HideBySig, VtableLayoutMask System.Void Write(None System.Byte[] data, None System.Int32 offset, None System.Int32 size)
+  Public, Virtual, HideBySig, VtableLayoutMask System.Void WriteWithoutResponse(None System.Byte[] data)
+Public, Sealed, BeforeFieldInit DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs : System.EventArgs
+  Public, HideBySig, SpecialName System.Boolean get_IsTransmit()
+  Public, HideBySig, SpecialName System.Byte[] get_Data()
+  Public, HideBySig, SpecialName System.DateTimeOffset get_Timestamp()
+  Public, HideBySig, SpecialName System.Exception get_Error()
+  Public, HideBySig, SpecialName System.TimeSpan get_Elapsed()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Boolean isTransmit, None System.Byte[] data, None System.DateTimeOffset timestamp, None System.TimeSpan elapsed, None System.Exception error)
+Public, BeforeFieldInit DBI.Drivers.Modbus.Conversion : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] HexToBytes(None System.String hex)
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.Bit : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Boolean GetValue(None System.Byte value, None System.Int32 bit)
+  Public, Static, HideBySig System.Boolean[] ToArray(None System.Byte[] value)
+  Public, Static, HideBySig System.Boolean[] ToArray(None System.Byte[] value, None System.Int32 count)
+  Public, Static, HideBySig System.Byte ClearBit(None System.Byte value, None System.Int32 bit)
+  Public, Static, HideBySig System.Byte SetBit(None System.Byte value, None System.Int32 bit)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Boolean[] bits)
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.ByteArray : System.Object
+  Public, HideBySig System.Void Add(None System.Byte item)
+  Public, HideBySig System.Void Add(None System.Byte[] items)
+  Public, HideBySig System.Void Clear()
+  Public, HideBySig, SpecialName System.Byte[] get_array()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Int32 size)
+Public, Sealed DBI.Drivers.Modbus.DataTypes.ConnectionType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.ConnectionType Ethernet = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.ConnectionType SerialPort = 1
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.DInt : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Int32 value)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Int32[] value)
+  Public, Static, HideBySig System.Int32 CDWord(None System.Int64 value)
+  Public, Static, HideBySig System.Int32 FromByteArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.Int32 FromBytes(None System.Byte v1, None System.Byte v2, None System.Byte v3, None System.Byte v4)
+  Public, Static, HideBySig System.Int32[] ToArray(None System.Byte[] bytes)
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.DWord : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.UInt32 value)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.UInt32[] value)
+  Public, Static, HideBySig System.UInt32 FromByteArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.UInt32 FromBytes(None System.Byte param1, None System.Byte param2, None System.Byte param3, None System.Byte param4)
+  Public, Static, HideBySig System.UInt32[] ToArray(None System.Byte[] bytes)
+Public, Sealed DBI.Drivers.Modbus.DataTypes.DataType : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Bit = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Byte = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType DInt = 3
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType DReal1 = 8
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType DReal2 = 9
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType DWord = 5
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Int = 2
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Long1 = 10
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Long2 = 11
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Real1 = 6
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Real2 = 7
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.DataType Word = 4
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.Int : System.Object
+  Public, HideBySig, SpecialName System.Int16 get_Value()
+  Public, HideBySig, SpecialName System.Void set_Value(None System.Int16 value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Int16 value)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Int16[] value)
+  Public, Static, HideBySig System.Int16 CWord(None System.Int32 value)
+  Public, Static, HideBySig System.Int16 FromByteArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.Int16 FromBytes(None System.Byte LoVal, None System.Byte HiVal)
+  Public, Static, HideBySig System.Int16[] ToArray(None System.Byte[] bytes)
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.Memory`1 : System.Object
+  Public, HideBySig, SpecialName System.String get_Address()
+  Public, HideBySig, SpecialName System.Void set_Address(None System.String value)
+  Public, HideBySig, SpecialName System.Void set_Value(None T value)
+  Public, HideBySig, SpecialName T get_Value()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String address, None T value)
+Public, Sealed DBI.Drivers.Modbus.DataTypes.Mode : System.Enum (System.Int32), System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  Public, SpecialName, RTSpecialName System.Int32 value__
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.Mode ASCII = 1
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.Mode RTU = 0
+  Public, Static, Literal, HasDefault DBI.Drivers.Modbus.DataTypes.Mode TCP = 2
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.Real : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Single value)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.Single[] value)
+  Public, Static, HideBySig System.Single FromByteArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.Single FromDWord(None System.Int32 value)
+  Public, Static, HideBySig System.Single FromDWord(None System.UInt32 value)
+  Public, Static, HideBySig System.Single ToFloat(None System.Byte[] bytes)
+  Public, Static, HideBySig System.Single[] ToArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.Single[] ToArrayInverse(None System.Byte[] bytes)
+Public, BeforeFieldInit DBI.Drivers.Modbus.DataTypes.Word : System.Object
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.UInt16 value)
+  Public, Static, HideBySig System.Byte[] ToByteArray(None System.UInt16[] value)
+  Public, Static, HideBySig System.UInt16 FromByteArray(None System.Byte[] bytes)
+  Public, Static, HideBySig System.UInt16 FromBytes(None System.Byte LoVal, None System.Byte HiVal)
+  Public, Static, HideBySig System.UInt16[] ToArray(None System.Byte[] bytes)
+Public, BeforeFieldInit DBI.Drivers.Modbus.Exceptions.ModbusCommunicationException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.Exceptions.ModbusInvalidResponseException : DBI.Drivers.Modbus.Exceptions.ModbusCommunicationException, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String detail)
+Public, BeforeFieldInit DBI.Drivers.Modbus.Exceptions.ModbusNoResponseException : DBI.Drivers.Modbus.Exceptions.ModbusCommunicationException, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(Optional, HasDefault System.String detail = "")
+Public, BeforeFieldInit DBI.Drivers.Modbus.Exceptions.ModbusProtocolException : DBI.Drivers.Modbus.Exceptions.ModbusCommunicationException, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName System.Byte get_ExceptionCode()
+  Public, HideBySig, SpecialName System.Byte get_FunctionCode()
+  Public, HideBySig, SpecialName System.String get_Description()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.Byte functionCode, None System.Byte exceptionCode)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Modbus.Exceptions.ModbusSessionErrors : System.Object
+  Public, Static, HideBySig System.Boolean IsSessionError(None System.Exception ex)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.AcknowledgeException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.GatewayPathUnavailableException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.GatewayTargetDeviceFailedToRespondException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, Abstract, Sealed, BeforeFieldInit DBI.Drivers.Modbus.INException.IMessage : System.Object
+  Public, Static, Literal, HasDefault System.String ACKNOWLEDGE = "05/0x05: Acknowledge."
+  Public, Static, Literal, HasDefault System.String GATEWAY_PATH_UNAVAILABLE = "10/0x0A: Gateway Path Unavailable."
+  Public, Static, Literal, HasDefault System.String GATEWAY_TARGET_DEVICE_FAILED_TO_RESPOND = "11/0x0B: Gateway Target Device Failed to respond."
+  Public, Static, Literal, HasDefault System.String ILLEGAL_DATA_ADDRESS = "02/0x02: Illegal Data Address."
+  Public, Static, Literal, HasDefault System.String ILLEGAL_DATA_VALUE = "03/0x03: Illegal Data Value."
+  Public, Static, Literal, HasDefault System.String ILLEGAL_FUNCTION = "01/0x01: Illegal Function."
+  Public, Static, Literal, HasDefault System.String ILLEGAL_MODBUS_MODE = "18/0x12: Illegal modbus mode."
+  Public, Static, Literal, HasDefault System.String MEMORY_PARITY_ERROR = "08/0x08: Memory Parity Error."
+  Public, Static, Literal, HasDefault System.String NEGATIVE_KNOWLEDGEMENT = "07/0x07: NAK \u2013 Negative Acknowledgement.s"
+  Public, Static, Literal, HasDefault System.String NOT_CONNECT_TO_SERVER = "00/0x00: Timeout connecting to slave"
+  Public, Static, Literal, HasDefault System.String SLAVE_DEVICE_BUSY = "06/0x06: Slave Device Busy."
+  Public, Static, Literal, HasDefault System.String SLAVE_DEVICE_FAILURE = "04/0x04: Failure In Associated Device."
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IPAdressNotAvailableException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IllegalDataAddressException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IllegalDataValueException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IllegalFunctionException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IllegalIPAddressException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.IllegalModbusModeException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.MemoryParityErrorException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.NegativeKnowledgementException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.SlaveDeviceBusyException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.INException.SlaveDeviceFailureException : System.Exception, System.Runtime.Serialization.ISerializable
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Exception innerException, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String format, None System.Object[] args)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String message, None System.Exception innerException)
+Public, BeforeFieldInit DBI.Drivers.Modbus.ModbusTCPMessage : System.Object
+  Public, HideBySig System.Byte[] BuildRaw(None System.Byte unitId, None System.Byte[] pdu)
+  Public, HideBySig System.Byte[] ReadCoils(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.Byte[] ReadDiscreteInputs(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.Byte[] ReadHoldingRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.Byte[] ReadInputRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16 numberOfPoints)
+  Public, HideBySig System.Byte[] WriteMultipleCoils(None System.UInt16 unitId, None System.UInt16 startAddress, None System.Boolean[] values)
+  Public, HideBySig System.Byte[] WriteMultipleRegisters(None System.UInt16 unitId, None System.UInt16 startAddress, None System.UInt16[] values)
+  Public, HideBySig System.Byte[] WriteSingleCoil(None System.UInt16 unitId, None System.UInt16 address, None System.Boolean value)
+  Public, HideBySig System.Byte[] WriteSingleRegister(None System.UInt16 unitId, None System.UInt16 address, None System.UInt16 value)
+  Public, HideBySig, SpecialName System.UInt16 get_LastTransactionId()
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+Public, BeforeFieldInit DBI.Drivers.Modbus.RTU.ModbusRTUMaster : System.Object, DBI.Drivers.Modbus.Comm.IUnifiedModbusMaster, System.IDisposable
+  Family, Virtual, HideBySig, VtableLayoutMask System.Void Dispose(None System.Boolean disposing)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadDiscreteInputs(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadHoldingRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadInputRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleCoil(None System.Byte slaveId, None System.UInt32 address, None System.Boolean value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleRegister(None System.Byte slaveId, None System.UInt32 address, None System.UInt16 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig System.Byte[] TransactAdu(None System.Byte[] frame, Optional, HasDefault System.Boolean expectResponse = True)
+  Public, HideBySig System.Byte[] TransactPdu(None System.Byte unitId, None System.Byte[] pdu, Optional, HasDefault System.Boolean expectResponse = True)
+  Public, HideBySig, SpecialName System.Void add_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName System.Void remove_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None DBI.Drivers.Modbus.Comm.ModbusSerialPortAdapter adapter, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.IO.Ports.SerialPort sp, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.IO.Ports.SerialPort sp, Optional, HasDefault System.Int32 readTimeoutMs = 500)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String portName, None System.Int32 baudRate, Optional, HasDefault System.Int32 dataBits = 8, Optional, HasDefault System.IO.Ports.StopBits stopBits = 1, Optional, HasDefault System.IO.Ports.Parity parity = 0, Optional, HasDefault System.Int32 readTimeoutMs = 500)
+  Public, Static, HideBySig System.Void ValidateResponse(None System.Byte[] request, None System.Byte[] response)
+Public, BeforeFieldInit DBI.Drivers.Modbus.RTU.ModbusRTUMessage : System.Object
+  Public, HideBySig System.Byte[] ReadCoils(None System.Byte slaveId, None System.UInt16 startAddress, None System.UInt16 quantity)
+  Public, HideBySig System.Byte[] ReadDiscreteInputs(None System.Byte slaveId, None System.UInt16 startAddress, None System.UInt16 quantity)
+  Public, HideBySig System.Byte[] ReadHoldingRegisters(None System.Byte slaveId, None System.UInt16 startAddress, None System.UInt16 quantity)
+  Public, HideBySig System.Byte[] ReadInputRegisters(None System.Byte slaveId, None System.UInt16 startAddress, None System.UInt16 quantity)
+  Public, HideBySig System.Byte[] WriteMultipleCoils(None System.Byte slaveId, None System.UInt16 startAddress, None System.Boolean[] values)
+  Public, HideBySig System.Byte[] WriteMultipleRegisters(None System.Byte slaveId, None System.UInt16 startAddress, None System.UInt16[] values)
+  Public, HideBySig System.Byte[] WriteSingleCoil(None System.Byte slaveId, None System.UInt16 address, None System.Boolean value)
+  Public, HideBySig System.Byte[] WriteSingleRegister(None System.Byte slaveId, None System.UInt16 address, None System.UInt16 value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor()
+  Public, Static, HideBySig System.Boolean VerifyCrc(None System.Byte[] frame)
+  Public, Static, HideBySig System.UInt16 ComputeCrc(None System.Byte[] data, None System.Int32 length)
+Public, BeforeFieldInit DBI.Drivers.Modbus.TCP.ModbusTCPMaster : System.Object, DBI.Drivers.Modbus.Comm.IUnifiedModbusMaster, System.IDisposable
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Boolean[] ReadDiscreteInputs(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadHoldingRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.UInt16[] ReadInputRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16 numberOfPoints)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Connect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Disconnect()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void Dispose()
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleCoils(None System.Byte slaveId, None System.UInt32 startAddress, None System.Boolean[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteMultipleRegisters(None System.Byte slaveId, None System.UInt32 startAddress, None System.UInt16[] values)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleCoil(None System.Byte slaveId, None System.UInt32 address, None System.Boolean value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask System.Void WriteSingleRegister(None System.Byte slaveId, None System.UInt32 address, None System.UInt16 value)
+  Public, Final, Virtual, HideBySig, VtableLayoutMask, SpecialName System.Boolean get_IsConnected()
+  Public, HideBySig System.Byte[] ReadDeviceIdentification(None System.Byte unitId, None System.Byte readDeviceIdCode, Optional, HasDefault System.Byte objectId = 0)
+  Public, HideBySig System.Byte[] TransactAdu(None System.Byte[] request)
+  Public, HideBySig System.Byte[] TransactAdu(None System.Byte[] request, None System.Boolean expectResponse)
+  Public, HideBySig System.Byte[] TransactPdu(None System.Byte unitId, None System.Byte[] pdu)
+  Public, HideBySig System.Byte[] TransactPdu(None System.Byte unitId, None System.Byte[] pdu, None System.Boolean expectResponse)
+  Public, HideBySig, SpecialName System.Void add_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName System.Void remove_Traffic(None System.EventHandler`1[DBI.Drivers.Modbus.Comm.ModbusTrafficEventArgs] value)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, None System.Int32 port, None DBI.Drivers.Modbus.Comm.ModbusConnectionOptions options)
+  Public, HideBySig, SpecialName, RTSpecialName ctor .ctor(None System.String ipAddress, Optional, HasDefault System.Int32 port = 502)
