@@ -9,6 +9,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 2 | [KV-3000 + LE20V, KV-5000, KV-7500, KV-8000 Host Link TCP và MC theo bảng do caller cấp](drivers/keyence.md) | Đã kiểm thử mô phỏng |
 | 2 | KV, bản đồ MC mặc định từng model | Bị chặn, thiếu bảng mã tương ứng module |
 | 2 | [OPC UA Binary](drivers/opcua.md) Browse, Read/Write, subscription và phục hồi | Đã kiểm thử mô phỏng |
+| Bổ sung | [Factory I/O Web API](drivers/factoryio.md) danh mục, đọc và ghi tag | Đã kiểm thử mô phỏng |
+| Bổ sung | Factory I/O Modbus TCP cả hai vai trò | Chưa triển khai |
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
 | 3 | Omron UDP và Host Link, Modbus TCP server và RTU slave, Delta AH | Chưa triển khai |
 | 4 | EtherNet/IP Explicit Messaging, Logix, XGT FEnet và Cnet | Chưa triển khai |

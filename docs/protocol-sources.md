@@ -35,3 +35,7 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 
 - [OPC 10000-4 v1.05.07, Services](https://reference.opcfoundation.org/specs/OPC-10000-4/5.9.3), §5.5.4 GetEndpoints, §5.7 CreateSession, ActivateSession và CloseSession, §§5.9.2–3 Browse/BrowseNext, §5.11 Read/Write, §§5.13–14 monitored item và subscription.
 - [UA-.NETStandard 1.5.378.210](https://github.com/OPCFoundation/UA-.NETStandard/tree/1.5.378.210), TcpTransportListener, CertificateValidator và client session. [NuGet Client](https://www.nuget.org/packages/OPCFoundation.NetStandard.Opc.Ua.Client/1.5.378.210) và Server (mô phỏng), mục Dependencies net8.0 và LICENSE.txt, MIT. Cùng phiên bản cho Configuration, Core, Security.Certificates và Types. Đồ thị có BitFaster.Caching 2.6.0, Newtonsoft.Json 13.0.4 và các gói Microsoft.Extensions / System.* 10.0.16, MIT.
+
+## Factory I/O · tra 22-12-2026
+
+- [Factory I/O Manual, Web API](https://docs.factoryio.com/manual/web-api/), Requirements, Tags, Tag Values, GET /api/tags, GET/PUT /api/tag/values. [Tags](https://docs.factoryio.com/manual/tags/), Data Type, Forcing Tags. Tài liệu HTML không ghi revision. Dùng ID thay tên, mỗi GET có thể trả lỗi 404 theo ID, PUT trả danh sách lỗi. Dùng Int32 và Float32 theo bảng kích thước, khác chuyển đổi tại driver Modbus. Không dùng SDK native.

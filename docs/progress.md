@@ -58,3 +58,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `OpcUaClient`, `OpcUaWatch`, `samples/OpcUaLoopback` và `OpcUaTests`. Discovery theo policy, kiểm tra trust, ba loại identity, browse phân trang và trả continuation point, status từng node, chống tự chia ghi, timestamp và theo dõi sau khi index namespace thay đổi. SDK trả ServiceResultException khi hủy ở một số đường chạy, đã chuẩn hóa hủy và timeout. Khi server giữ phản hồi sau khi áp dụng ghi, cả hai trả Unknown và chỉ một Write đến server.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~OpcUaTests` đạt 8 / 0 / 0. Sau sửa vòng đời simulator FX5U, kiểm tra solution đủ bốn bước đạt 157 / 0 / 0, build 0 cảnh báo. `dotnet run --project samples/OpcUaLoopback -c Release --no-build` duyệt 5 node và đọc lại 42 từ 17. Chưa thử server ngoài SDK. Bước tiếp theo là Web API của Factory I/O theo yêu cầu bổ sung và pha 3.
+
+### Factory I/O Web API
+
+- `FactoryIOClient`, `FactoryIOJson`, `FactoryIOTests` và `samples/FactoryIOLoopback`. Peer HTTP kiểm tra đúng đường dẫn, body và số lần ghi. Sửa đọc body độ dài 0 trong peer sau khi GET danh mục bị chờ. `dotnet run --project samples/FactoryIOLoopback -c Release --no-build` ghi một lần và đọc lại true, tổng 4 request.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FactoryIOTests` ban đầu 10 / 0 / 0. Thêm 8 ca vòng đời và lỗi, kiểm tra solution 175 / 0 / 0, build 0 cảnh báo. Cần Ultimate Edition cho Web API. Tiếp theo là FINS/UDP và Host Link, sau đó hai vai trò Modbus TCP của Factory I/O cùng phần Modbus ở pha 3.
