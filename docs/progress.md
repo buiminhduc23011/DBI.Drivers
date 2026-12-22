@@ -113,3 +113,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `ModbusProfileClient` lập kế hoạch theo giới hạn profile. `ModbusSerialClient` dùng PDU cũ, kiểm CRC/LRC và unit trên stream riêng mỗi phiên. `ModbusSerialContract.cs` chạy đủ contract cho ASCII và RTU.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Modbus|FullyQualifiedName~LegacyTests"` đạt 97 / 0 / 0. Chưa đo khoảng cách ký tự vật lý. Bước tiếp theo là dùng profile Delta với 3 transport.
+
+### Delta DVP-EH, AS228T-A, AHCPU500/510/520/530-EN
+
+- `DeltaModbusProfile.cs` dùng chung adapter Modbus. Test ASCII, RTU có CRC/LRC độc lập, MBAP từng CPU, vùng đặc biệt, cắt đọc theo trần 18 word và 255 bit, từ chối ghi 17 word trên EH. `dotnet run --project samples/DeltaLoopback -c Release` đọc lại D2 = 12345678h, Y1.0 = true, AH D32000 = -42.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Delta|FullyQualifiedName~ModbusSerial"` đạt 84 / 0 / 0. Chưa xác minh timing, gateway thật hoặc counter 32 bit. Tiếp theo kiểm tra FINS/TCP và migration.

@@ -29,3 +29,5 @@ var reply = await serial.ReadAsync<ushort>(new("d", "HR4096", PlcDataType.UInt16
 `openCleanStream` nhận token và trả `ValueTask<Stream>` mới có thể đọc và ghi, hỗ trợ đóng để hủy. Chính caller đặt baud và thông số phần cứng. Tham số baud ở client dùng cho t3.5 RTU trước mỗi lệnh, làm tròn lên theo ms với 11 bit/ký tự, từ trên 19.200 baud dùng 2 ms. Timeout áp dụng cho cả khoảng chờ này và giao dịch. Stream đã gom byte không cho phép kết luận về t1.5 trên dây. Không có mã giao dịch trên serial, cần đủ thời gian loại bỏ phản hồi muộn trước khi mở lại và bật retry đọc. Không ghép hai master trên cùng đường truyền.
 
 Test `ModbusRtuContract`, `ModbusAsciiContract` và `ModbusSerialTests` dùng stream giả qua loopback, không mở COM. Cần FAT kiểm tra timing thực và adapter serial.
+
+Profile có thể hạ trần số điểm bằng `IModbusProfile.Limits`. [DeltaModbusProfile](delta.plc.md) có mapping riêng theo CPU EH, AS và AH. Không tự chuyển giữa các dòng.
