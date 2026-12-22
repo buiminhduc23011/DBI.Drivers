@@ -78,3 +78,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `OmronHostLinkClient`, `OmronHostLinkContract`, `OmronHostLinkTests`. Kiểm tra FCS và frame theo hình tr. 46 và 48, tách C-mode khỏi FINS kết nối trực tiếp. Sửa lỗi biên dịch về overload AsSpan.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~OmronHostLink` đạt 18 / 0 / 0. Cần FAT serial. Tiếp theo là store chung, server TCP và RTU slave.
+
+### Modbus TCP server
+
+- `ModbusStore`, `ModbusRequestProcessor`, `ModbusTcpServer`. Các bảng dữ liệu, giới hạn PDU, MBAP, nhiều client, stop/restart và snapshot khi ghi đồng thời. Chỉ bind khi gọi Start.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ModbusServerTests|FullyQualifiedName~ModbusProcessorTests"` đạt 27 / 0 / 0. `dotnet run --project samples/ModbusLoopback -c Release` dùng master cũ đọc lại coil 5 true và HR1..2 bằng 10, 258. Cần test timing RTU riêng ở phần tiếp theo.

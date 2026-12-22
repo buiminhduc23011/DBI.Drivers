@@ -46,3 +46,8 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 - [CS1W-ETN21, CJ1W-ETN21 Operation Manual, W420-E1-06](https://files.omron.eu/downloads/latest/manual/en/w420_cj1w-etn21_cs1w-etn21_ethernet_units_-_construction_of_networks_operation_manual_en.pdf?v=1), §5-2 tr. 96–102 và bảng FINS Communications Service Specifications tr. 117. Port 9600 cấu hình được, message tối đa 2.012 byte, hạn chế ETN11-compatible.
 
 - W342-E1-18 §2-2 tr. 9 và 13 (unit và XOR FCS), §3-5-3 tr. 46–49 (sơ đồ lệnh và phản hồi FA nối trực tiếp, giới hạn và terminator). C-mode và FINS Host Link sử dụng cấu trúc khác nhau.
+
+## Modbus · tra 22-12-2026
+
+- [MODBUS Application Protocol Specification V1.1b3, 26-04-2012](https://www.modbus.org/file/secure/modbusprotocolspecification.pdf), [bản ENEA đã đọc](https://www.afs.enea.it/project/protosphera/Proto-Sphera_Full_Documents/mpdocs/docs_EEI/Modbus_Application_Protocol_V1_1b3.pdf), §§4.1–4.5, 6.1–6.6 tr. 11–20, 6.11–6.12 tr. 29–31 và §7. Ví dụ độc lập cho cả 8 hàm, địa chỉ zero-based và exception.
+- [MODBUS Messaging on TCP/IP Implementation Guide V1.0b, 24-10-2006](https://www.modbus.org/file/secure/messagingimplementationguide.pdf), [bản ENEA đã đọc](https://www.afs.enea.it/project/protosphera/Proto-Sphera_Full_Documents/mpdocs/docs_EEI/Modbus_Messaging_Implementation_Guide_V1_0b.pdf), §3.1.3 tr. 5–6, tr. 23–24 và 29. MBAP, transaction, unit và vai trò server. Truy cập trực tiếp trang tệp của Modbus.org trả HTTP 403 nên sử dụng các bản công khai cùng revision.
