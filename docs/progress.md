@@ -133,3 +133,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `WireSessionProtocol` chạy bắt tay trong hạn kết nối và đóng phiên trong hạn giao dịch. Kiểm tra retry trên kết nối mới, dispose lặp và quá hạn. Driver tự xác định nội dung handshake.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~NegotiatedSession|FullyQualifiedName~StreamSession|FullyQualifiedName~Contract"` đạt 87 / 0 / 0. Callback phải tuân thủ hủy. Tiếp theo dùng RegisterSession của EtherNet/IP.
+
+### EtherNet/IP Explicit
+
+- `EtherNetIpClient`, `CipPath`, `CipMessage`, `Encapsulation` và peer độc lập. Kiểm tra register, CPF, route slot 0, context, lỗi mở rộng, mất phiên, retry đọc và rủi ro ghi.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~EtherNetIpTests` đạt 27 / 0 / 0. `dotnet run --project samples/EtherNetIpLoopback -c Release` trả Identity 47 và xác nhận kết thúc phiên. Chưa kiểm chứng quyền ODVA và phần cứng. Tiếp theo là Logix.

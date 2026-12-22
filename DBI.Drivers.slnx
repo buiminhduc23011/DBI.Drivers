@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/samples/">
     <Project Path="samples/DeltaLoopback/DeltaLoopback.csproj" />
+    <Project Path="samples/EtherNetIpLoopback/EtherNetIpLoopback.csproj" />
     <Project Path="samples/FactoryIOLoopback/FactoryIOLoopback.csproj" />
     <Project Path="samples/FactoryIOModbusLoopback/FactoryIOModbusLoopback.csproj" />
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
@@ -17,6 +18,7 @@
   </Folder>
   <Project Path="DBI.Drivers.Core/DBI.Drivers.Core.csproj" />
   <Project Path="DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />
+  <Project Path="DBI.Drivers.EtherNetIP/DBI.Drivers.EtherNetIP.csproj" />
   <Project Path="DBI.Drivers.FactoryIO.Modbus/DBI.Drivers.FactoryIO.Modbus.csproj" />
   <Project Path="DBI.Drivers.FactoryIO/DBI.Drivers.FactoryIO.csproj" />
   <Project Path="DBI.Drivers.Keyence/DBI.Drivers.Keyence.csproj" />

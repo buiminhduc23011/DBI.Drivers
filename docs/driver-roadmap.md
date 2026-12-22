@@ -20,7 +20,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 3 | [Modbus TCP Server và store](drivers/modbus.server.md) FC01–06, 15, 16 | Đã kiểm thử mô phỏng |
 | 3 | [Modbus RTU Slave](drivers/modbus.server.md) và broadcast | Đã kiểm thử mô phỏng |
 | 3 | [Delta EH, AS228T-A và AHCPU500/510/520/530-EN](drivers/delta.plc.md) | Đã kiểm thử mô phỏng |
-| 4 | EtherNet/IP Explicit Messaging, Logix, XGT FEnet và Cnet | Chưa triển khai |
+| 4 | [EtherNet/IP Explicit Messaging UCMM](drivers/ethernetip.md) | Đã kiểm thử mô phỏng |
+| 4 | Logix, XGT FEnet và Cnet | Chưa triển khai |
 | 5 | Panasonic, Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
 
 ## Mức bằng chứng
