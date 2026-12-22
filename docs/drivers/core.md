@@ -25,3 +25,7 @@ static async Task<ushort> ReadSample(IPlcClient client, CancellationToken stop)
 ## Stream serial hoặc giả lập
 
 `PlcStreamOptions` nhận factory tạo mới một `Stream` duplex mỗi lần kết nối, với cùng tùy chọn timeout và hàng đợi như `PlcConnectionOptions`. Caller cấu hình cổng, baud, parity và thời gian quay vòng. Factory phải tôn trọng token mở cổng, chuyển quyền sở hữu cho session và bảo đảm Dispose giải phóng cổng, đánh thức thao tác đọc chờ. Hết hạn giữa frame serial sẽ đóng stream ngay cả khi driver bỏ qua token truyền vào ReadAsync. Không dùng lại stream đã hủy.
+
+## Giao thức có thương lượng
+
+`WireSessionProtocol` cho phép driver đăng ký hàm bắt tay và hàm đóng phiên. Hạn ConnectTimeout bao gồm mở stream và thương lượng. Phiên được đánh dấu Communicating sau khi bắt tay thành công, kể cả trên kết nối mới do retry đọc. Khi ngắt, hủy I/O đang chờ trước, chỉ gửi lệnh đóng nếu stream còn đồng bộ. Lỗi khi đóng được ghi vào traffic nếu bật, không giữ socket. Các hàm phải tôn trọng token của WireExchange.

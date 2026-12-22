@@ -3,10 +3,15 @@ using System.Threading.Channels;
 
 namespace DBI.Drivers.Core.Transport;
 
+/// <summary>Optional protocol negotiation and best-effort orderly shutdown, both inside the session gate.</summary>
+public sealed record WireSessionProtocol(Func<WireExchange, Task> NegotiateAsync,
+    Func<WireExchange, Task>? ShutdownAsync = null);
+
 /// <summary>A single outstanding operation, explicit connect, bounded admission and read-only recovery.</summary>
 public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
 {
     readonly PlcSessionOptions _options;
+    readonly WireSessionProtocol? _protocol;
     readonly Func<CancellationToken, ValueTask<Stream>> _open;
     readonly Channel<PlcTraffic>? _traffic;
     readonly SemaphoreSlim _serial = new(1);
@@ -24,8 +29,13 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
     public ChannelReader<PlcTraffic>? Traffic => _traffic?.Reader;
 
     public WireSession(PlcSessionOptions options, PlcSessionServices? services = null)
+        : this(options, services, null) { }
+
+    public WireSession(PlcSessionOptions options, PlcSessionServices? services, WireSessionProtocol? protocol)
     {
         ArgumentNullException.ThrowIfNull(options);
+        if (protocol != null) ArgumentNullException.ThrowIfNull(protocol.NegotiateAsync);
+        _protocol = protocol;
         options.Validate();
         _options = options;
         services ??= new();
@@ -102,13 +112,39 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
             _stream = await _open(stop.Token).ConfigureAwait(false);
             stop.Token.ThrowIfCancellationRequested();
             if (!_stream.CanRead || !_stream.CanWrite) throw new IOException("Duplex stream required.");
-            _state = PlcConnectionState.Open;
+            if (_protocol != null)
+            {
+                await ProtocolAsync(_protocol.NegotiateAsync, stop.Token).ConfigureAwait(false);
+                stop.Token.ThrowIfCancellationRequested();
+            }
+            _state = _protocol == null ? PlcConnectionState.Open : PlcConnectionState.Communicating;
         }
         catch (Exception ex)
         {
             Drop();
             token.ThrowIfCancellationRequested();
             throw AsPlcException(ex, token, timeout.Token, false);
+        }
+    }
+
+    async Task ProtocolAsync(Func<WireExchange, Task> operation, CancellationToken ct)
+    {
+        var io = new WireExchange(++_nextId, _stream!, ct, Clock, _traffic?.Writer);
+        using var abort = ct.UnsafeRegister(static stream =>
+        {
+            try { ((Stream)stream!).Dispose(); }
+            catch (IOException) { }
+        }, _stream);
+        try
+        {
+            await operation(io).ConfigureAwait(false);
+            ct.ThrowIfCancellationRequested();
+            io.Complete(null);
+        }
+        catch (Exception ex)
+        {
+            io.Complete(AsPlcException(ex, _lifetime.Token, ct, false).Error);
+            throw;
         }
     }
 
@@ -225,6 +261,14 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
             await _serial.WaitAsync().ConfigureAwait(false);
             try
             {
+                // Never send a protocol close on an incomplete stream or while there is a pending response.
+                if (_stream != null && _protocol?.ShutdownAsync is { } shutdown)
+                {
+                    using var timer = new CancellationTokenSource(_options.TransactionTimeout, Clock);
+                    using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct, timer.Token);
+                    try { await ProtocolAsync(shutdown, stop.Token).ConfigureAwait(false); }
+                    catch (Exception) { /* Best effort. Failure was reported on the diagnostics channel. */ }
+                }
                 Drop();
                 lock (_lifecycle)
                 {

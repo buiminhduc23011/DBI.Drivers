@@ -128,3 +128,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `scripts/test-legacy-consumer.ps1`, `samples/LegacyConsumer` và `docs/compatibility.md`. Lần đầu Git qua file batch không giữ ký tự mũ trong tên đối tượng. Đã dùng trực tiếp SHA đầy đủ.
 - Chạy lại bằng PowerShell, build gốc và build mới thành công. Hai lần chạy cùng một binary đạt 2 / 0 / 0, xác nhận không cần thêm DLL cho bộ cũ. Kiểm tra cần checkout có commit gốc. Tiếp theo là EtherNet/IP Explicit.
+
+### Core cho phiên cần thương lượng
+
+- `WireSessionProtocol` chạy bắt tay trong hạn kết nối và đóng phiên trong hạn giao dịch. Kiểm tra retry trên kết nối mới, dispose lặp và quá hạn. Driver tự xác định nội dung handshake.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~NegotiatedSession|FullyQualifiedName~StreamSession|FullyQualifiedName~Contract"` đạt 87 / 0 / 0. Callback phải tuân thủ hủy. Tiếp theo dùng RegisterSession của EtherNet/IP.
