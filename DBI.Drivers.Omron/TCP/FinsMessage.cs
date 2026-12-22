@@ -1,3 +1,5 @@
+using DBI.Drivers.Omron.Exceptions;
+
 namespace DBI.Drivers.Omron.TCP;
 
 /// <summary>
@@ -25,12 +27,16 @@ public static class FinsMessage
     public const int FINS_HEADER_SIZE = 10;
     public const int TCP_HEADER_SIZE = 16;
 
-    private static byte _sid;
+    /// <summary>Offset of the SID byte inside the FINS header.</summary>
+    public const int FINS_SID_OFFSET = 9;
+
+    private static int _sid;
 
     /// <summary>
     /// Get next Service ID (0x00-0xFF, auto-incrementing, wraps around).
+    /// Thread-safe.
     /// </summary>
-    public static byte NextSid() => _sid++;
+    public static byte NextSid() => (byte)(Interlocked.Increment(ref _sid) & 0xFF);
 
     /// <summary>
     /// Reset SID counter (for testing).
@@ -205,6 +211,39 @@ public static class FinsMessage
         Array.Copy(finsPayload, 0, frame, TCP_HEADER_SIZE, finsPayload.Length);
 
         return frame;
+    }
+
+    /// <summary>
+    /// Validate that a response frame echoes the request:
+    /// response ICF (0xC0), command code (MRC/SRC), and SID.
+    /// Guards against misaligned or stale responses being misinterpreted.
+    /// </summary>
+    /// <param name="requestFrame">The full FINS/TCP request frame that was sent.</param>
+    /// <param name="responseFrame">The full FINS/TCP response frame received.</param>
+    public static void ValidateResponseEcho(byte[] requestFrame, byte[] responseFrame)
+    {
+        const int finsOffset = TCP_HEADER_SIZE;
+        const int minLength = finsOffset + FINS_HEADER_SIZE + 4; // + MRC/SRC + end code
+
+        if (responseFrame.Length < minLength)
+            throw new FinsException($"Response too short: {responseFrame.Length} bytes");
+
+        byte icf = responseFrame[finsOffset];
+        if (icf != ICF_RESPONSE)
+            throw new FinsException($"Invalid response ICF: 0x{icf:X2} (expected 0x{ICF_RESPONSE:X2})");
+
+        // MRC/SRC at start of FINS body must echo the request command code
+        int cmdOffset = finsOffset + FINS_HEADER_SIZE;
+        if (responseFrame[cmdOffset] != requestFrame[cmdOffset] ||
+            responseFrame[cmdOffset + 1] != requestFrame[cmdOffset + 1])
+            throw new FinsException(
+                $"Response command code 0x{responseFrame[cmdOffset]:X2}{responseFrame[cmdOffset + 1]:X2} " +
+                $"does not match request 0x{requestFrame[cmdOffset]:X2}{requestFrame[cmdOffset + 1]:X2}");
+
+        int sidIndex = finsOffset + FINS_SID_OFFSET;
+        if (responseFrame[sidIndex] != requestFrame[sidIndex])
+            throw new FinsException(
+                $"SID mismatch: request 0x{requestFrame[sidIndex]:X2}, response 0x{responseFrame[sidIndex]:X2}");
     }
 
     /// <summary>

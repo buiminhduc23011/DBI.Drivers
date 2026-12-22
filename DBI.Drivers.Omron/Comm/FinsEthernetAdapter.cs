@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using DBI.Drivers.Omron.Exceptions;
 
 namespace DBI.Drivers.Omron.Comm;
 
@@ -11,8 +12,10 @@ namespace DBI.Drivers.Omron.Comm;
 public class FinsEthernetAdapter : IFinsTransport
 {
     private const int DEFAULT_CONNECT_TIMEOUT_MS = 5000;
-    private const int DEFAULT_READ_BUFFER_SIZE = 2048;
     private const int FINS_DEFAULT_PORT = 9600;
+
+    // FINS frames are ~2KB max; cap to reject garbage lengths without OOM-ing.
+    private const int MAX_FINS_FRAME_LENGTH = 4096;
 
     private readonly string _ipAddress;
     private readonly int _port;
@@ -59,15 +62,27 @@ public class FinsEthernetAdapter : IFinsTransport
         _tcpClient.ReceiveTimeout = 2000;
         _tcpClient.SendTimeout = 2000;
 
-        using var cts = new CancellationTokenSource(DEFAULT_CONNECT_TIMEOUT_MS);
         try
         {
-            _tcpClient.ConnectAsync(IPAddress.Parse(_ipAddress), _port)
-                .Wait(DEFAULT_CONNECT_TIMEOUT_MS, cts.Token);
+            Task connectTask = _tcpClient.ConnectAsync(IPAddress.Parse(_ipAddress), _port);
+            if (!connectTask.Wait(DEFAULT_CONNECT_TIMEOUT_MS))
+            {
+                // Observe the abandoned task's eventual exception so it isn't unobserved.
+                _ = connectTask.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+                throw new TimeoutException($"Connection to {_ipAddress}:{_port} timed out after {DEFAULT_CONNECT_TIMEOUT_MS}ms");
+            }
         }
-        catch (OperationCanceledException)
+        catch (AggregateException ae) when (ae.InnerException != null)
         {
-            throw new TimeoutException($"Connection to {_ipAddress}:{_port} timed out after {DEFAULT_CONNECT_TIMEOUT_MS}ms");
+            Close();
+            throw new FinsNetworkException(
+                $"Failed to connect to {_ipAddress}:{_port}: {ae.InnerException.Message}",
+                ae.InnerException);
+        }
+        catch
+        {
+            Close();
+            throw;
         }
 
         _stream = _tcpClient.GetStream();
@@ -98,13 +113,23 @@ public class FinsEthernetAdapter : IFinsTransport
         byte[] headerBytes = ReadExact(16);
         var header = TCP.FinsTcpHeader.FromBytes(headerBytes);
 
-        if (header.Length < 8)
+        if (header.Length < 8 || header.Length > MAX_FINS_FRAME_LENGTH)
             throw new IOException($"Invalid FINS/TCP frame length: {header.Length}");
 
-        int payloadLength = checked((int)header.Length - 8);
+        int payloadLength = (int)header.Length - 8;
         byte[] payload = payloadLength == 0
             ? Array.Empty<byte>()
             : ReadExact(payloadLength);
+
+        // Payload is already drained (keeps the stream aligned) — now surface
+        // frame-level errors instead of letting callers mis-parse them.
+        if (header.ErrorCode != 0)
+            throw new FinsNetworkException(
+                $"FINS/TCP frame error 0x{header.ErrorCode:X8}: {DescribeTcpError(header.ErrorCode)}");
+
+        if (header.Command != TCP.FinsTcpHeader.CMD_FINS_FRAME)
+            throw new FinsNetworkException(
+                $"Unexpected FINS/TCP command in response: 0x{header.Command:X8}");
 
         byte[] result = new byte[headerBytes.Length + payload.Length];
         Array.Copy(headerBytes, result, headerBytes.Length);
@@ -113,6 +138,18 @@ public class FinsEthernetAdapter : IFinsTransport
 
         return result;
     }
+
+    /// <summary>
+    /// Human-readable text for FINS/TCP-level error codes (W421).
+    /// </summary>
+    private static string DescribeTcpError(uint code) => code switch
+    {
+        0x00000001 => "header is not 'FINS'",
+        0x00000002 => "data length too large",
+        0x00000003 => "command not supported",
+        0x00000020 => "all connections in use",
+        _ => "unknown error"
+    };
 
     public byte[] ReadExact(int length)
     {

@@ -46,6 +46,9 @@ namespace DBI.Drivers.Modbus.RTU
         {
             if (values == null || values.Length == 0)
                 throw new ArgumentException("values không được rỗng", nameof(values));
+            if (values.Length > 1968)
+                throw new ArgumentOutOfRangeException(nameof(values), values.Length,
+                    "FC15 supports at most 1968 coils per request.");
 
             int byteCount = (values.Length + 7) / 8;
             byte[] coilBytes = new byte[byteCount];
@@ -56,7 +59,7 @@ namespace DBI.Drivers.Modbus.RTU
             }
 
             // PDU: [Addr][Func][StartHi][StartLo][QuantHi][QuantLo][ByteCount][Data...][CRC_Lo][CRC_Hi]
-            int frameLen = 6 + byteCount + 2;
+            int frameLen = 7 + byteCount + 2;
             byte[] frame = new byte[frameLen];
             frame[0] = slaveId;
             frame[1] = 0x0F;
@@ -75,6 +78,9 @@ namespace DBI.Drivers.Modbus.RTU
         {
             if (values == null || values.Length == 0)
                 throw new ArgumentException("values không được rỗng", nameof(values));
+            if (values.Length > 123)
+                throw new ArgumentOutOfRangeException(nameof(values), values.Length,
+                    "FC16 supports at most 123 registers per request.");
 
             int byteCount = values.Length * 2;
             // PDU: [Addr][Func][StartHi][StartLo][QuantHi][QuantLo][ByteCount][Data...][CRC_Lo][CRC_Hi]

@@ -29,6 +29,21 @@ public static class OmronAddressMap
     public const byte TIM_STATUS = 0x09;
     public const byte CNT_STATUS = 0x09;
 
+    /// <summary>
+    /// TIM and CNT share the same FINS area codes (0x89 PV, 0x09 flag).
+    /// Counters are distinguished by a 0x8000 address offset (W342 §5-2-2):
+    /// TIM = 0x0000–0x0FFF, CNT = 0x8000–0x8FFF.
+    /// </summary>
+    public const int CNT_ADDRESS_OFFSET = 0x8000;
+
+    /// <summary>
+    /// Maximum EM bank index (EM_0–EM_12). FINS word area codes 0xA0–0xAC and
+    /// bit area codes 0x20–0x2C cover exactly these banks; 0xAD+ aliases HR/other
+    /// areas, so larger banks must be rejected. (CJ2 extended bank codes 0x50–0x5F
+    /// are not implemented by this mapping.)
+    /// </summary>
+    public const int MAX_EM_BANK = 0x0C;
+
     // ─── Address Ranges (CS/CJ series defaults — largest ranges) ───
     private static readonly Dictionary<OmronMemoryArea, (int min, int max)> _ranges = new()
     {
@@ -54,7 +69,7 @@ public static class OmronAddressMap
             OmronMemoryArea.HR  => HR_WORD,
             OmronMemoryArea.AR  => AR_WORD,
             OmronMemoryArea.DM  => DM_WORD,
-            OmronMemoryArea.EM  => (byte)(EM_WORD + emBank),
+            OmronMemoryArea.EM  => GetEmAreaCode(EM_WORD, emBank),
             OmronMemoryArea.TIM => TIM_PV,
             OmronMemoryArea.CNT => CNT_PV,
             _ => throw new NotSupportedException($"Unsupported memory area: {area}")
@@ -73,12 +88,27 @@ public static class OmronAddressMap
             OmronMemoryArea.HR  => HR_BIT,
             OmronMemoryArea.AR  => AR_BIT,
             OmronMemoryArea.DM  => DM_BIT,
-            OmronMemoryArea.EM  => (byte)(EM_BIT + emBank),
+            OmronMemoryArea.EM  => GetEmAreaCode(EM_BIT, emBank),
             OmronMemoryArea.TIM => TIM_STATUS,
             OmronMemoryArea.CNT => CNT_STATUS,
             _ => throw new NotSupportedException($"Unsupported memory area for bit access: {area}")
         };
     }
+
+    private static byte GetEmAreaCode(byte baseCode, int emBank)
+    {
+        if (emBank < 0 || emBank > MAX_EM_BANK)
+            throw new ArgumentOutOfRangeException(nameof(emBank), emBank,
+                $"EM bank must be in range [0–{MAX_EM_BANK}]");
+        return (byte)(baseCode + emBank);
+    }
+
+    /// <summary>
+    /// Convert a logical index to the FINS wire address.
+    /// Only CNT needs translation (+0x8000) since it shares area codes with TIM.
+    /// </summary>
+    public static ushort GetWireAddress(OmronMemoryArea area, int index)
+        => (ushort)(area == OmronMemoryArea.CNT ? index + CNT_ADDRESS_OFFSET : index);
 
     /// <summary>
     /// Validate that an address is within the valid range for a memory area.
@@ -91,6 +121,17 @@ public static class OmronAddressMap
         if (index < range.min || index > range.max)
             throw new ArgumentOutOfRangeException(nameof(index),
                 $"{area} address {index} out of range [{range.min}–{range.max}]");
+    }
+
+    /// <summary>
+    /// Validate that both the start address and the last element of a
+    /// multi-element access stay within the valid range for a memory area.
+    /// </summary>
+    public static void ValidateRange(OmronMemoryArea area, int start, int count)
+    {
+        ValidateAddress(area, start);
+        if (count > 1)
+            ValidateAddress(area, start + count - 1);
     }
 
     /// <summary>
@@ -155,6 +196,9 @@ public static class OmronAddressMap
                 throw new ArgumentException($"Invalid EM address format: '{address}'. Expected 'EM<bank>:<address>'.");
 
             emBank = int.Parse(parts[0]);
+            if (emBank < 0 || emBank > MAX_EM_BANK)
+                throw new ArgumentOutOfRangeException(nameof(emBank),
+                    $"EM bank {emBank} out of range [0–{MAX_EM_BANK}]");
             string addrPart = parts[1];
 
             // Check for bit offset: "100.5"

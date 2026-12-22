@@ -35,15 +35,24 @@ public class FinsTcpMaster : IFinsMaster
         // Step 1: TCP connect
         _adapter.Connect();
 
-        // Step 2: FINS node address negotiation
-        byte[] nodeRequest = FinsMessage.BuildNodeAddressRequest(0);
-        _adapter.Write(nodeRequest, 0, nodeRequest.Length);
+        try
+        {
+            // Step 2: FINS node address negotiation
+            byte[] nodeRequest = FinsMessage.BuildNodeAddressRequest(0);
+            _adapter.Write(nodeRequest, 0, nodeRequest.Length);
 
-        byte[] nodeResponse = _adapter.ReadExact(24);
-        var (serverNode, clientNode) = FinsMessage.ParseNodeAddressResponse(nodeResponse);
+            byte[] nodeResponse = _adapter.ReadExact(24);
+            var (serverNode, clientNode) = FinsMessage.ParseNodeAddressResponse(nodeResponse);
 
-        ServerNode = serverNode;
-        ClientNode = clientNode;
+            ServerNode = serverNode;
+            ClientNode = clientNode;
+        }
+        catch
+        {
+            // Don't leave a half-connected socket behind on negotiation failure.
+            _adapter.Close();
+            throw;
+        }
     }
 
     public void Disconnect()
@@ -62,6 +71,7 @@ public class FinsTcpMaster : IFinsMaster
         _adapter.Write(frame, 0, frame.Length);
 
         byte[] response = _adapter.Read();
+        FinsMessage.ValidateResponseEcho(frame, response);
 
         // Validate end code
         var (mainCode, subCode) = FinsMessage.ParseEndCode(response);
@@ -82,6 +92,7 @@ public class FinsTcpMaster : IFinsMaster
         _adapter.Write(frame, 0, frame.Length);
 
         byte[] response = _adapter.Read();
+        FinsMessage.ValidateResponseEcho(frame, response);
 
         // Validate end code
         var (mainCode, subCode) = FinsMessage.ParseEndCode(response);

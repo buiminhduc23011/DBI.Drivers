@@ -16,6 +16,7 @@ public class OmronClient : IOmronClient
 {
     // ─── Constants ───
     private const int MAX_WORDS_PER_REQUEST = 499;  // Safe for all Omron models
+    private const int MAX_BITS_PER_REQUEST = 999;   // Conservative cap; PLC end code is final authority
     private const int DEFAULT_RECONNECT_INTERVAL = 3000;
     private const int FINS_DEFAULT_PORT = 9600;
 
@@ -32,6 +33,10 @@ public class OmronClient : IOmronClient
 
     // ─── Public Properties ───
     public bool IsConnected => _master?.IsConnected ?? false;
+
+    /// <summary>Connected master, or throws if Connect() has not been called.</summary>
+    private IFinsMaster Master =>
+        _master ?? throw new InvalidOperationException("Not connected. Call Connect() first.");
     public bool AutoReconnect { get; set; }
     public int ReconnectInterval { get; set; } = DEFAULT_RECONNECT_INTERVAL;
     public int MaxRetry { get; set; } = -1;
@@ -58,13 +63,33 @@ public class OmronClient : IOmronClient
 
     public void Connect()
     {
-        _master = _connectionType switch
+        if (IsConnected)
+            return;
+
+        // Drop any stale master (e.g., after a previous failed Connect) so its socket isn't leaked.
+        if (_master != null)
+        {
+            try { _master.Dispose(); } catch { /* best effort */ }
+            _master = null;
+        }
+
+        IFinsMaster master = _connectionType switch
         {
             OmronConnectionType.FinsTcp => new FinsTcpMaster(_ipOrPort, _portOrBaud),
             _ => throw new NotSupportedException($"Connection type '{_connectionType}' is not yet supported.")
         };
 
-        _master.Connect();
+        try
+        {
+            master.Connect();
+        }
+        catch
+        {
+            master.Dispose();
+            throw;
+        }
+
+        _master = master;
 
         if (AutoReconnect)
             StartReconnectLoop();
@@ -113,8 +138,12 @@ public class OmronClient : IOmronClient
                         _masterLock.Wait(token);
                         try
                         {
-                            _master?.Disconnect();
-                            _master?.Connect();
+                            // Re-check under the lock — another thread may have reconnected.
+                            if (!IsConnected)
+                            {
+                                _master?.Disconnect();
+                                _master?.Connect();
+                            }
                             retryCount = 0; // Reset on success
                         }
                         finally
@@ -145,13 +174,13 @@ public class OmronClient : IOmronClient
 
     public short[] ReadDM(int start, int count)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, count);
         ValidateWordCount(count);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)count);
+            byte[] raw = Master.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)count);
             return WordConverter.ToInt16ArrayFromBytes(raw);
         }
         finally { _masterLock.Release(); }
@@ -159,7 +188,7 @@ public class OmronClient : IOmronClient
 
     public void WriteDM(int start, short[] values)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, values.Length);
         ValidateWordCount(values.Length);
 
         byte[] data = WordConverter.ToBigEndianBytes(WordConverter.FromInt16Array(values));
@@ -167,19 +196,19 @@ public class OmronClient : IOmronClient
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)values.Length, data);
+            Master.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)values.Length, data);
         }
         finally { _masterLock.Release(); }
     }
 
     public int ReadDMInt(int start)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, 2);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2);
+            byte[] raw = Master.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2);
             return DoubleWordConverter.ToInt32FromBytes(raw);
         }
         finally { _masterLock.Release(); }
@@ -187,12 +216,13 @@ public class OmronClient : IOmronClient
 
     public int[] ReadDMIntArray(int start, int count)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, count * 2);
+        ValidateWordCount(count * 2);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(count * 2));
+            byte[] raw = Master.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(count * 2));
             ushort[] words = WordConverter.FromBigEndianBytes(raw);
             return DoubleWordConverter.ToInt32Array(words);
         }
@@ -201,39 +231,40 @@ public class OmronClient : IOmronClient
 
     public void WriteDMInt(int start, int value)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, 2);
         byte[] data = DoubleWordConverter.ToBytes(value);
 
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2, data);
+            Master.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2, data);
         }
         finally { _masterLock.Release(); }
     }
 
     public void WriteDMIntArray(int start, int[] values)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, values.Length * 2);
+        ValidateWordCount(values.Length * 2);
         ushort[] words = DoubleWordConverter.FromInt32Array(values);
         byte[] data = WordConverter.ToBigEndianBytes(words);
 
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(values.Length * 2), data);
+            Master.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(values.Length * 2), data);
         }
         finally { _masterLock.Release(); }
     }
 
     public float ReadDMFloat(int start)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, 2);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2);
+            byte[] raw = Master.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2);
             return FloatConverter.ToFloatFromBytes(raw);
         }
         finally { _masterLock.Release(); }
@@ -241,12 +272,13 @@ public class OmronClient : IOmronClient
 
     public float[] ReadDMFloatArray(int start, int count)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, count * 2);
+        ValidateWordCount(count * 2);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(count * 2));
+            byte[] raw = Master.MemoryAreaRead(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(count * 2));
             ushort[] words = WordConverter.FromBigEndianBytes(raw);
             return FloatConverter.ToFloatArray(words);
         }
@@ -255,27 +287,28 @@ public class OmronClient : IOmronClient
 
     public void WriteDMFloat(int start, float value)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, 2);
         byte[] data = FloatConverter.ToBytes(value);
 
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2, data);
+            Master.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, 2, data);
         }
         finally { _masterLock.Release(); }
     }
 
     public void WriteDMFloatArray(int start, float[] values)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.DM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.DM, start, values.Length * 2);
+        ValidateWordCount(values.Length * 2);
         ushort[] words = FloatConverter.FromFloatArray(values);
         byte[] data = WordConverter.ToBigEndianBytes(words);
 
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(values.Length * 2), data);
+            Master.MemoryAreaWrite(OmronAddressMap.DM_WORD, (ushort)start, 0x00, (ushort)(values.Length * 2), data);
         }
         finally { _masterLock.Release(); }
     }
@@ -410,7 +443,7 @@ public class OmronClient : IOmronClient
 
     public short[] ReadEM(int bank, int start, int count)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.EM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.EM, start, count);
         ValidateWordCount(count);
 
         byte areaCode = OmronAddressMap.GetWordAreaCode(OmronMemoryArea.EM, bank);
@@ -418,7 +451,7 @@ public class OmronClient : IOmronClient
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(areaCode, (ushort)start, 0x00, (ushort)count);
+            byte[] raw = Master.MemoryAreaRead(areaCode, (ushort)start, 0x00, (ushort)count);
             return WordConverter.ToInt16ArrayFromBytes(raw);
         }
         finally { _masterLock.Release(); }
@@ -426,7 +459,7 @@ public class OmronClient : IOmronClient
 
     public void WriteEM(int bank, int start, short[] values)
     {
-        OmronAddressMap.ValidateAddress(OmronMemoryArea.EM, start);
+        OmronAddressMap.ValidateRange(OmronMemoryArea.EM, start, values.Length);
         ValidateWordCount(values.Length);
 
         byte areaCode = OmronAddressMap.GetWordAreaCode(OmronMemoryArea.EM, bank);
@@ -435,7 +468,7 @@ public class OmronClient : IOmronClient
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(areaCode, (ushort)start, 0x00, (ushort)values.Length, data);
+            Master.MemoryAreaWrite(areaCode, (ushort)start, 0x00, (ushort)values.Length, data);
         }
         finally { _masterLock.Release(); }
     }
@@ -539,15 +572,26 @@ public class OmronClient : IOmronClient
 
         if (value is int intVal)
         {
-            // DINT: write to DM area
+            // DINT: only the DM double-word helpers exist today
+            if (area != OmronMemoryArea.DM)
+                throw new NotSupportedException($"32-bit values support DM area only: '{address}'.");
             WriteDMInt(index, intVal);
             return;
         }
 
         if (value is float floatVal)
         {
-            // REAL: write to DM area
+            // REAL: only the DM double-word helpers exist today
+            if (area != OmronMemoryArea.DM)
+                throw new NotSupportedException($"32-bit values support DM area only: '{address}'.");
             WriteDMFloat(index, floatVal);
+            return;
+        }
+
+        if (value is bool singleBool)
+        {
+            // Dot-less address (e.g., "CIO100") targets bit 0 of the word.
+            WriteBits(area, index, new[] { singleBool }, emBank);
             return;
         }
 
@@ -560,15 +604,16 @@ public class OmronClient : IOmronClient
 
     private short[] ReadWords(OmronMemoryArea area, int start, int count, int emBank = 0)
     {
-        OmronAddressMap.ValidateAddress(area, start);
+        OmronAddressMap.ValidateRange(area, start, count);
         ValidateWordCount(count);
 
         byte areaCode = OmronAddressMap.GetWordAreaCode(area, emBank);
+        ushort address = OmronAddressMap.GetWireAddress(area, start);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(areaCode, (ushort)start, 0x00, (ushort)count);
+            byte[] raw = Master.MemoryAreaRead(areaCode, address, 0x00, (ushort)count);
             return WordConverter.ToInt16ArrayFromBytes(raw);
         }
         finally { _masterLock.Release(); }
@@ -576,31 +621,51 @@ public class OmronClient : IOmronClient
 
     private void WriteWords(OmronMemoryArea area, int start, short[] values, int emBank = 0)
     {
-        OmronAddressMap.ValidateAddress(area, start);
+        OmronAddressMap.ValidateRange(area, start, values.Length);
         ValidateWordCount(values.Length);
 
         byte areaCode = OmronAddressMap.GetWordAreaCode(area, emBank);
+        ushort address = OmronAddressMap.GetWireAddress(area, start);
         byte[] data = WordConverter.ToBigEndianBytes(WordConverter.FromInt16Array(values));
 
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(areaCode, (ushort)start, 0x00, (ushort)values.Length, data);
+            Master.MemoryAreaWrite(areaCode, address, 0x00, (ushort)values.Length, data);
         }
         finally { _masterLock.Release(); }
     }
 
+    /// <summary>
+    /// Validate a bit access range. For TIM/CNT each flag is one item per number
+    /// (start..start+count-1); for word-oriented areas the span may cross word
+    /// boundaries: last touched word = start + (bitOffset + count - 1) / 16.
+    /// </summary>
+    private static void ValidateBitRange(OmronMemoryArea area, int start, int count, int bitOffset)
+    {
+        if (area is OmronMemoryArea.TIM or OmronMemoryArea.CNT)
+        {
+            OmronAddressMap.ValidateRange(area, start, count);
+        }
+        else
+        {
+            OmronAddressMap.ValidateAddress(area, start);
+            OmronAddressMap.ValidateAddress(area, start + (bitOffset + count - 1) / 16);
+        }
+    }
+
     private bool[] ReadBits(OmronMemoryArea area, int start, int count, int emBank = 0, int bitOffset = 0)
     {
-        OmronAddressMap.ValidateAddress(area, start);
+        ValidateBitRange(area, start, count, bitOffset);
         ValidateBitCount(count);
 
         byte areaCode = OmronAddressMap.GetBitAreaCode(area, emBank);
+        ushort address = OmronAddressMap.GetWireAddress(area, start);
 
         _masterLock.Wait();
         try
         {
-            byte[] raw = _master!.MemoryAreaRead(areaCode, (ushort)start, (byte)bitOffset, (ushort)count);
+            byte[] raw = Master.MemoryAreaRead(areaCode, address, (byte)bitOffset, (ushort)count);
             // FINS bit read: each byte contains one bit value (0x00 or 0x01)
             bool[] result = new bool[raw.Length];
             for (int i = 0; i < raw.Length; i++)
@@ -612,10 +677,11 @@ public class OmronClient : IOmronClient
 
     private void WriteBits(OmronMemoryArea area, int start, bool[] values, int emBank = 0, int bitOffset = 0)
     {
-        OmronAddressMap.ValidateAddress(area, start);
+        ValidateBitRange(area, start, values.Length, bitOffset);
         ValidateBitCount(values.Length);
 
         byte areaCode = OmronAddressMap.GetBitAreaCode(area, emBank);
+        ushort address = OmronAddressMap.GetWireAddress(area, start);
         // FINS bit write: each byte contains one bit value (0x00 or 0x01)
         byte[] data = new byte[values.Length];
         for (int i = 0; i < values.Length; i++)
@@ -624,7 +690,7 @@ public class OmronClient : IOmronClient
         _masterLock.Wait();
         try
         {
-            _master!.MemoryAreaWrite(areaCode, (ushort)start, (byte)bitOffset, (ushort)values.Length, data);
+            Master.MemoryAreaWrite(areaCode, address, (byte)bitOffset, (ushort)values.Length, data);
         }
         finally { _masterLock.Release(); }
     }
@@ -644,6 +710,9 @@ public class OmronClient : IOmronClient
     {
         if (count <= 0)
             throw new ArgumentOutOfRangeException(nameof(count), "Count must be positive.");
+        if (count > MAX_BITS_PER_REQUEST)
+            throw new ArgumentOutOfRangeException(nameof(count),
+                $"Count {count} exceeds maximum of {MAX_BITS_PER_REQUEST} bits per FINS request.");
     }
 
     // ─── IDisposable ───

@@ -90,6 +90,12 @@ namespace DBI.Drivers.Modbus
         /// </summary>
         public byte[] WriteMultipleRegisters(ushort unitId, ushort startAddress, ushort[] values)
         {
+            if (values == null || values.Length == 0)
+                throw new ArgumentException("values must not be empty", nameof(values));
+            if (values.Length > 123)
+                throw new ArgumentOutOfRangeException(nameof(values), values.Length,
+                    "FC16 supports at most 123 registers per request.");
+
             int byteCount = values.Length * 2;
             byte[] pdu = new byte[5 + byteCount];
 

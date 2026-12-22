@@ -87,6 +87,19 @@ namespace DBI.Drivers.Delta.PLC
                     "count vượt quá giới hạn Modbus (tối đa 125 registers per request)");
         }
 
+        /// <summary>
+        /// Double-word helpers request count*2 registers, so the word count is
+        /// limited to 62 (124 registers) instead of the 125-register word limit.
+        /// </summary>
+        private static void ValidateRegisterPairCount(int count, string paramName = "count")
+        {
+            if (count <= 0)
+                throw new ArgumentOutOfRangeException(paramName, count, "count phải > 0");
+            if ((long)count * 2 > 125)
+                throw new ArgumentOutOfRangeException(paramName, count,
+                    "count vượt quá giới hạn Modbus (count*2 phải ≤ 125 registers per request)");
+        }
+
         private static void ValidateCoilCount(int count, string paramName = "count")
         {
             if (count <= 0)
@@ -215,7 +228,7 @@ namespace DBI.Drivers.Delta.PLC
         public int[] ReadDIntArray(int start, int count)
         {
             ValidateRegisterIndex(start);
-            ValidateRegisterCount(count);
+            ValidateRegisterPairCount(count);
             ushort addr = DeltaAddressMap.GetDAddress(start, _connectionType);
             _masterLock.Wait();
             try
@@ -246,7 +259,7 @@ namespace DBI.Drivers.Delta.PLC
         {
             if (values == null || values.Length == 0) throw new ArgumentException("values không được rỗng");
             ValidateRegisterIndex(start);
-            ValidateRegisterCount(values.Length);
+            ValidateRegisterPairCount(values.Length);
             ushort[] raw = new ushort[values.Length * 2];
             for (int i = 0; i < values.Length; i++)
             {
@@ -275,7 +288,7 @@ namespace DBI.Drivers.Delta.PLC
         public float[] ReadFloatArray(int start, int count)
         {
             ValidateRegisterIndex(start);
-            ValidateRegisterCount(count);
+            ValidateRegisterPairCount(count);
             _masterLock.Wait();
             try
             {
@@ -306,7 +319,7 @@ namespace DBI.Drivers.Delta.PLC
         {
             if (values == null || values.Length == 0) throw new ArgumentException("values không được rỗng");
             ValidateRegisterIndex(start);
-            ValidateRegisterCount(values.Length);
+            ValidateRegisterPairCount(values.Length);
             ushort[] raw = new ushort[values.Length * 2];
             for (int i = 0; i < values.Length; i++)
             {

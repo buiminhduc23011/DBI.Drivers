@@ -16,12 +16,25 @@ namespace DBI.Drivers.Modbus.ASCII
 
         private string BuildReadFrame(byte slaveAddress, uint startAddress, byte functionCode, uint numberOfPoints)
         {
+            if (startAddress > ushort.MaxValue || numberOfPoints == 0 || startAddress + numberOfPoints - 1 > ushort.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(startAddress),
+                    "Address range must stay within 0-65535.");
+
             string frame = string.Format("{0:X2}", slaveAddress);
             frame += string.Format("{0:X2}", functionCode);
             frame += string.Format("{0:X4}", startAddress);
             frame += string.Format("{0:X4}", numberOfPoints);
             byte[] bytes = Conversion.HexToBytes(frame);
             return Header + frame + LRC(bytes).ToString("X2") + Trailer;
+        }
+
+        public static byte ComputeLrc(ReadOnlySpan<byte> data)
+        {
+            byte lrc = 0;
+            foreach (var b in data)
+                lrc += b;
+
+            return (byte)((lrc ^ 0xFF) + 1);
         }
 
         private static byte LRC(byte[] data)

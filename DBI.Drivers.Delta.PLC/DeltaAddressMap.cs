@@ -36,7 +36,8 @@ namespace DBI.Drivers.Delta.PLC
         // ======================= M Bit =======================
 
         /// <summary>
-        /// DVP: M0–M4095 → 0x0800–0x17FF
+        /// DVP: M0–M1535 → 0x0800–0x0DFF, M1536–M4095 → 0xB000–0xB9FF
+        /// (DVP M relays are split over two Modbus coil blocks.)
         /// AS:  M0–M8191 → 0x0000–0x1FFF
         /// RTU/ASCII: dùng cùng mapping với DVP.
         /// </summary>
@@ -53,7 +54,11 @@ namespace DBI.Drivers.Delta.PLC
             if (index < 0 || index > 4095)
                 throw new ArgumentOutOfRangeException(nameof(index), index,
                     "DVP Series M bit range: M0–M4095");
-            return (ushort)(0x0800 + index);
+
+            // M1536+ lives in a separate coil block (0xB000), not the C block (0x0E00).
+            return index < 1536
+                ? (ushort)(0x0800 + index)
+                : (ushort)(0xB000 + (index - 1536));
         }
 
         // ======================= X Bit =======================

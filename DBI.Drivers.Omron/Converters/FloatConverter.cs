@@ -3,18 +3,18 @@ namespace DBI.Drivers.Omron.Converters;
 /// <summary>
 /// Converter for 32-bit IEEE 754 floating-point values (REAL).
 /// Combines two 16-bit words into one float.
-/// Handles FINS big-endian byte order.
+/// Omron stores 32-bit values with the LOW word at the lower address
+/// (e.g., D100 = low word, D101 = high word).
 /// </summary>
 public static class FloatConverter
 {
     /// <summary>
-    /// Combine two words (big-endian order) into float.
-    /// Omron: high word first, low word second.
+    /// Combine two words into float.
     /// </summary>
     public static float ToFloat(ushort highWord, ushort lowWord)
     {
         byte[] bytes = new byte[4];
-        // Big-endian to little-endian for BitConverter
+        // Big-endian words to little-endian bytes for BitConverter
         bytes[0] = (byte)(lowWord & 0xFF);
         bytes[1] = (byte)(lowWord >> 8);
         bytes[2] = (byte)(highWord & 0xFF);
@@ -30,48 +30,54 @@ public static class FloatConverter
         return (high, low);
     }
 
+    /// <summary>
+    /// Convert word array to float array.
+    /// Omron word order: [low0, high0, low1, high1, ...]
+    /// </summary>
     public static float[] ToFloatArray(ushort[] words)
     {
         float[] result = new float[words.Length / 2];
         for (int i = 0; i < result.Length; i++)
-            result[i] = ToFloat(words[2 * i], words[2 * i + 1]);
+            result[i] = ToFloat(words[2 * i + 1], words[2 * i]);
         return result;
     }
 
+    /// <summary>
+    /// Convert float array to word array in Omron order: [low, high] per value.
+    /// </summary>
     public static ushort[] FromFloatArray(float[] values)
     {
         ushort[] result = new ushort[values.Length * 2];
         for (int i = 0; i < values.Length; i++)
         {
             var (high, low) = FromFloat(values[i]);
-            result[2 * i] = high;
-            result[2 * i + 1] = low;
+            result[2 * i] = low;
+            result[2 * i + 1] = high;
         }
         return result;
     }
 
     /// <summary>
-    /// Convert FINS big-endian 4 bytes directly to float.
+    /// Convert FINS 4 bytes directly to float.
+    /// Wire layout: [low_hi, low_lo, high_hi, high_lo] (low word first).
     /// </summary>
     public static float ToFloatFromBytes(byte[] data, int offset = 0)
     {
-        // FINS big-endian: [b3, b2, b1, b0]
-        // BitConverter needs little-endian: [b0, b1, b2, b3]
         byte[] le = new byte[4];
-        le[0] = data[offset + 3];
-        le[1] = data[offset + 2];
-        le[2] = data[offset + 1];
-        le[3] = data[offset];
+        le[0] = data[offset + 1]; // low word, low byte
+        le[1] = data[offset];     // low word, high byte
+        le[2] = data[offset + 3]; // high word, low byte
+        le[3] = data[offset + 2]; // high word, high byte
         return BitConverter.ToSingle(le, 0);
     }
 
     /// <summary>
-    /// Convert float to FINS big-endian 4 bytes.
+    /// Convert float to FINS 4 bytes (low word first).
     /// </summary>
     public static byte[] ToBytes(float value)
     {
         byte[] le = BitConverter.GetBytes(value);
-        // Little-endian to big-endian
-        return new byte[] { le[3], le[2], le[1], le[0] };
+        // little-endian [b0,b1,b2,b3] → wire [low_hi, low_lo, high_hi, high_lo]
+        return new byte[] { le[1], le[0], le[3], le[2] };
     }
 }
