@@ -83,3 +83,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `ModbusStore`, `ModbusRequestProcessor`, `ModbusTcpServer`. Các bảng dữ liệu, giới hạn PDU, MBAP, nhiều client, stop/restart và snapshot khi ghi đồng thời. Chỉ bind khi gọi Start.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ModbusServerTests|FullyQualifiedName~ModbusProcessorTests"` đạt 27 / 0 / 0. `dotnet run --project samples/ModbusLoopback -c Release` dùng master cũ đọc lại coil 5 true và HR1..2 bằng 10, 258. Cần test timing RTU riêng ở phần tiếp theo.
+
+### Modbus RTU slave
+
+- `ModbusRtuSlave.cs`, `ModbusRtuSlaveTests.cs`. Receiver nhận thời gian khoảng lặng tường minh và vòng đọc stream có thể hủy. Tái sử dụng CRC của Modbus cũ. Ví dụ tại `samples/ModbusLoopback` kiểm tra broadcast thật sự cập nhật HR1 và không có phản hồi.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModbusRtuSlaveTests` đạt 11 / 0 / 0, chạy thêm 5 vòng cùng ModbusServerTests, mỗi vòng 19 / 0 / 0. Giới hạn độ chính xác của stream khi gom byte, cần FAT. Tiếp theo là adapter Modbus bất đồng bộ cho các profile.

@@ -16,3 +16,11 @@ if (!master.ReadCoils(1, 5, 1)[0] || words[0] != 10 || words[1] != 258)
 Console.WriteLine($"Coil 5 = {sensor}, HR1 = {words[0]}, HR2 = {words[1]}");
 master.Disconnect();
 await server.StopAsync();
+
+// RTU over simulated serial bursts using explicit inter-frame silence.
+var timing = new ModbusRtuOptions(1, 19200);
+var receiver = new ModbusRtuSlave(store, timing).CreateReceiver();
+receiver.Receive(Convert.FromHexString("00060001ABCD677E"), timing.InterFrame);
+if (receiver.Flush(timing.InterFrame) != null) throw new InvalidDataException("Unexpected broadcast reply.");
+if (store.Snapshot().HoldingRegisters[1] != 0xABCD) throw new InvalidDataException("RTU write failed.");
+Console.WriteLine("RTU broadcast applied without a response.");
