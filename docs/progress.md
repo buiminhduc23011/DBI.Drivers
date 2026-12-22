@@ -88,3 +88,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `ModbusRtuSlave.cs`, `ModbusRtuSlaveTests.cs`. Receiver nhận thời gian khoảng lặng tường minh và vòng đọc stream có thể hủy. Tái sử dụng CRC của Modbus cũ. Ví dụ tại `samples/ModbusLoopback` kiểm tra broadcast thật sự cập nhật HR1 và không có phản hồi.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModbusRtuSlaveTests` đạt 11 / 0 / 0, chạy thêm 5 vòng cùng ModbusServerTests, mỗi vòng 19 / 0 / 0. Giới hạn độ chính xác của stream khi gom byte, cần FAT. Tiếp theo là adapter Modbus bất đồng bộ cho các profile.
+
+### Modbus TCP adapter
+
+- `ModbusTcpClient`, `IModbusProfile` và `ModbusPduProfile` tái sử dụng ModbusTCPMessage và Core. Contract test có thể đối chiếu sequence theo yêu cầu từng giao thức. Kiểm tra cả sai echo, sai transaction và lớn hơn 125 word. Không thay đổi master đồng bộ.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ModbusProfile|FullyQualifiedName~Contract"` đạt 75 / 0 / 0. `dotnet run --project samples/ModbusProfileLoopback -c Release` trả HR10 = 4148h, số thực 12.5. Thứ tự word cần cấu hình. Tiếp theo là mapping Factory I/O.

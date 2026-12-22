@@ -16,6 +16,7 @@ public abstract class PlcClientContract
     protected abstract string Error { get; }
     protected abstract uint NativeCode { get; }
     protected virtual ushort Sample => 6549;
+    protected virtual string At(string frame, int sequence) => frame;
     static PlcConnectionOptions Settings(TcpPeer peer) => new("127.0.0.1", peer.Port);
 
     [Fact]
@@ -45,7 +46,7 @@ public abstract class PlcClientContract
         {
             await ExpectAsync(s, Read, ct);
             foreach (var b in Hex(Success)) await s.WriteAsync(new byte[] { b }, ct);
-            await Script((Write, Ack), (Read, Error), (Read, Success))(s, ct);
+            await Script((At(Write, 2), At(Ack, 2)), (At(Read, 3), At(Error, 3)), (At(Read, 4), At(Success, 4)))(s, ct);
         });
         await using var client = Create(Settings(peer), new() { TrafficCapacity = 128 });
         await client.ConnectAsync();
@@ -76,7 +77,7 @@ public abstract class PlcClientContract
     [Fact]
     public async Task Partial_response_disconnects_then_reconnects_on_explicit_request()
     {
-        await using var peer = new TcpPeer(Script((Read, Success[..4])), Script((Read, Success)));
+        await using var peer = new TcpPeer(Script((Read, Success[..4])), Script((At(Read, 2), At(Success, 2))));
         await using var client = Create(Settings(peer));
         await client.ConnectAsync();
         Assert.Equal(PlcErrorKind.Transport, (await client.ReadAsync<ushort>(Tag)).Error?.Kind);
@@ -88,7 +89,7 @@ public abstract class PlcClientContract
     [Fact]
     public async Task Read_retry_is_bounded_and_uses_a_new_connection()
     {
-        await using var peer = new TcpPeer(Script((Read, "")), Script((Read, Success)));
+        await using var peer = new TcpPeer(Script((Read, "")), Script((At(Read, 2), At(Success, 2))));
         await using var client = Create(Settings(peer) with { ReadRetries = 1, RetryDelay = TimeSpan.FromMilliseconds(5) });
         await client.ConnectAsync();
         Assert.Equal(Sample, (await client.ReadAsync<ushort>(Tag)).GetValueOrThrow());
@@ -159,7 +160,7 @@ public abstract class PlcClientContract
             await resume.Task.WaitAsync(ct);
             Assert.False(s.DataAvailable);
             await s.WriteAsync(Hex(Success), ct);
-            await Script((Write, Ack))(s, ct);
+            await Script((At(Write, 2), At(Ack, 2)))(s, ct);
         });
         await using var client = Create(Settings(peer) with { MaxPending = 2 });
         await client.ConnectAsync();

@@ -4,6 +4,7 @@
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
     <Project Path="samples/KeyenceLoopback/KeyenceLoopback.csproj" />
     <Project Path="samples/ModbusLoopback/ModbusLoopback.csproj" />
+    <Project Path="samples/ModbusProfileLoopback/ModbusProfileLoopback.csproj" />
     <Project Path="samples/OmronLoopback/OmronLoopback.csproj" />
     <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
   </Folder>
@@ -16,6 +17,7 @@
   <Project Path="DBI.Drivers.Keyence/DBI.Drivers.Keyence.csproj" />
   <Project Path="DBI.Drivers.McProtocol/DBI.Drivers.McProtocol.csproj" />
   <Project Path="DBI.Drivers.Mitsubishi/DBI.Drivers.Mitsubishi.csproj" />
+  <Project Path="DBI.Drivers.Modbus.Profiles/DBI.Drivers.Modbus.Profiles.csproj" />
   <Project Path="DBI.Drivers.Modbus.Server/DBI.Drivers.Modbus.Server.csproj" />
   <Project Path="DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
   <Project Path="DBI.Drivers.Omron.Fins/DBI.Drivers.Omron.Fins.csproj" />

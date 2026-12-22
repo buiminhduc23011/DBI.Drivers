@@ -14,6 +14,7 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
 | 3 | [CS1W-ETN21, CJ1W-ETN21 FINS/UDP 0101 và 0102](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
 | 3 | [Omron FINS Host Link trực tiếp FA](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
+| 3 | [Modbus TCP adapter](drivers/modbus.profiles.md) ánh xạ PDU và batch | Đã kiểm thử mô phỏng |
 | 3 | [Modbus TCP Server và store](drivers/modbus.server.md) FC01–06, 15, 16 | Đã kiểm thử mô phỏng |
 | 3 | [Modbus RTU Slave](drivers/modbus.server.md) và broadcast | Đã kiểm thử mô phỏng |
 | 3 | Delta AH | Chưa triển khai |
