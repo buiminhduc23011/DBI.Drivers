@@ -118,3 +118,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `DeltaModbusProfile.cs` dùng chung adapter Modbus. Test ASCII, RTU có CRC/LRC độc lập, MBAP từng CPU, vùng đặc biệt, cắt đọc theo trần 18 word và 255 bit, từ chối ghi 17 word trên EH. `dotnet run --project samples/DeltaLoopback -c Release` đọc lại D2 = 12345678h, Y1.0 = true, AH D32000 = -42.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Delta|FullyQualifiedName~ModbusSerial"` đạt 84 / 0 / 0. Chưa xác minh timing, gateway thật hoặc counter 32 bit. Tiếp theo kiểm tra FINS/TCP và migration.
+
+### Omron FINS/TCP và kiểm tra pha 3
+
+- `Loopback/OmronTcpTests.cs` ban đầu 1 / 14 / 0. Thêm kiểm tra node, route, chiều dài, giá trị bit, dùng một hạn cho giao dịch và đóng session hỏng trong `FinsEthernetAdapter`, `FinsMessage`, `FinsTcpMaster`. Lần sau 64 / 1 / 0 do tham chiếu System.Memory mới. Đã bỏ phụ thuộc và dùng kiểm tra byte trực tiếp.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Omron|FullyQualifiedName~Fins|FullyQualifiedName~LegacyTests"` đạt 65 / 0 / 0. Kiểm tra solution đủ 4 bước đạt 426 / 0 / 0, build 0 lỗi và 0 cảnh báo. Chạy lại DeltaLoopback và OmronTcpLoopback với Release --no-build thành công. `dotnet artifacts/compat-phase3/LegacyConsumer.dll` cùng binary đã build với mốc 22c7bca, thay đúng 4 DLL Release, trả Legacy consumer OK. Chưa FAT. Tiếp theo là migration và EtherNet/IP.

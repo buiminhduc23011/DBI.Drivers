@@ -8,6 +8,7 @@
     <Project Path="samples/ModbusLoopback/ModbusLoopback.csproj" />
     <Project Path="samples/ModbusProfileLoopback/ModbusProfileLoopback.csproj" />
     <Project Path="samples/OmronLoopback/OmronLoopback.csproj" />
+    <Project Path="samples/OmronTcpLoopback/OmronTcpLoopback.csproj" />
     <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
     <Project Path="samples/SiemensBlocks/SiemensBlocks.csproj" />
   </Folder>

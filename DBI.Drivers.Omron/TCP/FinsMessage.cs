@@ -90,6 +90,13 @@ public static class FinsMessage
         byte serverNode = response[23]; // Last byte of server node field
         byte clientNode = response[19]; // Last byte of client node field
 
+        // W421 §7-4-2. The response uses two 32-bit fields, both in 1..254.
+        if (header.Length != 16 || response.Length != 24 ||
+            response[16] != 0 || response[17] != 0 || response[18] != 0 ||
+            response[20] != 0 || response[21] != 0 || response[22] != 0 ||
+            serverNode is 0 or 255 || clientNode is 0 or 255 || serverNode == clientNode)
+            throw new ArgumentException("Invalid FINS/TCP negotiation length or node address.");
+
         return (serverNode, clientNode);
     }
 

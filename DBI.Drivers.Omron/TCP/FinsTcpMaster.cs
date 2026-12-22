@@ -11,6 +11,7 @@ namespace DBI.Drivers.Omron.TCP;
 public class FinsTcpMaster : IFinsMaster
 {
     private readonly FinsEthernetAdapter _adapter;
+    private readonly object _transaction = new();
     private bool _disposed;
 
     public byte ServerNode { get; private set; }
@@ -32,6 +33,11 @@ public class FinsTcpMaster : IFinsMaster
     /// </summary>
     public void Connect()
     {
+        lock (_transaction) ConnectCore();
+    }
+
+    private void ConnectCore()
+    {
         // Step 1: TCP connect
         _adapter.Connect();
 
@@ -39,9 +45,7 @@ public class FinsTcpMaster : IFinsMaster
         {
             // Step 2: FINS node address negotiation
             byte[] nodeRequest = FinsMessage.BuildNodeAddressRequest(0);
-            _adapter.Write(nodeRequest, 0, nodeRequest.Length);
-
-            byte[] nodeResponse = _adapter.ReadExact(24);
+            byte[] nodeResponse = _adapter.Exchange(nodeRequest, negotiate: true);
             var (serverNode, clientNode) = FinsMessage.ParseNodeAddressResponse(nodeResponse);
 
             ServerNode = serverNode;
@@ -65,20 +69,12 @@ public class FinsTcpMaster : IFinsMaster
     /// </summary>
     public byte[] MemoryAreaRead(byte areaCode, ushort address, byte bitOffset, ushort count)
     {
-        byte[] frame = FinsMessage.BuildMemoryAreaRead(
-            ServerNode, ClientNode, areaCode, address, bitOffset, count);
-
-        _adapter.Write(frame, 0, frame.Length);
-
-        byte[] response = _adapter.Read();
-        FinsMessage.ValidateResponseEcho(frame, response);
-
-        // Validate end code
-        var (mainCode, subCode) = FinsMessage.ParseEndCode(response);
-        if (mainCode != 0x00 || subCode != 0x00)
-            throw new FinsEndCodeException(mainCode, subCode);
-
-        return FinsMessage.ExtractReadData(response);
+        lock (_transaction)
+        {
+            byte[] frame = FinsMessage.BuildMemoryAreaRead(
+                ServerNode, ClientNode, areaCode, address, bitOffset, count);
+            return Transact(frame, areaCode, count);
+        }
     }
 
     /// <summary>
@@ -86,18 +82,49 @@ public class FinsTcpMaster : IFinsMaster
     /// </summary>
     public void MemoryAreaWrite(byte areaCode, ushort address, byte bitOffset, ushort count, byte[] data)
     {
-        byte[] frame = FinsMessage.BuildMemoryAreaWrite(
-            ServerNode, ClientNode, areaCode, address, bitOffset, count, data);
+        lock (_transaction)
+        {
+            byte[] frame = FinsMessage.BuildMemoryAreaWrite(
+                ServerNode, ClientNode, areaCode, address, bitOffset, count, data);
+            Transact(frame, areaCode, 0);
+        }
+    }
 
-        _adapter.Write(frame, 0, frame.Length);
+    private byte[] Transact(byte[] frame, byte areaCode, int readCount)
+    {
+        try
+        {
+            byte[] response = _adapter.Exchange(frame);
+            FinsMessage.ValidateResponseEcho(frame, response);
+            for (int i = 0; i < 3; i++)
+                if (response[19 + i] != frame[22 + i] || response[22 + i] != frame[19 + i])
+                    throw new FinsException("FINS response route mismatch.");
 
-        byte[] response = _adapter.Read();
-        FinsMessage.ValidateResponseEcho(frame, response);
+            var (mainCode, subCode) = FinsMessage.ParseEndCode(response);
+            if (mainCode != 0 || subCode != 0)
+                throw new FinsEndCodeException(mainCode, subCode);
 
-        // Validate end code
-        var (mainCode, subCode) = FinsMessage.ParseEndCode(response);
-        if (mainCode != 0x00 || subCode != 0x00)
-            throw new FinsEndCodeException(mainCode, subCode);
+            byte[] data = FinsMessage.ExtractReadData(response);
+            // Validate supported CS/CJ codes only. Custom raw areas may have other element widths.
+            int width = areaCode switch
+            {
+                0x02 or 0x09 or >= 0x20 and <= 0x2c or >= 0x30 and <= 0x33 => 1,
+                0x82 or 0x89 or >= 0xa0 and <= 0xac or >= 0xb0 and <= 0xb3 => 2,
+                _ => 0
+            };
+            if ((readCount == 0 || width != 0) && data.Length != width * readCount)
+                throw new FinsException("Unexpected FINS memory data length.");
+            if (width == 1)
+                foreach (byte value in data)
+                    if (value > 1) throw new FinsException("Invalid FINS bit value.");
+            return data;
+        }
+        catch (FinsEndCodeException) { throw; } // A correlated PLC error left the stream aligned.
+        catch
+        {
+            _adapter.Close();
+            throw;
+        }
     }
 
     public void Dispose()

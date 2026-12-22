@@ -14,8 +14,9 @@ public class FinsEthernetAdapter : IFinsTransport
     private const int DEFAULT_CONNECT_TIMEOUT_MS = 5000;
     private const int FINS_DEFAULT_PORT = 9600;
 
-    // FINS frames are ~2KB max; cap to reject garbage lengths without OOM-ing.
-    private const int MAX_FINS_FRAME_LENGTH = 4096;
+    // W421 §7-4-2, length is the FINS frame plus command and error code.
+    private const int MAX_FINS_FRAME_LENGTH = 2020;
+    private const int TRANSACTION_TIMEOUT_MS = 2000;
 
     private readonly string _ipAddress;
     private readonly int _port;
@@ -55,12 +56,11 @@ public class FinsEthernetAdapter : IFinsTransport
 
     public void Connect()
     {
-        if (_tcpClient != null && !_tcpClient.Connected)
-            Close();
+        if (_tcpClient != null) Close();
 
         _tcpClient = new TcpClient();
-        _tcpClient.ReceiveTimeout = 2000;
-        _tcpClient.SendTimeout = 2000;
+        _tcpClient.ReceiveTimeout = TRANSACTION_TIMEOUT_MS;
+        _tcpClient.SendTimeout = TRANSACTION_TIMEOUT_MS;
 
         try
         {
@@ -105,12 +105,21 @@ public class FinsEthernetAdapter : IFinsTransport
         _stream.Flush();
     }
 
-    public byte[] Read()
+    internal byte[] Exchange(byte[] frame, bool negotiate = false)
+    {
+        long deadline = Environment.TickCount64 + TRANSACTION_TIMEOUT_MS;
+        Write(frame, 0, frame.Length);
+        return negotiate ? ReadExactUntil(24, deadline) : ReadUntil(deadline);
+    }
+
+    public byte[] Read() => ReadUntil(Environment.TickCount64 + TRANSACTION_TIMEOUT_MS);
+
+    private byte[] ReadUntil(long deadline)
     {
         if (_stream == null)
             throw new InvalidOperationException("Not connected. Call Connect() first.");
 
-        byte[] headerBytes = ReadExact(16);
+        byte[] headerBytes = ReadExactUntil(16, deadline);
         var header = TCP.FinsTcpHeader.FromBytes(headerBytes);
 
         if (header.Length < 8 || header.Length > MAX_FINS_FRAME_LENGTH)
@@ -119,7 +128,7 @@ public class FinsEthernetAdapter : IFinsTransport
         int payloadLength = (int)header.Length - 8;
         byte[] payload = payloadLength == 0
             ? Array.Empty<byte>()
-            : ReadExact(payloadLength);
+            : ReadExactUntil(payloadLength, deadline);
 
         // Payload is already drained (keeps the stream aligned) — now surface
         // frame-level errors instead of letting callers mis-parse them.
@@ -151,17 +160,21 @@ public class FinsEthernetAdapter : IFinsTransport
         _ => "unknown error"
     };
 
-    public byte[] ReadExact(int length)
+    public byte[] ReadExact(int length) => ReadExactUntil(length, Environment.TickCount64 + TRANSACTION_TIMEOUT_MS);
+
+    private byte[] ReadExactUntil(int length, long deadline)
     {
-        if (_stream == null)
-            throw new InvalidOperationException("Not connected. Call Connect() first.");
+        var stream = _stream ?? throw new InvalidOperationException("Not connected. Call Connect() first.");
 
         byte[] buffer = new byte[length];
         int totalRead = 0;
 
         while (totalRead < length)
         {
-            int bytesRead = _stream.Read(buffer, totalRead, length - totalRead);
+            long remaining = deadline - Environment.TickCount64;
+            if (remaining <= 0) throw new IOException("FINS/TCP response timeout.");
+            stream.ReadTimeout = (int)remaining;
+            int bytesRead = stream.Read(buffer, totalRead, length - totalRead);
             if (bytesRead == 0)
                 throw new IOException("Connection closed by remote host.");
             totalRead += bytesRead;

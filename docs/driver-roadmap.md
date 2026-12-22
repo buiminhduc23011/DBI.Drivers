@@ -11,7 +11,7 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 2 | [OPC UA Binary](drivers/opcua.md) Browse, Read/Write, subscription và phục hồi | Đã kiểm thử mô phỏng |
 | Bổ sung | [Factory I/O Web API](drivers/factoryio.md) danh mục, đọc và ghi tag | Đã kiểm thử mô phỏng |
 | Bổ sung | [Factory I/O Modbus TCP cả hai vai trò](drivers/factoryio.modbus.md) | Đã kiểm thử mô phỏng |
-| 3 | Omron FINS/TCP | Đã có code |
+| 3 | [Omron FINS/TCP](drivers/omron.md) | Đã kiểm thử mô phỏng |
 | 3 | [Modbus TCP/RTU/ASCII master](drivers/modbus.md) và DeltaClient DVP/AS (RTU ở mức raw) | Đã kiểm thử mô phỏng |
 | 3 | [Siemens Sharp7](drivers/siemens.md) TSAP, rack/slot, DB, V và C/T SMART | Đã kiểm thử mô phỏng |
 | 3 | [CS1W-ETN21, CJ1W-ETN21 FINS/UDP 0101 và 0102](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
