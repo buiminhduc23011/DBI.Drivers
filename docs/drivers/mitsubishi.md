@@ -47,3 +47,17 @@ Bool trên vùng bit dùng 0401/1401 subcommand 0001. Kiểu word trên vùng bi
 - Giới hạn một lệnh là 960 word hoặc 3584 bit. Tách đọc khi cần, ghép kết quả theo thứ tự ban đầu. Tag bao trùm phần lỗi trả Bad. Không đọc xuyên khoảng trống, không tự tách lệnh ghi. [0403 cấp thấp](mcprotocol.md) là API riêng.
 - Hạn CPU trên frame bằng 0 theo manual tr. 27. Hạn giao dịch cục bộ vẫn hoạt động. `ReadRetries` mặc định 0. Sai frame, EOF hoặc hủy giữa frame làm đóng phiên. Kết nối lại bằng `ConnectAsync`. Ví dụ end code `C051` được giữ ở `Error.NativeCode`, phản hồi hợp lệ không làm hỏng phiên.
 - Bằng chứng gồm test `Fx5uContract`, `Fx5uTests` và `McProtocolTests`. Không có dữ liệu thiết bị thật.
+
+
+## FX3U + FX3U-ENET-ADP
+
+**?? ki?m th? m? ph?ng** v?i MC A-compatible binary 1E TCP. Ch?n `new MitsubishiOptions(new("127.0.0.1", port)) { Model = MitsubishiModel.Fx3UEnetAdp }` v?i peer 1E, xem `Fx3uContract` v? `Fx3uTests`. D?ng c?ng API ??c/ghi v? h?y b?n tr?n. Kh?ng ch?n c?u h?nh n?y cho FX3U c? module kh?c.
+
+| V?ng | C? ph?p | Truy c?p |
+| --- | --- | --- |
+| X, Y | 000?377 b?t ph?n | bit ho?c word t? ??u nh?m 16 ?i?m, X ch? ??c |
+| M | 0?7679 th?p ph?n | bit ho?c word c?n 16, ??c ghi |
+| D, R | 0?7999 v? 0?32767 th?p ph?n | word ??c ghi |
+| B, W, L, ZR | t? ch?i | ch?a c? trong profile n?y |
+
+L?nh 00/02 ??c t?i ?a 256 bit (??m 00) v? ghi 160 bit. 01/03 cho ph?p ??c 32 word, ghi 10 word tr?n relay, ??c/ghi 64 word tr?n D/R. Timer 10 ? 250 ms. M? 5B c? hai byte b? sung, gi? g?p m? ph? nh? 0x5B12. Kh?ng k?ch ho?t 0403, remote control hay v?ng ??c bi?t. Ki?m tra b?ng `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fx3u`.

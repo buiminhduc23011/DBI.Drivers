@@ -20,6 +20,19 @@ internal static class McBinary
         data[offset + 3] = device.Code;
     }
 
+    internal static void PutValues(byte[] data, int offset, bool bits, ushort[] values)
+    {
+        for (int i = 0; i < values.Length; i++)
+        {
+            if (!bits) Put16(data, offset + 2 * i, values[i]);
+            else
+            {
+                if (values[i] > 1) throw PlcException.Conversion("Expected bit state 0 or 1.");
+                data[offset + i / 2] |= (byte)(values[i] << (i % 2 == 0 ? 4 : 0));
+            }
+        }
+    }
+
     internal static byte[] Request(McOptions options, ushort command, ushort subcommand, ReadOnlySpan<byte> payload)
     {
         var frame = new byte[15 + payload.Length];

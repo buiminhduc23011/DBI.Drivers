@@ -21,6 +21,9 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         ArgumentNullException.ThrowIfNull(options.Limits);
         options.Route.Validate();
         options.Limits.Validate();
+        if (!Enum.IsDefined(options.Frame)) throw new ArgumentOutOfRangeException(nameof(options.Frame));
+        if (options.Frame == McFrame.Binary1E && options.Route != new McRoute())
+            throw new ArgumentException("1E only supports the direct route.");
         _options = options;
         _session = new(options.Connection, services);
     }
@@ -34,7 +37,7 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         byte[] request = Batch(device, bits, count, null);
         return _session.ExchangeAsync(false, async io =>
         {
-            byte[] data = await McBinary.RoundTripAsync(io, request, Size(bits, count)).ConfigureAwait(false);
+            byte[] data = await RoundTripAsync(io, request, Size(bits, count)).ConfigureAwait(false);
             return McBinary.Decode(data, bits, count);
         }, cancellationToken);
     }
@@ -44,30 +47,25 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
     {
         ArgumentNullException.ThrowIfNull(values);
         byte[] request = Batch(device, bits, values.Length, values);
-        return _session.ExchangeAsync(true, io => McBinary.RoundTripAsync(io, request, 0), cancellationToken);
+        return _session.ExchangeAsync(true, io => RoundTripAsync(io, request, 0), cancellationToken);
     }
 
     static int Size(bool bits, int count) => bits ? (count + 1) / 2 : 2 * count;
+
+    Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected) =>
+        _options.Frame == McFrame.Binary1E
+            ? Mc1E.RoundTripAsync(io, request, expected)
+            : McBinary.RoundTripAsync(io, request, expected);
 
     byte[] Batch(McDevice device, bool bits, int count, ushort[]? values)
     {
         if (count < 1 || count > (bits ? Limits.Bits : Limits.Words)) throw PlcException.Capacity("MC point limit exceeded.");
         device.Check(count);
+        if (_options.Frame == McFrame.Binary1E) return Mc1E.Request(device, bits, count, _options.MonitoringTimer, values);
         var payload = new byte[6 + (values is null ? 0 : Size(bits, count))];
         McBinary.PutDevice(payload, 0, device);
         McBinary.Put16(payload, 4, (ushort)count);
-        if (values is not null)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                if (!bits) McBinary.Put16(payload, 6 + 2 * i, values[i]);
-                else
-                {
-                    if (values[i] > 1) throw PlcException.Conversion("Expected bit state 0 or 1.");
-                    payload[6 + i / 2] |= (byte)(values[i] << (i % 2 == 0 ? 4 : 0));
-                }
-            }
-        }
+        if (values is not null) McBinary.PutValues(payload, 6, bits, values);
         return McBinary.Request(_options, values is null ? (ushort)0x0401 : (ushort)0x1401, bits ? (ushort)1 : (ushort)0, payload);
     }
 
@@ -75,6 +73,7 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(words);
+        if (_options.Frame == McFrame.Binary1E) throw PlcException.Unsupported("0403 is not a 1E command.");
         ArgumentNullException.ThrowIfNull(doubleWords);
         int n = words.Count, m = doubleWords.Count;
         if (n + (long)m < 1 || n + (long)m > Limits.RandomPoints) throw PlcException.Capacity("Invalid random read count.");

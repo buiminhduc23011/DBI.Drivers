@@ -21,8 +21,11 @@ public sealed record McLimits(int Words = 960, int Bits = 3584, int RandomPoints
     }
 }
 
+public enum McFrame { Binary3E, Binary1E }
+
 public sealed record McOptions(PlcConnectionOptions Connection)
 {
+    public McFrame Frame { get; init; }
     public McRoute Route { get; init; } = new();
     public McLimits Limits { get; init; } = new();
     /// <summary>250 ms units. FX5U built-in Ethernet requires 0. The client deadline is independent.</summary>

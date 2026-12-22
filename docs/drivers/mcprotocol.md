@@ -20,3 +20,6 @@ static async Task ReadDemo(int port, CancellationToken ct)
 - 0401/1401 đọc/ghi một block. `ReadRandomAsync` (0403) nhận hai danh sách word/double word và trả riêng hai mảng, không tự sắp lại thứ tự. Không tự ghép theo khoảng trống.
 - `PlcException.Error.NativeCode` giữ end code. Chấp nhận lỗi chỉ có end code hoặc kèm đủ route và lệnh tương ứng. Sai cấu trúc làm mất phiên. `WriteMayHaveExecuted` yêu cầu đối soát thủ công. [Hạn, hủy và chẩn đoán](core.md).
 - Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests`. Vector xem [nguồn](../protocol-sources.md). Đã kiểm thử mô phỏng, chưa chạy phần cứng.
+
+
+`McFrame.Binary1E` ch?n codec ri?ng cho [FX3U-ENET-ADP](mitsubishi.md). Device code l? k? t? ASCII D/R/X/Y/M d?ng byte, m? th?p 20H ???c th?m tr?n wire. S? ?i?m v? l?nh ph? thu?c ??n v?. 1E ki?m subheader 80H?83H, completion code v? detail. 1E kh?ng mang length ho?c serial.

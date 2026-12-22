@@ -3,7 +3,7 @@ using DBI.Drivers.McProtocol;
 
 namespace DBI.Drivers.Mitsubishi;
 
-public enum MitsubishiModel { Fx5U }
+public enum MitsubishiModel { Fx5U, Fx3UEnetAdp }
 public sealed record MitsubishiOptions(PlcConnectionOptions Connection)
 {
     public MitsubishiModel Model { get; init; } = MitsubishiModel.Fx5U;

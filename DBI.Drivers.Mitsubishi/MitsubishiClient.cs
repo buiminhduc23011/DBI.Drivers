@@ -17,7 +17,12 @@ public sealed class MitsubishiClient : RegisterClient
         ArgumentNullException.ThrowIfNull(options.Limits);
         _profile = new(options);
         if (options.Limits.Bits > 3584) throw new ArgumentOutOfRangeException(nameof(options.Limits));
-        _mc = new(new McOptions(options.Connection) { Limits = options.Limits }, services);
+        _mc = new(new McOptions(options.Connection)
+        {
+            Limits = options.Limits,
+            Frame = _profile.OneE ? McFrame.Binary1E : McFrame.Binary3E,
+            MonitoringTimer = _profile.OneE ? (ushort)10 : (ushort)0
+        }, services);
     }
 
     public IReadOnlyCollection<MitsubishiArea> Areas => _profile.Areas;
@@ -28,8 +33,16 @@ public sealed class MitsubishiClient : RegisterClient
     public override ValueTask DisposeAsync() => _mc.DisposeAsync();
 
     protected override RegisterLocation Resolve(PlcTagRequest tag, int units, bool write) => _profile.Resolve(tag, units, write);
-    protected override int MaxRead(RegisterLocation location) => location.Bits ? _mc.Limits.Bits : _mc.Limits.Words;
-    protected override int MaxWrite(RegisterLocation location) => MaxRead(location);
+    protected override int MaxRead(RegisterLocation location) => Limit(location, false);
+    protected override int MaxWrite(RegisterLocation location) => Limit(location, true);
+
+    int Limit(RegisterLocation location, bool write)
+    {
+        int configured = location.Bits ? _mc.Limits.Bits : _mc.Limits.Words;
+        if (!_profile.OneE) return configured;
+        int max = location.Bits ? (write ? 160 : 256) : location.Stride == 16 ? (write ? 10 : 32) : 64;
+        return Math.Min(configured, max);
+    }
 
     McDevice Device(RegisterLocation location) => new(_profile[location.Area].Code, location.Start);
 

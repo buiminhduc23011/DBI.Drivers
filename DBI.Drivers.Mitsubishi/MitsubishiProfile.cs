@@ -18,14 +18,30 @@ internal sealed class MitsubishiProfile
         new("L", 0x92, 10, 32768, true, true)
     ];
 
+    static readonly MitsubishiArea[] Fx3U =
+    [
+        new("D", (byte)'D', 10, 8000, false, true),
+        new("M", (byte)'M', 10, 7680, true, true),
+        new("X", (byte)'X', 8, 256, true, false),
+        new("Y", (byte)'Y', 8, 256, true, true),
+        new("R", (byte)'R', 10, 32768, false, true)
+    ];
+
     readonly Dictionary<string, MitsubishiArea> _areas;
+    internal bool OneE { get; }
     internal IReadOnlyCollection<MitsubishiArea> Areas => _areas.Values;
     internal MitsubishiArea this[string area] => _areas[area];
 
     internal MitsubishiProfile(MitsubishiOptions options)
     {
-        if (options.Model != MitsubishiModel.Fx5U) throw new ArgumentOutOfRangeException(nameof(options.Model));
-        _areas = Fx5U.ToDictionary(x => x.Name, StringComparer.Ordinal);
+        OneE = options.Model == MitsubishiModel.Fx3UEnetAdp;
+        var areas = options.Model switch
+        {
+            MitsubishiModel.Fx5U => Fx5U,
+            MitsubishiModel.Fx3UEnetAdp => Fx3U,
+            _ => throw new ArgumentOutOfRangeException(nameof(options.Model))
+        };
+        _areas = areas.ToDictionary(x => x.Name, StringComparer.Ordinal);
         if (options.DeviceSizes is null) return;
         foreach (var (name, count) in options.DeviceSizes)
         {
@@ -52,6 +68,7 @@ internal sealed class MitsubishiProfile
         bool bits = tag.DataType == PlcDataType.Bool;
         if (bits && !area.IsBit) throw PlcException.Unsupported("Use a word type for word devices.");
         int stride = area.IsBit && !bits ? 16 : 1;
+        if (OneE && stride == 16 && number % 16 != 0) throw PlcException.Address("1E word access requires 16-point alignment.");
         if ((long)number + (long)units * stride > area.Points) throw PlcException.Address("Device span is out of range.");
         return new(area.Name, number, bits, stride);
     }
