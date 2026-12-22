@@ -9,36 +9,32 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 - `dotnet test tests/DBI.Drivers.Tests -c Release` cho 5 / 0 / 0. Consumer biên dịch từ DLL nền chạy thành công. Mốc chữ trong `docs/api`, không đưa DLL gốc vào Git.
 - Rủi ro còn lại là cấu hình vùng nhớ thực, biến thể lệnh và giới hạn riêng theo CPU. Bước kế tiếp là FX5U TCP 3E với peer độc lập.
 
-### Core v? chuy?n ??i d? li?u
+### Core và chuyển đổi dữ liệu
 
-- `DBI.Drivers.Core/Contracts.cs`, `Transport`, `Registers/RegisterCodec.cs` v? `Unit/RegisterCodecTests.cs`. Phi?n tu?n t?, ch?n ?o?n qua channel c? gi?i h?n, endian do t?ng driver ch?n, tuple gi? tr? v? quality, kh?ng ?p ki?u m?t d? li?u.
-- `dotnet test tests/DBI.Drivers.Tests -c Release` ??t 8 / 0 / 0. C?n ki?m tra timeout, ph?c h?i v? s? l??t I/O tr?n simulator MC.
+- `DBI.Drivers.Core/Contracts.cs`, `Transport`, `Registers/RegisterCodec.cs` và `Unit/RegisterCodecTests.cs`. Phiên tuần tự, channel chẩn đoán có giới hạn, endian do từng driver chọn, không ép kiểu mất dữ liệu.
+- `dotnet test tests/DBI.Drivers.Tests -c Release` đạt 8 / 0 / 0. Tiếp theo kiểm tra thời gian, phục hồi và số lượt I/O trên simulator MC.
 
 ### MC 3E binary
 
-- `McProtocolClient.cs`, `McBinary.cs`, `Loopback/McProtocolTests.cs`. C?c vector ??c l?p 0401/1401 v? 0403 t? JY997D56001K tr. 70?75, 80, k?m ki?m tra route, timer, length, nibble, l?i c? ho?c thi?u detail. CPU t?ch h?p y?u c?u timer 0 (tr. 27), h?n ph?a client v?n b?t bu?c.
-- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests` ??t 19 / 0 / 0. Ti?p theo l? v?ng ??i, profile v? ??c nh?m FX5U.
+- `McProtocolClient.cs`, `McBinary.cs`, `Loopback/McProtocolTests.cs`. Vector 0401/1401 và 0403 từ JY997D56001K tr. 70–75, 80 cùng kiểm tra route, timer, length, nibble, lỗi có hoặc thiếu detail. CPU tích hợp yêu cầu timer 0 (tr. 27). Hạn phía client vẫn bắt buộc.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests` đạt 19 / 0 / 0. Tiếp theo là vòng đời và đọc nhóm FX5U.
 
-### FX5U t?ch h?p ? m?c ch?y ??u ti?n
+### FX5U tích hợp · mốc chạy đầu tiên
 
-- `DBI.Drivers.Mitsubishi`, `samples/Fx5uLoopback`, `Contract/PlcClientContract.cs` v? `Loopback/Fx5uTests.cs`. Hai request cho 5 tag D/M, ghi gi? l?p v? ??c l?i th?nh c?ng trong t?ng s? 6 request. Ki?m tra v?ng, bi?n, h?y, l?i, hai caller, timeout sau ghi, reconnect v? split.
-- `dotnet restore DBI.Drivers.slnx`, `dotnet build DBI.Drivers.slnx -c Release --no-restore`, `dotnet test DBI.Drivers.slnx -c Release --no-build`, `git diff --check` v? `dotnet run --project samples/Fx5uLoopback -c Release --no-build`. L?n ??u 62 / 1 / 0 do peer ??ng ??ng l?c h?y. ?? cho peer ??i client ??ng ?? t?ch EOF v? cancellation. K?t qu? 63 / 0 / 0, ki?m l?i 8 v?ng contract, m?i v?ng 9 / 0 / 0. Build 0 l?i, 0 c?nh b?o.
-- C?c l?nh ki?m tra b?n b??c ? tr?n ???c g?i l? **ki?m tra solution** trong c?c m?c sau. Ch?a ki?m tra ph?n c?ng. Ti?p theo l? 1E v? c?c c?u h?nh MC c? t?i li?u.
-
+- `DBI.Drivers.Mitsubishi`, `samples/Fx5uLoopback`, `Contract/PlcClientContract.cs` và `Loopback/Fx5uTests.cs`. Hai request cho 5 tag D/M, ghi giả lập và đọc lại thành công trong tổng số 6 request. Kiểm tra vùng, biên, hủy, lỗi, hai caller, timeout sau ghi, reconnect và split.
+- Kiểm tra solution gồm `dotnet restore DBI.Drivers.slnx`, `dotnet build DBI.Drivers.slnx -c Release --no-restore`, `dotnet test DBI.Drivers.slnx -c Release --no-build` và `git diff --check`. Chạy thêm `dotnet run --project samples/Fx5uLoopback -c Release --no-build`. Lần đầu 62 / 1 / 0 do peer đóng đúng lúc hủy. Đã cho peer đợi client đóng để tách EOF và cancellation. Kết quả 63 / 0 / 0, kiểm lại 8 vòng contract, mỗi vòng 9 / 0 / 0. Build 0 lỗi, 0 cảnh báo. Tiếp theo là 1E.
 
 ### FX3U-ENET-ADP binary 1E
 
-- `Mc1E.cs`, `MitsubishiProfile.cs`, `Fx3uTests` v? `Fx3uContract`. X/Y b?t ph?n, relay c?n 16, l?nh 00?03, l?i 5B v? ki?m tra ??m 256 ?i?m.
-- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Fx3u|FullyQualifiedName~McProtocolTests"` ??t 33 / 0 / 0. Ch? ?p d?ng ENET-ADP. Ti?p theo l? Q/L v? iQ-R.
+- `Mc1E.cs`, `MitsubishiProfile.cs`, `Fx3uTests` và `Fx3uContract`. X/Y bát phân, relay căn 16, lệnh 00–03, lỗi 5B và kiểm tra đếm 256 điểm.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Fx3u|FullyQualifiedName~McProtocolTests"` đạt 33 / 0 / 0. Chỉ áp dụng ENET-ADP. Tiếp theo là Q/L và iQ-R.
 
+### Q/L/iQ-R với module Ethernet
 
-### Q/L/iQ-R v?i module Ethernet
+- `ModularMcTests`, `McBinary.cs` và `MitsubishiProfile.cs`. Kiểm tra địa chỉ từng model, serial 4E, reserved, xác nhận ghi và từ chối cặp frame sai.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModularMcTests` ban đầu 10 / 3 / 0. Sửa byte order của subcommand 0001H ở vector test thành 01 00 theo §8.2, sau đó 13 / 0 / 0. Chưa xác minh cổng tích hợp. Tiếp theo là UDP và ASCII.
 
-- `ModularMcTests`, `McBinary.cs` v? `MitsubishiProfile.cs`. Ki?m tra b?ng ??a ch? t?ng model, serial 4E, reserved, x?c nh?n ghi v? t? ch?i c?p frame sai.
-- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModularMcTests` ban ??u 10 / 3 / 0. ?? s?a byte order c?a subcommand 0001H ? vector test th?nh 01 00 theo ?8.2, sau ?? 13 / 0 / 0. Ch?a x?c minh c?ng t?ch h?p. Ti?p theo l? UDP v? ASCII ch?n l?c.
+### FX5U UDP và ASCII · kiểm tra pha 1
 
-
-### FX5U UDP v? ASCII ? ki?m tra pha 1
-
-- `DatagramStream.cs`, `McAscii.cs`, `Fx5uAsciiContract`, `McTransportTests`. C?n c? JY997D56201U ch. 5 tr. 40, JY997D56001K tr. 12, 19, 57, 66?67, 70?75. Ch? b?t binary 3E UDP v? 3E ASCII OCT TCP cho profile FX5U.
-- ?? s?a thi?u import khi build, ki?m tra solution ??t 109 / 0 / 0, 0 c?nh b?o. C?ng ngu?n thay ??i c?n ???c peer ch?p nh?n. Ti?p theo l? ph?n bi?t MC v? Host Link c?a KV, r?i OPC UA.
+- `DatagramStream.cs`, `McAscii.cs`, `Fx5uAsciiContract`, `McTransportTests`. Căn cứ JY997D56201U ch. 5 tr. 40, JY997D56001K tr. 12, 19, 57, 66–67, 70–75. Chỉ bật binary 3E UDP và 3E ASCII OCT TCP cho profile FX5U.
+- Đã sửa thiếu import khi build, kiểm tra solution đạt 109 / 0 / 0, 0 cảnh báo. Cổng nguồn thay đổi cần được peer chấp nhận. Tiếp theo là phân biệt MC và Host Link của KV, rồi OPC UA.

@@ -21,8 +21,6 @@ static async Task ReadDemo(int port, CancellationToken ct)
 - `PlcException.Error.NativeCode` giữ end code. Chấp nhận lỗi chỉ có end code hoặc kèm đủ route và lệnh tương ứng. Sai cấu trúc làm mất phiên. `WriteMayHaveExecuted` yêu cầu đối soát thủ công. [Hạn, hủy và chẩn đoán](core.md).
 - Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~McProtocolTests`. Vector xem [nguồn](../protocol-sources.md). Đã kiểm thử mô phỏng, chưa chạy phần cứng.
 
+`McFrame.Binary1E` chọn codec riêng cho [FX3U-ENET-ADP](mitsubishi.md). Device code là ký tự ASCII D/R/X/Y/M dạng byte, mã thấp 20H được thêm trên wire. Số điểm và lệnh phụ thuộc đơn vị. 1E kiểm subheader 80H–83H, completion code và detail. 1E không mang length hoặc serial.
 
-`McFrame.Binary1E` ch?n codec ri?ng cho [FX3U-ENET-ADP](mitsubishi.md). Device code l? k? t? ASCII D/R/X/Y/M d?ng byte, m? th?p 20H ???c th?m tr?n wire. S? ?i?m v? l?nh ph? thu?c ??n v?. 1E ki?m subheader 80H?83H, completion code v? detail. 1E kh?ng mang length ho?c serial.
-
-
-`McFrame.Binary4E` th?m serial 16 bit t?ng theo giao d?ch v? ki?m tra 2 byte d? ph?ng. V?n gi?i h?n m?t request ?ang ch?. `McFrame.Ascii3EOctal` d?ng ASCII hex vi?t hoa, ??a ch? 6 ch? s? v? X/Y b?t ph?n. `McTransport.Udp` ch? d?ng v?i 3E binary, stream inject ph?i tr? m?t datagram trong m?t l?n ??c. Xem [ma tr?n c?u h?nh](mitsubishi.md).
+`McFrame.Binary4E` thêm serial 16 bit tăng theo giao dịch và kiểm tra 2 byte dự phòng. Vẫn giới hạn một request đang chờ. `McFrame.Ascii3EOctal` dùng ASCII hex viết hoa, địa chỉ 6 chữ số và X/Y bát phân. `McTransport.Udp` chỉ dùng với 3E binary, stream inject phải trả một datagram trong một lần đọc. Xem [ma trận cấu hình](mitsubishi.md).

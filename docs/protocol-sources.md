@@ -17,10 +17,10 @@ Tra cứu ngày 22-12-2026. Số trang dưới đây là số in trên trang. C�
 - [Sharp7](https://github.com/fbarresi/Sharp7/blob/master/LICENSE) 1.1.84, [System.IO.Ports](https://www.nuget.org/packages/System.IO.Ports/9.0.8) 9.0.8, MIT. Theo nuspec tại nuget.org, Microsoft.NET.Test.Sdk 17.14.1 MIT, xUnit 2.9.3 và runner VS 3.1.5 Apache-2.0 chỉ dùng cho test.
 
 
-### Profile module Ethernet Q, L v? iQ-R
+### Profile module Ethernet Q, L và iQ-R
 
-Tra 22-12-2026, b?ng Specifications c?a h?ng, trang HTML kh?ng ghi revision. L?y s? ?i?m thi?t b?, kh?ng l?y s? ch?n I/O v?t l? l?m s? ?i?m X/Y. Gi? nguy?n ph?n b? m?c ??nh v? kh?ng g?n SRAM m? r?ng.
+Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revision. Lấy số điểm thiết bị X/Y. Giữ nguyên phân bổ mặc định và không gắn SRAM mở rộng.
 
-- [Q03UDVCPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDVCPU_Q03UDVCPU_3827&lang=2&category=ex&id=spec) v? [L02CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L02CPU_7&lang=2&category=ex&id=spec), Number of I/O device points, No. of device points, File register.
-- [R04CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnCPU_R04CPU_3322&lang=2&category=ex&id=spec), Number of user device points v? Number of file register points. [CPU Module User?s Manual SH-082488ENG-F](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh082488eng/sh082488engf.pdf), b?ng Input, Output.
-- SH-080008-AB tr. 21, 42?43, 48, 61, 68?69, 87?96, module QJ71E71-100, LJ71E71-100, RJ71EN71. 4E c? serial little-endian v? 2 byte d? ph?ng b?ng 0. Ch? d?ng c?c l?nh con t??ng th?ch Q/L tr?n iQ-R. R decimal theo block hi?n t?i, ZR hex tr?n wire. Kh?ng d?ng file register theo t?ng program.
+- [Q03UDVCPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDVCPU_Q03UDVCPU_3827&lang=2&category=ex&id=spec) và [L02CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L02CPU_7&lang=2&category=ex&id=spec), Number of I/O device points, No. of device points, File register.
+- [R04CPU](https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnCPU_R04CPU_3322&lang=2&category=ex&id=spec), Number of user device points và Number of file register points. [CPU Module User’s Manual SH-082488ENG-F](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh082488eng/sh082488engf.pdf), bảng Input, Output.
+- SH-080008-AB tr. 21, 42–43, 48, 61, 68–69, 87–96, module QJ71E71-100, LJ71E71-100, RJ71EN71. 4E có serial little-endian và 2 byte dự phòng bằng 0. Chỉ dùng các lệnh con tương thích Q/L trên iQ-R. R decimal theo block hiện tại, ZR hex trên wire. Không dùng file register theo từng program.

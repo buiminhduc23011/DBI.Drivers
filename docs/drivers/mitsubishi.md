@@ -48,37 +48,34 @@ Bool trên vùng bit dùng 0401/1401 subcommand 0001. Kiểu word trên vùng bi
 - Hạn CPU trên frame bằng 0 theo manual tr. 27. Hạn giao dịch cục bộ vẫn hoạt động. `ReadRetries` mặc định 0. Sai frame, EOF hoặc hủy giữa frame làm đóng phiên. Kết nối lại bằng `ConnectAsync`. Ví dụ end code `C051` được giữ ở `Error.NativeCode`, phản hồi hợp lệ không làm hỏng phiên.
 - Bằng chứng gồm test `Fx5uContract`, `Fx5uTests` và `McProtocolTests`. Không có dữ liệu thiết bị thật.
 
-
 ## FX3U + FX3U-ENET-ADP
 
-**?? ki?m th? m? ph?ng** v?i MC A-compatible binary 1E TCP. Ch?n `new MitsubishiOptions(new("127.0.0.1", port)) { Model = MitsubishiModel.Fx3UEnetAdp }` v?i peer 1E, xem `Fx3uContract` v? `Fx3uTests`. D?ng c?ng API ??c/ghi v? h?y b?n tr?n. Kh?ng ch?n c?u h?nh n?y cho FX3U c? module kh?c.
+**Đã kiểm thử mô phỏng** với MC A-compatible binary 1E TCP. Chọn `new MitsubishiOptions(new("127.0.0.1", port)) { Model = MitsubishiModel.Fx3UEnetAdp }` với peer 1E, xem `Fx3uContract` và `Fx3uTests`. Dùng cùng API đọc/ghi và hủy bên trên. Không áp dụng cho FX3U có module khác.
 
-| V?ng | C? ph?p | Truy c?p |
+| Vùng | Cú pháp | Truy cập |
 | --- | --- | --- |
-| X, Y | 000?377 b?t ph?n | bit ho?c word t? ??u nh?m 16 ?i?m, X ch? ??c |
-| M | 0?7679 th?p ph?n | bit ho?c word c?n 16, ??c ghi |
-| D, R | 0?7999 v? 0?32767 th?p ph?n | word ??c ghi |
-| B, W, L, ZR | t? ch?i | ch?a c? trong profile n?y |
+| X, Y | 000–377 bát phân | bit hoặc word từ đầu nhóm 16 điểm, X chỉ đọc |
+| M | 0–7679 thập phân | bit hoặc word căn 16, đọc ghi |
+| D, R | 0–7999 và 0–32767 thập phân | word đọc ghi |
+| B, W, L, ZR | từ chối | chưa có trong profile này |
 
-L?nh 00/02 ??c t?i ?a 256 bit (??m 00) v? ghi 160 bit. 01/03 cho ph?p ??c 32 word, ghi 10 word tr?n relay, ??c/ghi 64 word tr?n D/R. Timer 10 ? 250 ms. M? 5B c? hai byte b? sung, gi? g?p m? ph? nh? 0x5B12. Kh?ng k?ch ho?t 0403, remote control hay v?ng ??c bi?t. Ki?m tra b?ng `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fx3u`.
+Lệnh 00/02 đọc tối đa 256 bit (đếm 00) và ghi 160 bit. 01/03 cho phép đọc 32 word, ghi 10 word trên relay, đọc/ghi 64 word trên D/R. Timer 10 × 250 ms. Mã 5B có hai byte bổ sung, giữ gộp mã phụ như 0x5B12. Không kích hoạt 0403, remote control hay vùng đặc biệt. Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fx3u`.
 
+## Các CPU module rời
 
-## C?c CPU module r?i
+Dùng `Model` trong bảng và `Frame = McFrame.Binary3E` hoặc `McFrame.Binary4E`. Cổng TCP trên module rời, route trực tiếp và timer 10. Chọn 3E mặc định. Các cột là **số điểm** tính từ 0 theo [bảng hãng](../protocol-sources.md). R block hiện tại, ZR theo địa chỉ tuyến tính hệ 16. Mã X/Y/B/W dùng hệ 16, D/M/L/R hệ 10. Đơn vị và quyền như FX5U, ZR là word đọc ghi khi được cấp phát.
 
-D?ng `Model` trong b?ng v? `Frame = McFrame.Binary3E` ho?c `McFrame.Binary4E`. C?ng TCP tr?n module r?i, route tr?c ti?p v? timer 10. Ch?n 3E m?c ??nh. C?c c?t l? **s? ?i?m** t?nh t? 0 theo [b?ng h?ng](../protocol-sources.md). R block hi?n t?i, ZR theo ??a ch? tuy?n t?nh h? 16. M? X/Y/B/W d?ng h? 16, D/M/L/R h? 10. ??n v? v? quy?n nh? FX5U, ZR l? word ??c ghi khi ???c c?p ph?t.
-
-| Model | CPU v? module | X/Y | M | D | B/L/W | R | ZR |
+| Model | CPU và module | X/Y | M | D | B/L/W | R | ZR |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Q03UdvCpuQj71E71 | Q03UDVCPU + QJ71E71-100 | 8192 | 9216 | 13312 | 8192 | 32768 | 98304 |
 | L02CpuLj71E71 | L02CPU + LJ71E71-100 | 8192 | 8192 | 12288 | 8192 | 32768 | 65536 |
 | R04CpuRj71En71 | R04CPU + RJ71EN71 | 12288 | 12288 | 18432 | 8192 | 0 | 0 |
 
-?? ki?m th? m? ph?ng 0401/1401 v?i `ModularMcTests`. 4E ki?m c? serial v? d? ph?ng. H?n m?c ??nh th?n tr?ng 960 word, 3584 bit. D?ng c?u h?nh thu h?p khi c?n. Ch?a tri?n khai extension, ??a ch? d?i ho?c t? ??i block, kh?ng coi c?ng built-in l? module r?i.
+Đã kiểm thử mô phỏng 0401/1401 với `ModularMcTests`. 4E kiểm cả serial và dự phòng. Hạn mặc định thận trọng 960 word, 3584 bit. Dùng cấu hình thu hẹp khi cần. Chưa triển khai extension, địa chỉ dài hoặc tự đổi block. Phạm vi hiện tại không gồm cổng built-in của các CPU này.
 
+## Hai cấu hình FX5U khác
 
-## Hai c?u h?nh FX5U kh?c
+- `Frame = McFrame.Ascii3EOctal` trên TCP. Chọn ASCII X/Y OCT trên CPU, X/Y nhập bát phân, tối đa 1777. Các vùng còn lại cùng radix như bảng FX5U. Giới hạn thực tế tối đa 480 word, 1792 bit với 0401/1401. Không tự đổi sang chế độ X/Y HEX (cần firmware từ 1.040 theo phụ lục 4 của SLMP).
+- `Transport = McTransport.Udp` trên binary 3E, 0401/1401. UDP không có bắt tay. Dùng cổng nguồn tạm mới khi gửi yêu cầu kế tiếp. Socket UDP connected lọc peer, chỉ nhận đúng một datagram đủ kích thước. Không sử dụng nếu NAT hoặc peer yêu cầu cố định cổng nguồn. 3E thiếu serial nên không bảo đảm chống phản hồi cũ khi mạng hoặc OS tái sử dụng cùng cặp cổng sau này.
 
-- `Frame = McFrame.Ascii3EOctal` tr?n TCP. Ch?n ASCII X/Y OCT tr?n CPU, X/Y nh?p b?t ph?n, t?i ?a 1777. C?c v?ng c?n l?i c?ng radix nh? b?ng FX5U. Gi?i h?n th?c t? t?i ?a 480 word, 1792 bit v?i 0401/1401. Kh?ng t? ??i sang ch? ?? X/Y HEX (c?n firmware t? 1.040 theo ph? l?c 4 c?a SLMP).
-- `Transport = McTransport.Udp` tr?n binary 3E, 0401/1401. UDP kh?ng c? b?t tay. S? d?ng c?ng ngu?n t?m m?i khi g?i y?u c?u k? ti?p, peer ph?i cho ph?p. Socket UDP connected l?c peer, ch? nh?n ??ng m?t datagram ?? k?ch th??c. Kh?ng s? d?ng n?u NAT ho?c c?u h?nh b?n kia y?u c?u c? ??nh c?ng ngu?n. Kh?ng c? serial tr?n 3E n?n v?n kh?ng th? b?o ??m ch?ng ph?n h?i c? n?u m?ng ho?c OS t?i s? d?ng l?i c?ng c?p c?ng sau n?y.
-
-C? hai ?? ki?m th? m? ph?ng b?ng `Fx5uAsciiContract` v? `McTransportTests`. Kh?ng t? ??i frame/transport khi c? l?i.
+Cả hai đã kiểm thử mô phỏng bằng `Fx5uAsciiContract` và `McTransportTests`. Không tự đổi frame/transport khi có lỗi.
