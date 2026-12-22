@@ -26,3 +26,5 @@ if (result.Outcome == PlcWriteOutcome.Unknown)
 - Mặc định 4.096 tag, 2 MiB mỗi body, 32 thao tác chờ, 5 s kết nối và 3 s giao dịch. Có thể hủy qua `CancellationToken`, bật tối đa ba lần retry đọc khi lỗi transport. Sau lỗi transport đã hết retry, gọi `ConnectAsync` lại. Mất phản hồi, hủy sau khi gửi hoặc phản hồi ghi không hợp lệ trả `Unknown`. Đối soát hiện trạng trước khi quyết định ghi tiếp.
 
 Xem [nguồn](../protocol-sources.md) và [checklist FAT](../driver-roadmap.md).
+
+Với Modbus & OPC Edition hoặc Ultimate Edition, xem thêm [hai vai trò Modbus TCP](factoryio.modbus.md).

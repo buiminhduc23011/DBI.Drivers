@@ -31,5 +31,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.Omron.Fins\DBI.Drivers.Omron.Fins.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Modbus.Server\DBI.Drivers.Modbus.Server.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Modbus.Profiles\DBI.Drivers.Modbus.Profiles.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.FactoryIO.Modbus\DBI.Drivers.FactoryIO.Modbus.csproj" />
   </ItemGroup>
 </Project>

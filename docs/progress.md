@@ -93,3 +93,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `ModbusTcpClient`, `IModbusProfile` và `ModbusPduProfile` tái sử dụng ModbusTCPMessage và Core. Contract test có thể đối chiếu sequence theo yêu cầu từng giao thức. Kiểm tra cả sai echo, sai transaction và lớn hơn 125 word. Không thay đổi master đồng bộ.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ModbusProfile|FullyQualifiedName~Contract"` đạt 75 / 0 / 0. `dotnet run --project samples/ModbusProfileLoopback -c Release` trả HR10 = 4148h, số thực 12.5. Thứ tự word cần cấu hình. Tiếp theo là mapping Factory I/O.
+
+### Factory I/O Modbus
+
+- `FactoryIOModbusProfile` và `FactoryIOProcessImage` kiểm tra offset, giới hạn, quyền, cửa sổ chồng và scale. Giá trị input chưa nhận biểu diễn bằng null. Cả hai chế độ dùng chung bộ truyền Modbus.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~FactoryIOModbusTests|FullyQualifiedName~FactoryIOTests"` đạt 26 / 0 / 0. `dotnet run --project samples/FactoryIOModbusLoopback -c Release` trả 3.14 và 2.5 theo hai chiều. Cần FAT với cấu hình scene. Tiếp theo là kiểm tra Siemens và Delta.

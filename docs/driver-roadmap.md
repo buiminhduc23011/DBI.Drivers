@@ -10,7 +10,7 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 2 | KV, bản đồ MC mặc định từng model | Bị chặn, thiếu bảng mã tương ứng module |
 | 2 | [OPC UA Binary](drivers/opcua.md) Browse, Read/Write, subscription và phục hồi | Đã kiểm thử mô phỏng |
 | Bổ sung | [Factory I/O Web API](drivers/factoryio.md) danh mục, đọc và ghi tag | Đã kiểm thử mô phỏng |
-| Bổ sung | Factory I/O Modbus TCP cả hai vai trò | Chưa triển khai |
+| Bổ sung | [Factory I/O Modbus TCP cả hai vai trò](drivers/factoryio.modbus.md) | Đã kiểm thử mô phỏng |
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
 | 3 | [CS1W-ETN21, CJ1W-ETN21 FINS/UDP 0101 và 0102](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |
 | 3 | [Omron FINS Host Link trực tiếp FA](drivers/omron.fins.md) | Đã kiểm thử mô phỏng |

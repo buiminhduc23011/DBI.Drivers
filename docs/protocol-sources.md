@@ -53,3 +53,7 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 - [MODBUS Messaging on TCP/IP Implementation Guide V1.0b, 24-10-2006](https://www.modbus.org/file/secure/messagingimplementationguide.pdf), [bản ENEA đã đọc](https://www.afs.enea.it/project/protosphera/Proto-Sphera_Full_Documents/mpdocs/docs_EEI/Modbus_Messaging_Implementation_Guide_V1_0b.pdf), §3.1.3 tr. 5–6, tr. 23–24 và 29. MBAP, transaction, unit và vai trò server. Truy cập trực tiếp trang tệp của Modbus.org trả HTTP 403 nên sử dụng các bản công khai cùng revision.
 
 - [MODBUS over Serial Line Specification and Implementation Guide V1.02, 20-12-2006](https://www.modbus.org/file/secure/modbusoverserial.pdf), [bản lưu công khai đã đọc](https://raw.githubusercontent.com/epics-modules/modbus/master/docs/source/Modbus_over_serial_line_V1_02.pdf), §§2.1–2.2 tr. 7–8, §2.5.1 tr. 12–15, §6.2.2 tr. 39–41. Broadcast, 11 bit mỗi ký tự, t1.5/t3.5, CRC của 02 07 là 41 12 theo thứ tự truyền.
+
+## Factory I/O Modbus · tra 22-12-2026
+
+- [Modbus TCP/IP Server](https://docs.factoryio.com/manual/drivers/modbus-server/) và [Modbus TCP/IP Client](https://docs.factoryio.com/manual/drivers/modbus-client/), Requirements và Configuration, trang HTML không ghi revision. Chiều sensor và actuator, thiết lập table, offset, 256 digital và 64 register, cổng mặc định, ví dụ scale 100. Không giả định dấu hay quy tắc làm tròn của mọi scene.
