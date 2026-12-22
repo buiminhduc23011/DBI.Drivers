@@ -6,6 +6,7 @@
     <Project Path="samples/FactoryIOModbusLoopback/FactoryIOModbusLoopback.csproj" />
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
     <Project Path="samples/KeyenceLoopback/KeyenceLoopback.csproj" />
+    <Project Path="samples/LogixLoopback/LogixLoopback.csproj" />
     <Project Path="samples/ModbusLoopback/ModbusLoopback.csproj" />
     <Project Path="samples/ModbusProfileLoopback/ModbusProfileLoopback.csproj" />
     <Project Path="samples/OmronLoopback/OmronLoopback.csproj" />
@@ -16,6 +17,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/DBI.Drivers.Tests/DBI.Drivers.Tests.csproj" />
   </Folder>
+  <Project Path="DBI.Drivers.AllenBradley/DBI.Drivers.AllenBradley.csproj" />
   <Project Path="DBI.Drivers.Core/DBI.Drivers.Core.csproj" />
   <Project Path="DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />
   <Project Path="DBI.Drivers.EtherNetIP/DBI.Drivers.EtherNetIP.csproj" />

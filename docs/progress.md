@@ -138,3 +138,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `EtherNetIpClient`, `CipPath`, `CipMessage`, `Encapsulation` và peer độc lập. Kiểm tra register, CPF, route slot 0, context, lỗi mở rộng, mất phiên, retry đọc và rủi ro ghi.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~EtherNetIpTests` đạt 27 / 0 / 0. `dotnet run --project samples/EtherNetIpLoopback -c Release` trả Identity 47 và xác nhận kết thúc phiên. Chưa kiểm chứng quyền ODVA và phần cứng. Tiếp theo là Logix.
+
+### Allen-Bradley Logix
+
+- `LogixAddress`, `LogixTag`, `LogixPackets`, `LogixClient` trên EtherNetIP. Vector 1756-PM020D cho DINT, MSP và SINT[1750], lỗi từng service, STRING theo handle, ghi phân đoạn có số byte đã xác nhận. Đã kiểm tra đọc sau reconnect và từ chối replay ghi.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~LogixTests|FullyQualifiedName~EtherNetIpTests"` đạt 60 / 0 / 0. `dotnet run --project samples/LogixLoopback -c Release` trả CartonSize = 14. Program scope tùy chọn cần FAT. Tiếp theo LS XGT FEnet TCP và Cnet serial.
