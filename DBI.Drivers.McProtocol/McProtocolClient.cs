@@ -22,9 +22,19 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         options.Route.Validate();
         options.Limits.Validate();
         if (!Enum.IsDefined(options.Frame)) throw new ArgumentOutOfRangeException(nameof(options.Frame));
+        if (!Enum.IsDefined(options.Transport)) throw new ArgumentOutOfRangeException(nameof(options.Transport));
+        if (options.Transport == McTransport.Udp)
+        {
+            if (options.Frame != McFrame.Binary3E) throw new ArgumentException("Only binary 3E datagrams are implemented.");
+            services ??= new();
+            if (services.OpenStream is null)
+                services = services with { OpenStream = ct => DatagramStream.OpenAsync(options.Connection, true, ct) };
+        }
         if (options.Frame == McFrame.Binary1E && options.Route != new McRoute())
             throw new ArgumentException("1E only supports the direct route.");
-        _options = options;
+        _options = options.Frame == McFrame.Ascii3EOctal
+            ? options with { Limits = new(Math.Min(480, options.Limits.Words), Math.Min(1792, options.Limits.Bits), 0) }
+            : options;
         _session = new(options.Connection, services);
     }
 
@@ -37,6 +47,8 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         byte[] request = Batch(device, bits, count, null);
         return _session.ExchangeAsync(false, async io =>
         {
+            if (_options.Frame == McFrame.Ascii3EOctal)
+                return await McAscii.RoundTripAsync(io, request, bits, count).ConfigureAwait(false);
             byte[] data = await RoundTripAsync(io, request, Size(bits, count)).ConfigureAwait(false);
             return McBinary.Decode(data, bits, count);
         }, cancellationToken);
@@ -47,6 +59,8 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
     {
         ArgumentNullException.ThrowIfNull(values);
         byte[] request = Batch(device, bits, values.Length, values);
+        if (_options.Frame == McFrame.Ascii3EOctal)
+            return _session.ExchangeAsync(true, io => McAscii.RoundTripAsync(io, request, bits, 0), cancellationToken);
         return _session.ExchangeAsync(true, io => RoundTripAsync(io, request, 0), cancellationToken);
     }
 
@@ -55,12 +69,13 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
     Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected) =>
         _options.Frame == McFrame.Binary1E
             ? Mc1E.RoundTripAsync(io, request, expected)
-            : McBinary.RoundTripAsync(io, request, expected, _options.Frame == McFrame.Binary4E);
+            : McBinary.RoundTripAsync(io, request, expected, _options.Frame == McFrame.Binary4E, _options.Transport == McTransport.Udp);
 
     byte[] Batch(McDevice device, bool bits, int count, ushort[]? values)
     {
         if (count < 1 || count > (bits ? Limits.Bits : Limits.Words)) throw PlcException.Capacity("MC point limit exceeded.");
         device.Check(count);
+        if (_options.Frame == McFrame.Ascii3EOctal) return McAscii.Request(_options, device, bits, count, values);
         if (_options.Frame == McFrame.Binary1E) return Mc1E.Request(device, bits, count, _options.MonitoringTimer, values);
         var payload = new byte[6 + (values is null ? 0 : Size(bits, count))];
         McBinary.PutDevice(payload, 0, device);
@@ -73,7 +88,8 @@ public sealed class McProtocolClient : IAsyncDisposable, IPlcTrafficSource
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(words);
-        if (_options.Frame == McFrame.Binary1E) throw PlcException.Unsupported("0403 is not a 1E command.");
+        if (_options.Frame is McFrame.Binary1E or McFrame.Ascii3EOctal)
+            throw PlcException.Unsupported("0403 requires binary 3E or 4E.");
         ArgumentNullException.ThrowIfNull(doubleWords);
         int n = words.Count, m = doubleWords.Count;
         if (n + (long)m < 1 || n + (long)m > Limits.RandomPoints) throw PlcException.Capacity("Invalid random read count.");

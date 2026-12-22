@@ -36,3 +36,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `ModularMcTests`, `McBinary.cs` v? `MitsubishiProfile.cs`. Ki?m tra b?ng ??a ch? t?ng model, serial 4E, reserved, x?c nh?n ghi v? t? ch?i c?p frame sai.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~ModularMcTests` ban ??u 10 / 3 / 0. ?? s?a byte order c?a subcommand 0001H ? vector test th?nh 01 00 theo ?8.2, sau ?? 13 / 0 / 0. Ch?a x?c minh c?ng t?ch h?p. Ti?p theo l? UDP v? ASCII ch?n l?c.
+
+
+### FX5U UDP v? ASCII ? ki?m tra pha 1
+
+- `DatagramStream.cs`, `McAscii.cs`, `Fx5uAsciiContract`, `McTransportTests`. C?n c? JY997D56201U ch. 5 tr. 40, JY997D56001K tr. 12, 19, 57, 66?67, 70?75. Ch? b?t binary 3E UDP v? 3E ASCII OCT TCP cho profile FX5U.
+- ?? s?a thi?u import khi build, ki?m tra solution ??t 109 / 0 / 0, 0 c?nh b?o. C?ng ngu?n thay ??i c?n ???c peer ch?p nh?n. Ti?p theo l? ph?n bi?t MC v? Host Link c?a KV, r?i OPC UA.

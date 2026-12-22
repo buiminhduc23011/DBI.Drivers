@@ -49,10 +49,20 @@ internal static class McBinary
         return frame;
     }
 
-    internal static async Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected, bool fourE)
+    internal static async Task<byte[]> RoundTripAsync(WireExchange io, byte[] request, int expected, bool fourE, bool udp)
     {
         byte[] header = new byte[11];
-        if (fourE)
+        byte[]? packet = null;
+        if (udp)
+        {
+            await io.SendAsync(request).ConfigureAwait(false);
+            packet = new byte[header.Length + Math.Max(expected, 9) + 1];
+            int lengthReceived = await io.ReceiveAsync(packet).ConfigureAwait(false);
+            if (lengthReceived < header.Length || Get16(packet, 7) + 9 != lengthReceived)
+                throw PlcException.Frame("Truncated or surplus MC datagram data.");
+            Array.Copy(packet, header, header.Length);
+        }
+        else if (fourE)
         {
             // The remainder starting at the network byte is identical to the 3E envelope.
             ushort serial = unchecked((ushort)io.RequestId);
@@ -79,7 +89,8 @@ internal static class McBinary
             if (length == 11)
             {
                 var detail = new byte[9];
-                await io.ReadExactlyAsync(detail).ConfigureAwait(false);
+                if (packet == null) await io.ReadExactlyAsync(detail).ConfigureAwait(false);
+                else Array.Copy(packet, header.Length, detail, 0, detail.Length);
                 if (!detail.AsSpan(0, 5).SequenceEqual(request.AsSpan(2, 5)) ||
                     !detail.AsSpan(5, 4).SequenceEqual(request.AsSpan(11, 4)))
                     throw PlcException.Frame("MC error route or command mismatch.");
@@ -89,7 +100,8 @@ internal static class McBinary
         }
         if (length != expected + 2) throw PlcException.Frame("Invalid MC response length.");
         byte[] data = new byte[expected];
-        await io.ReadExactlyAsync(data).ConfigureAwait(false);
+        if (packet == null) await io.ReadExactlyAsync(data).ConfigureAwait(false);
+        else Array.Copy(packet, header.Length, data, 0, expected);
         return data;
     }
 

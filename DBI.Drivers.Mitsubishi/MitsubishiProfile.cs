@@ -1,5 +1,6 @@
 using DBI.Drivers.Core;
 using DBI.Drivers.Core.Registers;
+using DBI.Drivers.McProtocol;
 
 namespace DBI.Drivers.Mitsubishi;
 
@@ -59,6 +60,10 @@ internal sealed class MitsubishiProfile
             _ => throw new ArgumentOutOfRangeException(nameof(options.Model))
         };
         _areas = areas.ToDictionary(x => x.Name, StringComparer.Ordinal);
+        if (options.Frame == McFrame.Ascii3EOctal)
+        {
+            foreach (string name in new[] { "X", "Y" }) _areas[name] = _areas[name] with { Radix = 8 };
+        }
         if (options.DeviceSizes is null) return;
         foreach (var (name, count) in options.DeviceSizes)
         {

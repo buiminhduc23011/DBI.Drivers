@@ -18,7 +18,8 @@ public sealed class MitsubishiClient : RegisterClient
         _profile = new(options);
         var frame = options.Frame ?? (_profile.OneE ? McFrame.Binary1E : McFrame.Binary3E);
         if ((frame == McFrame.Binary1E) != _profile.OneE ||
-            options.Model == MitsubishiModel.Fx5U && frame != McFrame.Binary3E)
+            (frame == McFrame.Ascii3EOctal || options.Transport == McTransport.Udp) && options.Model != MitsubishiModel.Fx5U ||
+            options.Model == MitsubishiModel.Fx5U && frame is not (McFrame.Binary3E or McFrame.Ascii3EOctal))
             throw new ArgumentException("Frame is unavailable on this profile.");
         if (options.Model == MitsubishiModel.Fx5U && options.Limits.Bits > 3584)
             throw new ArgumentOutOfRangeException(nameof(options.Limits));
@@ -26,6 +27,7 @@ public sealed class MitsubishiClient : RegisterClient
         {
             Limits = options.Limits,
             Frame = frame,
+            Transport = options.Transport,
             MonitoringTimer = options.Model == MitsubishiModel.Fx5U ? (ushort)0 : (ushort)10
         }, services);
     }

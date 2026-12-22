@@ -23,3 +23,6 @@ static async Task ReadDemo(int port, CancellationToken ct)
 
 
 `McFrame.Binary1E` ch?n codec ri?ng cho [FX3U-ENET-ADP](mitsubishi.md). Device code l? k? t? ASCII D/R/X/Y/M d?ng byte, m? th?p 20H ???c th?m tr?n wire. S? ?i?m v? l?nh ph? thu?c ??n v?. 1E ki?m subheader 80H?83H, completion code v? detail. 1E kh?ng mang length ho?c serial.
+
+
+`McFrame.Binary4E` th?m serial 16 bit t?ng theo giao d?ch v? ki?m tra 2 byte d? ph?ng. V?n gi?i h?n m?t request ?ang ch?. `McFrame.Ascii3EOctal` d?ng ASCII hex vi?t hoa, ??a ch? 6 ch? s? v? X/Y b?t ph?n. `McTransport.Udp` ch? d?ng v?i 3E binary, stream inject ph?i tr? m?t datagram trong m?t l?n ??c. Xem [ma tr?n c?u h?nh](mitsubishi.md).
