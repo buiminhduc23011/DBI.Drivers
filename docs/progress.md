@@ -8,3 +8,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 - Đã đọc các luồng tiêu thụ driver, test và quy tắc lập batch có sẵn ở chế độ chỉ đọc. Các yêu cầu rút ra gồm tránh đọc xuyên khoảng trống, phân biệt bit với word 16 điểm, theo dõi snapshot và hủy poll, kiểm tra route trước khi giải mã, giữ mã lỗi PLC, không dùng lại phiên sau frame thiếu. GUI và lịch polling thuộc ứng dụng.
 - `dotnet test tests/DBI.Drivers.Tests -c Release` cho 5 / 0 / 0. Consumer biên dịch từ DLL nền chạy thành công. Mốc chữ trong `docs/api`, không đưa DLL gốc vào Git.
 - Rủi ro còn lại là cấu hình vùng nhớ thực, biến thể lệnh và giới hạn riêng theo CPU. Bước kế tiếp là FX5U TCP 3E với peer độc lập.
+
+### Core v? chuy?n ??i d? li?u
+
+- `DBI.Drivers.Core/Contracts.cs`, `Transport`, `Registers/RegisterCodec.cs` v? `Unit/RegisterCodecTests.cs`. Phi?n tu?n t?, ch?n ?o?n qua channel c? gi?i h?n, endian do t?ng driver ch?n, tuple gi? tr? v? quality, kh?ng ?p ki?u m?t d? li?u.
+- `dotnet test tests/DBI.Drivers.Tests -c Release` ??t 8 / 0 / 0. C?n ki?m tra timeout, ph?c h?i v? s? l??t I/O tr?n simulator MC.

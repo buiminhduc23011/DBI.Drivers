@@ -17,4 +17,7 @@
     <Using Include="Xunit" />
     <None Include="../../docs/api/*.txt" Link="api/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DBI.Drivers.Core\DBI.Drivers.Core.csproj" />
+  </ItemGroup>
 </Project>

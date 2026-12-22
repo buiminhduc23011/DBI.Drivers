@@ -1,0 +1,23 @@
+# Core · hợp đồng PLC .NET 8
+
+Dùng `DBI.Drivers.Core.dll` cùng module cụ thể. Ví dụ chạy cục bộ trong [Mitsubishi](mitsubishi.md). Core không chọn cổng, model hay byte order cho toàn bộ driver.
+
+```csharp
+using DBI.Drivers.Core;
+
+static async Task<ushort> ReadSample(IPlcClient client, CancellationToken stop)
+{
+    await client.ConnectAsync(stop);
+    var tag = new PlcTagRequest("sample", "D100", PlcDataType.UInt16);
+    var result = await client.ReadAsync<ushort>(tag, stop);
+    return result.GetValueOrThrow();
+}
+```
+
+- Quản lý client bằng `await using`. `Open` nghĩa là transport cục bộ đã mở. `Communicating` ghi nhận phản hồi đúng cấu trúc trong phiên, kể cả mã lỗi PLC. Cả hai đều không đảm bảo peer vẫn còn online. Sau lỗi mất đồng bộ cần kết nối lại.
+- `ReadManyAsync` trả kết quả đúng thứ tự, kể cả ID trùng. Kiểm tra `IsGood` trước khi dùng `Value`. Với kiểu giá trị, giá trị mặc định khi lỗi không có nghĩa là dữ liệu thiết bị. `GetValueOrThrow()` ném `PlcException`. UTC do client ghi khi hoàn tất, trừ khi có chỉ rõ nguồn khác.
+- `WriteAsync` nhận đúng kiểu CLR. Kết quả `NotSent`, `Confirmed`, `Rejected` hoặc `Unknown`. Trường hợp cuối có thể đã ghi, cần đối soát trước khi quyết định tiếp theo. Lệnh ghi không tự chia và không retry. Không đảm bảo snapshot nguyên tử giữa nhiều giao dịch.
+- Với `RegisterClient`, Count là số phần tử, trên 1 dùng mảng tương ứng. Với Bytes và String, Count là số byte chẵn của cả trường. Chuỗi ASCII hoặc UTF-8 nghiêm ngặt, đệm NUL, không cắt. Đổi byte order đảo hai byte mỗi thanh ghi so với native. Word order theo từng phần tử, không áp cho chuỗi. Không ép kiểu số, không cho NaN/Infinity, không có scaling, BCD, timer hay counter ngầm.
+- Planner giới hạn 1024 tag, 65536 đơn vị kết quả, 256 request trước retry. Vượt tổng hạn mức ném `PlcException` loại Capacity trước I/O. Chỉ gộp khoảng không hở cùng vùng, bước, pha và loại truy cập. Một request tại một thời điểm. Mỗi lần thử có hạn riêng cho toàn bộ giao dịch khi đã vào phiên. Queue mặc định tối đa 32 tác vụ gồm cả tác vụ đang chạy. Hủy khi chờ bằng token. Hạn mở 5 s, giao dịch 3 s, retry đọc mặc định 0, tối đa 3, nghỉ tăng tuyến tính. Cấu hình sai ném ArgumentException trước mở socket.
+- `PlcSessionServices` nhận TimeProvider và factory stream duplex mới tuân thủ cancellation. `TrafficCapacity` bằng 0 tắt chẩn đoán. Bật để đọc channel của `IPlcTrafficSource`, bỏ sự kiện cũ khi đầy, chỉ có ID, hướng TX/RX, độ dài, thời gian và lỗi. Không chứa frame.
+- Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~RegisterCodecTests`. Không phụ thuộc SDK hãng.
