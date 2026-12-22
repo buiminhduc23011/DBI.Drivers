@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>DBI.Drivers.Siemens</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>DBI Team</Authors>
+    <Company>DBI</Company>
+    <Description>Siemens S7 PLC driver library using Sharp7. Supports S7-200/CP243-1 TSAP connections, S7-200 SMART counter/timer reads, S7-300/400/1200/1500 rack/slot connections, V-memory aliases, block reads and big-endian S7 data conversion.</Description>
+    <PackageTags>Siemens;S7;S7-200;S7-200SMART;S7-1200;S7-1500;Sharp7;CP243-1;TSAP;PLC;Industrial;Automation</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/buiminhduc23011/DBI.Drivers/tree/main/DBI.Drivers.Siemens</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/buiminhduc23011/DBI.Drivers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Sharp7" Version="1.1.84" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" Condition="Exists('README.md')" />
+  </ItemGroup>
+
+</Project>
