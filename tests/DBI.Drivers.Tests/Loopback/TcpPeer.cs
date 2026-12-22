@@ -22,9 +22,10 @@ internal sealed class TcpPeer : IAsyncDisposable
     {
         foreach (var script in sessions)
         {
-            using var client = await _server.AcceptTcpClientAsync(ct);
+            // Legacy synchronous clients block the caller. The peer must progress independently.
+            using var client = await _server.AcceptTcpClientAsync(ct).ConfigureAwait(false);
             client.NoDelay = true;
-            await script(client.GetStream(), ct);
+            await script(client.GetStream(), ct).ConfigureAwait(false);
         }
     }
 
@@ -33,7 +34,13 @@ internal sealed class TcpPeer : IAsyncDisposable
     {
         byte[] expected = Hex(hex);
         var got = new byte[expected.Length];
-        await stream.ReadExactlyAsync(got, ct);
+        int total = 0;
+        while (total < got.Length)
+        {
+            int count = await stream.ReadAsync(got.AsMemory(total), ct);
+            if (count == 0) throw new EndOfStreamException($"Expected {hex}, received {Convert.ToHexString(got, 0, total)}.");
+            total += count;
+        }
         Assert.Equal(expected, got);
     }
 

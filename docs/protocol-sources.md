@@ -57,3 +57,8 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 ## Factory I/O Modbus · tra 22-12-2026
 
 - [Modbus TCP/IP Server](https://docs.factoryio.com/manual/drivers/modbus-server/) và [Modbus TCP/IP Client](https://docs.factoryio.com/manual/drivers/modbus-client/), Requirements và Configuration, trang HTML không ghi revision. Chiều sensor và actuator, thiết lập table, offset, 256 digital và 64 register, cổng mặc định, ví dụ scale 100. Không giả định dấu hay quy tắc làm tròn của mọi scene.
+
+## Siemens · tra 22-12-2026
+
+- [S7-200 SMART System Manual V2.4, 03/2019, A5E03822230-AG](https://assets.new.siemens.com/siemens/assets/api/uuid:aa045b50-b9f4-4e46-a4c4-ca882c5f00ec/s7-200-smart-system-manual-en-us.pdf), tr. 67–68, 413, 425. Cú pháp V, timer/counter, truy cập V qua DB1. [TIA Portal V21, GET](https://docs.tia.siemens.cloud/r/en-us/v21/s7-communication-s7-1200-s7-1500-s7-1200-g2/get-read-data-from-a-remote-cpu-s7-1200-s7-1500-s7-1200-g2), Requirements và ví dụ DB với truy cập tuyệt đối.
+- [Sharp7 Reference manual](https://snap7.sourceforge.net/sharp7.html) ConnectTo, SetConnectionParams, ReadArea, WriteArea. [Sharp7 trên NuGet](https://www.nuget.org/packages/Sharp7/1.1.84) dùng netstandard2.0. NUSPEC tham chiếu [MIT của fbarresi/Sharp7](https://github.com/fbarresi/Sharp7/blob/master/LICENSE). Phân biệt bản NuGet này với thư viện gốc trên trang Snap7. Đối chiếu [S7Client.cs](https://github.com/fbarresi/Sharp7/blob/master/Sharp7/S7Client.cs), MsgSocket và kiểm chứng trên DLL 1.1.84. Các mã SMART 1Eh/1Fh là hành vi tương thích cũ đã test, chưa có xác nhận wire chính thức cho từng CPU.

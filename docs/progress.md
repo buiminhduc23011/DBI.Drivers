@@ -98,3 +98,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `FactoryIOModbusProfile` và `FactoryIOProcessImage` kiểm tra offset, giới hạn, quyền, cửa sổ chồng và scale. Giá trị input chưa nhận biểu diễn bằng null. Cả hai chế độ dùng chung bộ truyền Modbus.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~FactoryIOModbusTests|FullyQualifiedName~FactoryIOTests"` đạt 26 / 0 / 0. `dotnet run --project samples/FactoryIOModbusLoopback -c Release` trả 3.14 và 2.5 theo hai chiều. Cần FAT với cấu hình scene. Tiếp theo là kiểm tra Siemens và Delta.
+
+### Siemens, Sharp7 1.1.84
+
+- Peer Sharp7 đầu tiên thiếu kết nối thăm dò TCP nên 5 ca lỗi. Sau khi thêm kết nối đúng như MsgSocket, 4 / 1 / 0. Tái hiện độc lập lỗi nhận thiếu dữ liệu vẫn trả kết quả trên SMART C/T và DB. Sửa `Sharp7S7200SmartCompat` và `SiemensS7Client` kiểm tra từng phản hồi trước khi gộp, đóng phiên lỗi. Giữ fallback cho lỗi địa chỉ PLC hợp lệ. Không thay API công khai.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Siemens|FullyQualifiedName~LegacyTests"` đạt 26 / 0 / 0, gồm PDU 240 byte tách 224 thành 222 + 2. `dotnet run --project samples/SiemensBlocks -c Release` trả REAL 12.5 và WORD 42. Cần giữ Sharp7 đúng phiên bản do truy cập trường nội bộ. Tiếp theo là Delta và mapping AH.

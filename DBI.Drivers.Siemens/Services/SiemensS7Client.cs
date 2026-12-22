@@ -333,6 +333,16 @@ public sealed class SiemensS7Client : ISiemensS7Client
 
     private byte[] ReadBytesCore(S7Client client, PlcAreaType areaType, int areaNumber, int start, int length)
     {
+        try { return ReadConnected(client, areaType, areaNumber, start, length); }
+        catch (SiemensS7Exception error) when (error.IsTransportError)
+        {
+            DisconnectCore();
+            throw;
+        }
+    }
+
+    private byte[] ReadConnected(S7Client client, PlcAreaType areaType, int areaNumber, int start, int length)
+    {
         if (areaType is PlcAreaType.Counter or PlcAreaType.Timer)
         {
             if (ShouldUseSmartDirectCounterTimerRead(_config))
@@ -341,7 +351,7 @@ public sealed class SiemensS7Client : ISiemensS7Client
                 {
                     return Sharp7S7200SmartCompat.ReadCounterOrTimer(client, areaType, start, length);
                 }
-                catch (Exception directReadEx)
+                catch (Exception directReadEx) when (directReadEx is not SiemensS7Exception { IsTransportError: true })
                 {
                     try
                     {
@@ -390,16 +400,21 @@ public sealed class SiemensS7Client : ISiemensS7Client
             return Array.Empty<byte>();
         }
 
-        int bufferLength = wordLen is S7WordLength.Counter or S7WordLength.Timer
-            ? amount * 2
-            : length;
-        byte[] buffer = new byte[bufferLength];
-        int result = client.ReadArea(MapArea(areaType), areaNumber, start, amount, wordLen, buffer);
-        if (result != 0)
+        int width = wordLen is S7WordLength.Counter or S7WordLength.Timer ? 2 : 1;
+        int limit = (client.PduSizeNegotiated - 18) / width;
+        if (limit < 1) throw new SiemensS7Exception("Invalid negotiated S7 PDU.", S7Consts.errCliNegotiatingPDU);
+        byte[] buffer = new byte[amount * width];
+        for (int offset = 0; offset < amount; offset += limit)
         {
-            throw new SiemensS7Exception(
-                $"ReadArea failed: {client.ErrorText(result)} (code {result}) for {areaType}:{areaNumber}:{start}:{length}",
-                result);
+            int count = Math.Min(limit, amount - offset);
+            var part = count == amount ? buffer : new byte[count * width];
+            int result = client.ReadArea(MapArea(areaType), areaNumber, start + offset, count, wordLen, part);
+            if (result != 0)
+                throw new SiemensS7Exception(
+                    $"ReadArea failed: {client.ErrorText(result)} (code {result}) for {areaType}:{areaNumber}:{start}:{length}",
+                    result);
+            Sharp7S7200SmartCompat.ValidateReadReply(client, part.Length);
+            if (part != buffer) part.CopyTo(buffer, offset * width);
         }
 
         return buffer;

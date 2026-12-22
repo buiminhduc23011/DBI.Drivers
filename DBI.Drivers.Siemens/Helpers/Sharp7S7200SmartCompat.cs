@@ -72,8 +72,9 @@ internal static class Sharp7S7200SmartCompat
         int packetLength = InvokeReceiveIsoPacket(client);
         if (packetLength < MinimumReadResponseLength)
         {
-            throw new InvalidOperationException(
-                $"S7-200 SMART direct {areaType} read returned short packet ({packetLength} bytes) for start {start}, amount {amount}.");
+            throw new SiemensS7Exception(
+                $"S7-200 SMART direct {areaType} read returned short packet ({packetLength} bytes) for start {start}, amount {amount}.",
+                S7Consts.errIsoInvalidDataSize);
         }
 
         byte[] pdu = GetPduBuffer(client);
@@ -85,15 +86,31 @@ internal static class Sharp7S7200SmartCompat
         }
 
         int expectedBytes = amount * ElementSizeBytes;
-        if (pdu.Length < 25 + expectedBytes)
-        {
-            throw new InvalidOperationException(
-                $"S7-200 SMART direct {areaType} read response is too short for {expectedBytes} data bytes.");
-        }
+        ValidateReadReply(client, expectedBytes, packetLength);
 
         byte[] buffer = new byte[expectedBytes];
         Array.Copy(pdu, 25, buffer, 0, expectedBytes);
         return buffer;
+    }
+
+    // Sharp7 1.1.84 reuses a buffer larger than the current packet. ReadArea can report
+    // success for a short item, so check each PDU while it is still in that buffer.
+    internal static void ValidateReadReply(S7Client client, int expectedBytes, int? received = null)
+    {
+        var pdu = GetPduBuffer(client);
+        if (pdu[7] != 0x32 || pdu[8] != 3 || pdu[13] != 0 || pdu[14] != 2 ||
+            pdu[17] != 0 || pdu[18] != 0 || pdu[19] != 4 || pdu[20] != 1)
+            throw new SiemensS7Exception("Unexpected S7 Read Var reply.", S7Consts.errCliInvalidPlcAnswer);
+        int packetLength = pdu[2] * 256 + pdu[3];
+        int dataLength = pdu[15] * 256 + pdu[16];
+        int itemLength = pdu[23] * 256 + pdu[24];
+        bool bytes = pdu[22] is 0x09 or 0x07;
+        if (received.HasValue && received.Value != packetLength ||
+            packetLength != MinimumReadResponseLength + expectedBytes ||
+            packetLength > pdu.Length || dataLength != 4 + expectedBytes ||
+            itemLength != (bytes ? expectedBytes : expectedBytes * 8))
+            throw new SiemensS7Exception("S7 read item length does not match the requested range.",
+                S7Consts.errIsoInvalidDataSize);
     }
 
     internal static byte[] BuildReadRequest(PlcAreaType areaType, int start, int amount)
@@ -160,8 +177,8 @@ internal static class Sharp7S7200SmartCompat
         int lastError = GetLastError(client);
         if (lastError != 0)
         {
-            throw new InvalidOperationException(
-                $"S7-200 SMART direct read {phase} failed: {client.ErrorText(lastError)} (code {lastError}).");
+            throw new SiemensS7Exception(
+                $"S7-200 SMART direct read {phase} failed: {client.ErrorText(lastError)} (code {lastError}).", lastError);
         }
     }
 
