@@ -22,7 +22,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 3 | [Delta EH, AS228T-A và AHCPU500/510/520/530-EN](drivers/delta.plc.md) | Đã kiểm thử mô phỏng |
 | 4 | [EtherNet/IP Explicit Messaging UCMM](drivers/ethernetip.md) | Đã kiểm thử mô phỏng |
 | 4 | [CompactLogix 5069 và ControlLogix 1756](drivers/allenbradley.md) tag, MSP và phân đoạn | Đã kiểm thử mô phỏng |
-| 4 | XGT FEnet và Cnet | Chưa triển khai |
+| 4 | [XGT FEnet TCP XGK, XGI, XGB](drivers/ls.md) | Đã kiểm thử mô phỏng |
+| 4 | XGT Cnet | Chưa triển khai |
 | 5 | Panasonic, Inovance, Schneider, Beckhoff, Fatek, Fuji, BACnet, MQTT, Fanuc | Chưa triển khai |
 
 ## Mức bằng chứng

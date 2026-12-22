@@ -143,3 +143,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `LogixAddress`, `LogixTag`, `LogixPackets`, `LogixClient` trên EtherNetIP. Vector 1756-PM020D cho DINT, MSP và SINT[1750], lỗi từng service, STRING theo handle, ghi phân đoạn có số byte đã xác nhận. Đã kiểm tra đọc sau reconnect và từ chối replay ghi.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~LogixTests|FullyQualifiedName~EtherNetIpTests"` đạt 60 / 0 / 0. `dotnet run --project samples/LogixLoopback -c Release` trả CartonSize = 14. Program scope tùy chọn cần FAT. Tiếp theo LS XGT FEnet TCP và Cnet serial.
+
+### LS XGT FEnet TCP
+
+- `LsAddress`, `FEnetClient`, `FEnetFrame`, `FEnetCommand` và `samples/LsLoopback`. Kiểm tra từng CPU, biến tuyến tính, body byte/word, lỗi, BCC, invoke qua 65535 và cắt đọc XGB. Sửa ép kiểu mã CPU sau lỗi biên dịch.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FEnet` đạt 46 / 0 / 0. `dotnet run --project samples/LsLoopback -c Release` đọc D100..101 = 12345678h và D101 = 1234h. Cần FAT byte CPU, BCC và giới hạn vùng theo module. Tiếp theo là Cnet.
