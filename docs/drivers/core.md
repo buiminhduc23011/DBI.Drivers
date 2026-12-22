@@ -29,3 +29,7 @@ static async Task<ushort> ReadSample(IPlcClient client, CancellationToken stop)
 ## Giao thức có thương lượng
 
 `WireSessionProtocol` cho phép driver đăng ký hàm bắt tay và hàm đóng phiên. Hạn ConnectTimeout bao gồm mở stream và thương lượng. Phiên được đánh dấu Communicating sau khi bắt tay thành công, kể cả trên kết nối mới do retry đọc. Khi ngắt, hủy I/O đang chờ trước, chỉ gửi lệnh đóng nếu stream còn đồng bộ. Lỗi khi đóng được ghi vào traffic nếu bật, không giữ socket. Các hàm phải tôn trọng token của WireExchange.
+
+## SDK có vòng đời riêng
+
+`SessionGate` trong `DBI.Drivers.Core.Transport` dành cho SDK quản lý I/O nội bộ. `RunAsync` chỉ nhận số caller có giới hạn, tuần tự hóa callback và áp một hạn cho cả thời gian trong hàng đợi. `CloseAsync` hủy các caller trước khi thu hồi tài nguyên. Callback phải tôn trọng token, callback thu hồi tự giới hạn thời gian. Trường hợp ghi có thể đã thực thi do chính driver xác định từ thời điểm chuyển yêu cầu cho SDK. Không có dependency SDK trong Core.

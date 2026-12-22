@@ -168,3 +168,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `SchneiderModbusProfile`, `SchneiderTests`, `samples/SchneiderLoopback`. M221 %M và %MW, ba dòng khác chỉ word, vùng chẩn đoán chỉ đọc. Tách Unit ID thường với bảng thiết bị và phân biệt offset IEC, tham chiếu 5/6 chữ số.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Schneider|FullyQualifiedName~Inovance|FullyQualifiedName~ModbusProfile"` đạt 87 / 0 / 0. `dotnet run --project samples/SchneiderLoopback -c Release` trả 5678h, 1234h, true. Thiếu phân bổ I/O cụ thể trên M241/M251/M262. Tiếp theo là ADS.
+
+### Core cho SDK bất đồng bộ
+
+- `SessionGate` quản lý truy cập tuần tự cho SDK có transport riêng, cho phép đóng phiên, giới hạn chờ, hủy toàn bộ khi dispose và giữ trạng thái hợp lệ nếu callback thu hồi lỗi. Không đổi hợp đồng driver cũ.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~SessionGateTests|FullyQualifiedName~Contract"` đạt 121 / 0 / 0. Cần xác minh đường hủy trong SDK từng hãng. Tiếp theo tích hợp Beckhoff ADS.
