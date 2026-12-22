@@ -32,3 +32,20 @@ XGT server dùng TCP 2004 theo manual. Chọn `CpuEncoding` đúng với module,
 - Một request đang chờ. Có thể hủy bằng token. NAK hợp lệ giữ kết nối và trả mã thấp của lỗi, ví dụ 04h. Header sai hoặc frame cụt làm đóng phiên. Kiểm tra `IsGood`, `Outcome` hoặc `PlcException.WriteMayHaveExecuted` cho API byte. Nếu `Unknown` hãy đối soát, không tự gửi lại. Chưa triển khai UDP, timer hay counter đặc thù.
 
 Kiểm tra bằng `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FEnet`.
+
+## Cnet serial
+
+`dotnet run --project samples/CnetLoopback -c Release` dùng stream giả lập, station 01, ghi M230 = 255 rồi đọc lại. Profile XGL-C22B/C42B theo manual XGT và cổng Cnet XGB H tích hợp hoặc XBL-C21A/C41A theo manual XGB. Trước khi dùng cần chọn XGT server, xác nhận station 0..31, loại cổng, tốc độ, khung ký tự và khả năng hủy của stream. Cấu hình `PlcStreamOptions` nhận factory trả về stream mới thuộc sở hữu client mỗi lần mở. Không tái sử dụng stream cũ sau lỗi, bảo đảm sạch dữ liệu trễ trước khi cấp lại cổng.
+
+```csharp
+await using var client = new CnetClient(new(transport,
+    LsCpu.XgbXbcH, WordOrder.LowFirst, Station: 1));
+await client.ConnectAsync(ct);
+var tag = new PlcTagRequest("value", "M230", PlcDataType.UInt16);
+var result = await client.WriteAsync(tag, (ushort)255, ct);
+if (result.IsSuccess) Console.WriteLine((await client.ReadAsync<ushort>(tag, ct)).GetValueOrThrow());
+```
+
+- Chữ thường r/w kèm BCC cộng từ đầu tới hết EOT hoặc ETX, chữ hoa R/W nếu đặt `UseBcc = false`. Địa chỉ theo bảng trên, riêng D tối đa 19999 với XGK. Bit M/P/K/F trên XGK, XBC chỉ mở vị trí 0..9 do chưa đủ bằng chứng cách ghi hậu tố bit cao. XGI và XEC dùng %MX theo đơn vị bit. Dữ liệu word dạng bốn ký tự hex theo giá trị số. Không bật monitor tự động.
+- SS cho bit và word riêng, SB cho nhiều word liền. ACK SB mặc định có 01 trước số byte theo XGB tr. 7-11 và bảng XGT tr. 7-13. Chọn `BlockReply = CnetBlockReply.ByteCountOnly` nếu thiết bị theo ví dụ XGT tr. 7-14. SS tối đa 16 biến, SB đọc 60 word, ghi 57 word để khung không vượt 256 byte. Batch, hủy và xử lý `Unknown` giống FEnet. NAK giữ mã 4 ký tự hex, ví dụ 0011h. Sai BCC, trạm hoặc độ dài đóng phiên.
+- Chạy `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Cnet`. Chưa đo timing trên cổng thật.

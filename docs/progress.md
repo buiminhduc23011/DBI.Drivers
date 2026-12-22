@@ -148,3 +148,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `LsAddress`, `FEnetClient`, `FEnetFrame`, `FEnetCommand` và `samples/LsLoopback`. Kiểm tra từng CPU, biến tuyến tính, body byte/word, lỗi, BCC, invoke qua 65535 và cắt đọc XGB. Sửa ép kiểu mã CPU sau lỗi biên dịch.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FEnet` đạt 46 / 0 / 0. `dotnet run --project samples/LsLoopback -c Release` đọc D100..101 = 12345678h và D101 = 1234h. Cần FAT byte CPU, BCC và giới hạn vùng theo module. Tiếp theo là Cnet.
+
+### LS Cnet và kiểm tra pha 4
+
+- `CnetCommand`, `CnetClient`, `CnetContract`, `CnetTests`. SS, SB, hai cấu trúc phản hồi, trạm, BCC và kiểm tra ranh giới. `dotnet run --project samples/CnetLoopback -c Release` trả M230 = 255.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Cnet` đạt 27 / 0 / 0. Đã khôi phục, build Release --no-restore, test solution --no-build và `git diff --check`. Đạt 562 / 0 / 0, 0 cảnh báo. LsLoopback chạy lại thành công. Cần xác minh bit cao trên Cnet XGK và XBC, chưa FAT serial. Tiếp theo là Panasonic.
