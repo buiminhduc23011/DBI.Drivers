@@ -103,3 +103,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - Peer Sharp7 đầu tiên thiếu kết nối thăm dò TCP nên 5 ca lỗi. Sau khi thêm kết nối đúng như MsgSocket, 4 / 1 / 0. Tái hiện độc lập lỗi nhận thiếu dữ liệu vẫn trả kết quả trên SMART C/T và DB. Sửa `Sharp7S7200SmartCompat` và `SiemensS7Client` kiểm tra từng phản hồi trước khi gộp, đóng phiên lỗi. Giữ fallback cho lỗi địa chỉ PLC hợp lệ. Không thay API công khai.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Siemens|FullyQualifiedName~LegacyTests"` đạt 26 / 0 / 0, gồm PDU 240 byte tách 224 thành 222 + 2. `dotnet run --project samples/SiemensBlocks -c Release` trả REAL 12.5 và WORD 42. Cần giữ Sharp7 đúng phiên bản do truy cập trường nội bộ. Tiếp theo là Delta và mapping AH.
+
+### Tương thích Delta và Modbus master
+
+- `Loopback/LegacyDeltaTests.cs` chạy DeltaClient qua TCP giả lập DVP và AS. Kiểm tra lệnh ASCII typed, RTU builder và raw ADU/PDU, ngoại lệ, CRC/LRC và địa chỉ D/M/C/T/X/Y. Đối chiếu X10 cũ là index 10 thập phân, D4096 cũ là 2000h. Giữ API và hành vi.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~LegacyDelta|FullyQualifiedName~LegacyTests"` đạt 13 / 0 / 0. Adapter serial chỉ giả lập, chưa xác minh UART. Tiếp theo là mapping tách DVP-EH, AS và AH thay cho suy diễn từ enum.
