@@ -48,3 +48,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `KeyenceAddress.cs`, `KeyenceHostLinkClient.cs`, `HostLinkCodec.cs`, `KeyenceMcClient.cs`, `samples/KeyenceLoopback`. Kiểm tra ghép relay và step 15/16, quyền, giới hạn model, phản hồi lỗi, RDS/WRS và cửa sổ MC khai báo tường minh. Không tự chọn mapping khi thiếu manual.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Keyence` ban đầu 38 / 1 / 0 do race ở test hủy, sau sửa 39 / 0 / 0. Kiểm tra solution 148 / 0 / 0. `dotnet run --project samples/KeyenceLoopback -c Release --no-build` trả 3 và 4. Bảng MC của hãng chờ manual hợp lệ, tiếp theo là OPC UA.
+
+### Đóng simulator FX5U khi đang nhận kết nối
+
+- Lần kiểm tra solution khi thêm OPC UA đạt 155 / 1 / 0. Gọi lặp `Fx5uTests.Batch_keeps_order_duplicates_overlap_and_holes_and_maps_device_error` trên 5 luồng trong chương trình tạm tại artifacts tái hiện 150 lỗi trên 2.000 lượt do Stop đua với Accept. Chờ worker kết thúc sau CancelAsync còn 2 lỗi OperationAborted trên 2.000 lượt ở Windows.
+- `samples/Fx5uLoopback/Fx5uSimulator.cs` xử lý đúng lỗi OperationAborted trong lúc hủy và dừng listener sau khi thoát Accept. Bổ sung test đóng 32 lần ở `Fx5uTests`. `dotnet run --project artifacts/soak -c Release -- 2500` trên máy kiểm thử đạt 2.500 / 0 / 0. Chương trình tạm chỉ gọi test trên, không phải dependency. Tiếp theo chạy lại solution.

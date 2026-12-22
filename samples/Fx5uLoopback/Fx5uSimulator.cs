@@ -101,10 +101,14 @@ internal sealed class Fx5uSimulator : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await _stop.CancelAsync();
-        _server.Stop();
+        // AcceptTcpClientAsync observes the token. Stop only after the worker has left Accept.
         try { await _worker; }
         catch (OperationCanceledException) when (_stop.IsCancellationRequested) { }
-        catch (SocketException) when (_stop.IsCancellationRequested) { }
-        finally { _stop.Dispose(); }
+        catch (SocketException e) when (_stop.IsCancellationRequested && e.SocketErrorCode == SocketError.OperationAborted) { }
+        finally
+        {
+            _server.Stop();
+            _stop.Dispose();
+        }
     }
 }

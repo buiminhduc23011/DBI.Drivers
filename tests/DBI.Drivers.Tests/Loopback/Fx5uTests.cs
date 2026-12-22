@@ -9,6 +9,18 @@ namespace DBI.Drivers.Tests.Loopback;
 public class Fx5uTests
 {
     [Fact]
+    public async Task Shutdown_when_peer_closes_and_accept_resumes_releases_the_listener()
+    {
+        for (int i = 0; i < 32; i++)
+        {
+            await using var sim = new Fx5uSimulator();
+            await using var client = new MitsubishiClient(new(new("127.0.0.1", sim.Port)));
+            await client.ConnectAsync();
+            Assert.Equal((ushort)6549, (await client.ReadAsync<ushort>(new("a", "D100", PlcDataType.UInt16))).GetValueOrThrow());
+        }
+    }
+
+    [Fact]
     public async Task Batch_keeps_order_duplicates_overlap_and_holes_and_maps_device_error()
     {
         await using var sim = new Fx5uSimulator();
