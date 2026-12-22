@@ -163,3 +163,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `InovanceModbusProfile`, kiểm tra mode của adapter, `InovanceTests` và `samples/InovanceLoopback`. Đã kiểm tra %QX theo byte, khoảng trống M, C205..208, trần, quyền và thứ tự word. Không tạo thêm master.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Inovance|FullyQualifiedName~ModbusSerial|FullyQualifiedName~ModbusProfile"` ban đầu 71 / 1 / 0 do peer chờ D7999 trước nhóm D8000 mà caller yêu cầu trước. Đã chỉnh peer và thêm ca Y1777, đạt 73 / 0 / 0. `dotnet run --project samples/InovanceLoopback -c Release` đọc lại -123456 và true trên bốn profile. AM600 cần so firmware với tài liệu. Tiếp theo Schneider.
+
+### Schneider Modicon
+
+- `SchneiderModbusProfile`, `SchneiderTests`, `samples/SchneiderLoopback`. M221 %M và %MW, ba dòng khác chỉ word, vùng chẩn đoán chỉ đọc. Tách Unit ID thường với bảng thiết bị và phân biệt offset IEC, tham chiếu 5/6 chữ số.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~Schneider|FullyQualifiedName~Inovance|FullyQualifiedName~ModbusProfile"` đạt 87 / 0 / 0. `dotnet run --project samples/SchneiderLoopback -c Release` trả 5678h, 1234h, true. Thiếu phân bổ I/O cụ thể trên M241/M251/M262. Tiếp theo là ADS.

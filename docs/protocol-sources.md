@@ -110,3 +110,16 @@ Tra cứu 23-12-2026. Chỉ dùng Modbus chuẩn. Các manual lập trình tiế
 - [H3U Series PLC Programming Manual 19010575 A01](https://idea-tech.in/wp-content/uploads/2020/04/INOVANCE-H3U-PLC-MANUAL-ENGLISH-20-4-20.pdf) §3.1 tr. 33–34, §3.7 tr. 42, §9.4.3 tr. 604–610, §9.8.3 tr. 654–655. Tách bit với word, offset bộ đếm C205, X/Y bát phân và hệ thống. Bảng ghi FC16 nêu 120 và ghi chú 123 nên chọn trần nhỏ hơn. [H3U Series User Guide 19010494 A04](https://htg-group.com.vn/wp-content/uploads/2021/05/H3U_User-Guide_EN_A04_19010494.pdf) §1 tr. 5 cho cổng RS485 và Ethernet.
 - [H5U and Easy Series Programming and Application Guide A11, 05/2023](https://idea-tech.in/wp-content/uploads/2024/01/INOVANCE-AutoShop-H5U-and-Easy-Series-Programming-and-Application-Guide-ENGLISH-09-01-23.pdf) tr. 59 về D100/D101, §6.5 tr. 242–244 và §7.5 tr. 256. [H5U Series User Guide 19011517 A02](https://portal-file.inovance.com/owfile/ProdDoc/SC/19011517-SC/A02/19011517-SC_A02%E3%80%8AH5U%20Series%20Programmable%20Logic%20Controller%20User%20Guide%E3%80%8B-EN.pdf?response-content-disposition=attachment) §1 PDF tr. 6–8. Chỉ chọn ánh xạ nêu cho H5U.
 - [Medium-Sized PLC Programming Software 19010980 A00](https://idea-tech.in/wp-content/uploads/2020/04/INOVANCE-AM400AM600AC800-PLC-SOFTWARE-MANUAL-ENGLISH-20-4-20.pdf) bảng 1-2 tr. 9–10, §§3.4.4–3.4.8 tr. 137–143, §§3.6.3–3.6.6 tr. 152–157. 8192 coil Q, 65536 MW, FC31h..40h là lệnh HMI riêng. [AM600 Hardware Manual 19010853 A00](https://idea-tech.in/wp-content/uploads/2020/04/INOVANCE-AM600-PLC-HARDWARE-MANUAL-ENGLISH-20-4-20.pdf) §2.1.1 bảng tổng quan PDF tr. 14 có dấu x ở AM600-CPU1608TP nhưng bảng interface tr. 28 nêu Modbus trên CN1/CN3 và manual phần mềm bảng 1-2 ghi TCP và serial. Yêu cầu xác nhận firmware và cấu hình slave trên chính thiết bị trước FAT. AM610-CPU1608TP có cả hai trong các bảng.
+
+## Schneider Electric
+
+Tra cứu 23-12-2026. [Magelis XBT G/XBT GT Modbus TCP/IP driver 35007091 03](https://download.se.com/doc/35007091K01000/35007091_K01_000_03.pdf), tr. 16 cho 00001+i và 40001+i. [FAQ FA308725](https://www.se.com/us/en/faqs/FA308725/) ngày 05-07-2024 phân biệt bảng bit. [FAQ000209286](https://www.se.com/vn/en/faqs/FAQ000209286/) cập nhật 21-07-2026 cho M221 Unit ID 255, cú pháp IEC và thứ tự word.
+
+| Programming Guide Modicon | Mục và trang dùng cho CPU, vùng, cổng Modbus, Unit ID và offset |
+|---|---|
+| [M221 EIO0000003297.04, 09/2025](https://download.se.com/files?p_Doc_Ref=EIO0000003297&p_enDocType=User+guide) | tr. 18, 31–33, 100, 103, 126–127, 136–137. 128 bit là trần IOScanner được chọn làm giới hạn ứng dụng |
+| [M241 EIO0000003059.11, 10/2026](https://download.se.com/files?p_Doc_Ref=EIO0000003059&p_enDocType=User+guide) | tr. 15, 24–25, 103, 151, 160–162, 168 |
+| [M251 EIO0000003089.11, 10/2026](https://download.se.com/files?p_Doc_Ref=EIO0000003089&p_enDocType=User+guide) | tr. 14, 21–22, 85, 133, 142–144, 150 |
+| [M262 EIO0000003651.15, 10/2026](https://download.se.com/files?p_Doc_Ref=EIO0000003651&p_enDocType=User+guide) | tr. 17, 43, 130, 188, 200–202, 208 |
+
+Dùng ví dụ offset 2, length 3 đọc %MW2..4. Giới hạn profile ở server thường. Không suy diễn mapping động theo tên model.

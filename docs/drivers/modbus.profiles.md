@@ -33,3 +33,5 @@ Test `ModbusRtuContract`, `ModbusAsciiContract` và `ModbusSerialTests` dùng st
 Profile có thể hạ trần số điểm bằng `IModbusProfile.Limits`. [DeltaModbusProfile](delta.plc.md) có mapping riêng theo CPU EH, AS và AH. Không tự chuyển giữa các dòng.
 
 Xem [profile Inovance H3U, H5U và AM](inovance.md) trong cùng DLL. Profile kiểm tra địa chỉ và quyền truy cập trước khi gọi adapter.
+
+Xem [Schneider Modicon](schneider.md) để chọn CPU, địa chỉ IEC hoặc tham chiếu 0x/4x trong cùng DLL.
