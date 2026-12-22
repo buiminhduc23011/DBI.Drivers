@@ -22,5 +22,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.Core\DBI.Drivers.Core.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.McProtocol\DBI.Drivers.McProtocol.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Mitsubishi\DBI.Drivers.Mitsubishi.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Keyence\DBI.Drivers.Keyence.csproj" />
   </ItemGroup>
 </Project>

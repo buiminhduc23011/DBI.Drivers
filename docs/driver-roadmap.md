@@ -6,7 +6,9 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | --- | --- | --- |
 | 1 | [Core](drivers/core.md), [FX5U](drivers/mitsubishi.md) Ethernet tích hợp 3E TCP binary 0401/1401 bit và word, [0403 cấp thấp](drivers/mcprotocol.md) | Đã kiểm thử mô phỏng |
 | 1 | [FX3U-ENET-ADP 1E, FX5U ASCII TCP và binary UDP, Q03UDVCPU, L02CPU và R04CPU với module rời 3E/4E binary TCP](drivers/mitsubishi.md) | Đã kiểm thử mô phỏng |
-| 2 | KV-3000/5000/7000/8000 Host Link và MC theo bảng thiết bị riêng, OPC UA client | Chưa triển khai |
+| 2 | [KV-3000 + LE20V, KV-5000, KV-7500, KV-8000 Host Link TCP và MC theo bảng do caller cấp](drivers/keyence.md) | Đã kiểm thử mô phỏng |
+| 2 | KV, bản đồ MC mặc định từng model | Bị chặn, thiếu bảng mã tương ứng module |
+| 2 | OPC UA client | Chưa triển khai |
 | 3 | Omron FINS/TCP, Modbus TCP/RTU/ASCII master, Siemens Sharp7, Delta DVP/AS | Đã có code |
 | 3 | Omron UDP và Host Link, Modbus TCP server và RTU slave, Delta AH | Chưa triển khai |
 | 4 | EtherNet/IP Explicit Messaging, Logix, XGT FEnet và Cnet | Chưa triển khai |

@@ -43,3 +43,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - Khi mở rộng contract đã tái hiện reset lúc peer kiểm tra EOF, rồi lỗi bị phân loại Transport thay cho Cancelled. `PlcClientContract` chờ sự kiện RX đầu tiên trước khi hủy. `WireSession` kiểm tra token và deadline cả khi hệ điều hành trả lỗi socket hoặc I/O.
 - Chạy 24 vòng `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter "FullyQualifiedName~Cancel_after_send|FullyQualifiedName~Dispose_aborts"` với 5 client, mỗi vòng 15 / 0 / 0. Không tăng timeout hoặc bỏ kiểm tra lỗi. Tiếp tục kiểm tra khi thêm các client khác.
+
+### KEYENCE KV
+
+- `KeyenceAddress.cs`, `KeyenceHostLinkClient.cs`, `HostLinkCodec.cs`, `KeyenceMcClient.cs`, `samples/KeyenceLoopback`. Kiểm tra ghép relay và step 15/16, quyền, giới hạn model, phản hồi lỗi, RDS/WRS và cửa sổ MC khai báo tường minh. Không tự chọn mapping khi thiếu manual.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Keyence` ban đầu 38 / 1 / 0 do race ở test hủy, sau sửa 39 / 0 / 0. Kiểm tra solution 148 / 0 / 0. `dotnet run --project samples/KeyenceLoopback -c Release --no-build` trả 3 và 4. Bảng MC của hãng chờ manual hợp lệ, tiếp theo là OPC UA.

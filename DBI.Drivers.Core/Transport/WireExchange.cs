@@ -50,6 +50,26 @@ public sealed class WireExchange
         return read;
     }
 
+    /// <summary>Reads one bounded response. Extra data is invalid on a non-pipelined line protocol.</summary>
+    public async ValueTask<byte[]> ReadLineAsync(int maxBytes, ReadOnlyMemory<byte> terminator)
+    {
+        if (maxBytes is < 1 or > 65536 || terminator.IsEmpty || terminator.Length > maxBytes)
+            throw new ArgumentOutOfRangeException(nameof(maxBytes));
+        var line = new byte[maxBytes];
+        int offset = 0;
+        while (offset < maxBytes)
+        {
+            int start = Math.Max(0, offset - terminator.Length + 1);
+            offset += await ReceiveAsync(line.AsMemory(offset)).ConfigureAwait(false);
+            int i = line.AsSpan(start, offset - start).IndexOf(terminator.Span);
+            if (i < 0) continue;
+            int end = start + i;
+            if (end + terminator.Length != offset) throw PlcException.Frame("Unexpected bytes after line terminator.");
+            return line[..end];
+        }
+        throw PlcException.Frame("Missing terminator or oversized line.");
+    }
+
     internal void Complete(PlcError? error) => Report(TrafficDirection.Completed, 0, error);
 
     void Report(TrafficDirection direction, int bytes, PlcError? error = null)
