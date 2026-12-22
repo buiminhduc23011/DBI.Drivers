@@ -63,3 +63,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `FactoryIOClient`, `FactoryIOJson`, `FactoryIOTests` và `samples/FactoryIOLoopback`. Peer HTTP kiểm tra đúng đường dẫn, body và số lần ghi. Sửa đọc body độ dài 0 trong peer sau khi GET danh mục bị chờ. `dotnet run --project samples/FactoryIOLoopback -c Release --no-build` ghi một lần và đọc lại true, tổng 4 request.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FactoryIOTests` ban đầu 10 / 0 / 0. Thêm 8 ca vòng đời và lỗi, kiểm tra solution 175 / 0 / 0, build 0 cảnh báo. Cần Ultimate Edition cho Web API. Tiếp theo là FINS/UDP và Host Link, sau đó hai vai trò Modbus TCP của Factory I/O cùng phần Modbus ở pha 3.
+
+### Omron FINS/UDP
+
+- `FinsMemoryClient.cs`, `FinsUdpClient.cs`, `samples/OmronLoopback`. Không thay đổi DLL Omron hoặc ép thêm dependency. Các enum UDP, Hostlink hiện chưa có implementation trong lớp cũ. Dùng profile local unicast, tách lệnh đọc qua biên 999 word và kiểm tra SID cả khi wrap.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~FinsUdpTests` đạt 26 / 0 / 0. `dotnet run --project samples/OmronLoopback -c Release` trả WR5..6 bằng 0x12345678. Cần xác minh chế độ học cổng nguồn trên ETN21. Tiếp theo là Host Link trực tiếp.

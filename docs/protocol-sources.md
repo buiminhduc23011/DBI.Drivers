@@ -39,3 +39,8 @@ Tra 22-12-2026, bảng Specifications của hãng, trang HTML không ghi revisio
 ## Factory I/O · tra 22-12-2026
 
 - [Factory I/O Manual, Web API](https://docs.factoryio.com/manual/web-api/), Requirements, Tags, Tag Values, GET /api/tags, GET/PUT /api/tag/values. [Tags](https://docs.factoryio.com/manual/tags/), Data Type, Forcing Tags. Tài liệu HTML không ghi revision. Dùng ID thay tên, mỗi GET có thể trả lỗi 404 theo ID, PUT trả danh sách lỗi. Dùng Int32 và Float32 theo bảng kích thước, khác chuyển đổi tại driver Modbus. Không dùng SDK native.
+
+## Omron · tra 22-12-2026
+
+- [SYSMAC CS/CJ/CP Communications Commands Reference Manual, W342-E1-18](https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010), §3-3 tr. 32–34, §3-4 tr. 35–36, 43 (D00010..19), §5-1-3 tr. 155–162, §5-2 tr. 163–167, §5-3 tr. 171–175. End code, cờ CPU, SID, địa chỉ, giới hạn FINS, 0101 và 0102.
+- [CS1W-ETN21, CJ1W-ETN21 Operation Manual, W420-E1-06](https://files.omron.eu/downloads/latest/manual/en/w420_cj1w-etn21_cs1w-etn21_ethernet_units_-_construction_of_networks_operation_manual_en.pdf?v=1), §5-2 tr. 96–102 và bảng FINS Communications Service Specifications tr. 117. Port 9600 cấu hình được, message tối đa 2.012 byte, hạn chế ETN11-compatible.
