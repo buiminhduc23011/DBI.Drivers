@@ -244,3 +244,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `WireDeadlineTests` tái hiện 0 / 5 / 0 ca đầu, gồm chờ mở, chờ retry, mở lại, đọc trễ và ghi trả lời quá hạn. Đổi `WireSession` sang một hạn từ khi xếp hàng cho mỗi giao dịch. Chia phần còn lại cho các lần đọc có retry. Ghi không chia hạn, không xác nhận muộn và không gửi nếu đã hết hạn trong hàng đợi. Mỗi block trong batch vẫn là một giao dịch riêng.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter "FullyQualifiedName~WireDeadlineTests|FullyQualifiedName~Contract|FullyQualifiedName~Bacnet|FullyQualifiedName~FinsUdp|FullyQualifiedName~EtherNetIp|FullyQualifiedName~Logix|FullyQualifiedName~SessionTests"` đạt 298 / 0 / 0 sau bổ sung ca ghi khi xếp hàng. Tiếp theo kiểm tra lại consumer và toàn solution.
+
+
+### Consumer tương thích ở lần rà soát cuối
+
+- Giới hạn số tiến trình build đồng thời trong `scripts/test-legacy-consumer.ps1` khi solution đã có 48 project. Chạy lại với PowerShell, hai lần Legacy consumer OK, SHA-256 của consumer giữ nguyên, build 0 lỗi và 0 cảnh báo. Kiểm tra `dotnet list DBI.Drivers.slnx package --vulnerable --include-transitive --no-restore` trên 48 project không trả package có cảnh báo tại thời điểm chạy. Đã chạy 24 / 0 / 0 sample trong solution. Còn kiểm tra lại Release và tài liệu bàn giao.

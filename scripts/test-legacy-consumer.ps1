@@ -26,7 +26,7 @@ try {
     Invoke-DriverCompatibilityStep git @('archive', '--format=zip', "-o", $zip, $baseline,
         'DBI.Drivers.slnx', 'DBI.Drivers.Modbus', 'DBI.Drivers.Omron', 'DBI.Drivers.Delta.PLC', 'DBI.Drivers.Siemens')
     Expand-Archive -LiteralPath $zip -DestinationPath $source
-    Invoke-DriverCompatibilityStep dotnet @('build', (Join-Path $source 'DBI.Drivers.slnx'), '-c', 'Release')
+    Invoke-DriverCompatibilityStep dotnet @('build', (Join-Path $source 'DBI.Drivers.slnx'), '-c', 'Release', '-m:4')
     foreach ($module in $modules) {
         $name = "DBI.Drivers.$module"
         Copy-Item -LiteralPath (Join-Path $source "$name/bin/Release/net8.0/$name.dll") -Destination $originals
@@ -41,7 +41,7 @@ try {
             (Get-FileHash -LiteralPath (Join-Path $originals $name)).Hash) { throw "Baseline binding failed for $name" }
     }
     Invoke-DriverCompatibilityStep dotnet @($binary)
-    Invoke-DriverCompatibilityStep dotnet @('build', 'DBI.Drivers.slnx', '-c', 'Release')
+    Invoke-DriverCompatibilityStep dotnet @('build', 'DBI.Drivers.slnx', '-c', 'Release', '-m:4')
     foreach ($module in $modules) {
         $name = "DBI.Drivers.$module"
         $release = Join-Path $root "$name/bin/Release/net8.0/$name.dll"
