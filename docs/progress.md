@@ -253,3 +253,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 ### Hướng dẫn đóng gói và chọn dependency
 
 - Thêm `docs/packaging.md` mô tả file, phiên bản, cách kiểm hash, test tương thích và quy tắc đồng bộ. Chạy `./scripts/package-drivers.ps1 -RuntimeIdentifier linux-x64` và lặp lại với `-Check`. Hai lần đạt kiểm tra 23 module, 191 file và các gói NuGet, gồm thư viện native của Ports. Đây là kiểm tra đóng gói trên Windows, chưa thực thi trên Linux. Bước tiếp theo là kiểm tra nguồn sạch và bảng tổng hợp.
+
+### Bảng tổng hợp và kiểm tra từ bản nguồn sạch
+
+- `README.md` liên kết 26 hướng dẫn driver và 24 ví dụ. Đã kiểm UTF-8 và đích của 176 liên kết nội bộ trong 36 tài liệu, 0 lỗi. Chạy đủ bốn lệnh kiểm tra solution trên checkout, build 0 lỗi, 0 cảnh báo và test 915 / 0 / 0. `dotnet run --project samples/<tên> -c Release --no-build` đạt 24 / 0 / 0.
+- Xuất mã nguồn `8f35159` bằng `git archive` vào thư mục thử mới, chạy restore chỉ định duy nhất nguồn nuget.org, build Release và test toàn solution đạt 915 / 0 / 0, 0 cảnh báo. Hai ví dụ FactoryIOLoopback và Fx5uLoopback chạy lại thành công với 4 và 6 yêu cầu. Chưa kết nối thiết bị. Bước cuối là xác minh các file phân phối Windows từ cây Git sạch.
