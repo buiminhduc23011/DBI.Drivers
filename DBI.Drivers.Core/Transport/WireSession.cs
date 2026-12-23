@@ -93,12 +93,22 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         using var lifetime = Enter(cancellationToken);
         try
         {
-            await _serial.WaitAsync(lifetime.Token).ConfigureAwait(false);
+            using var timer = new CancellationTokenSource(_options.ConnectTimeout, Clock);
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token, timer.Token);
             try
             {
-                if (_stream is null) await OpenAsync(lifetime.Token).ConfigureAwait(false);
+                await _serial.WaitAsync(deadline.Token).ConfigureAwait(false);
+                try
+                {
+                    deadline.Token.ThrowIfCancellationRequested();
+                    if (_stream is null) await OpenAsync(deadline.Token).ConfigureAwait(false);
+                }
+                finally { _serial.Release(); }
             }
-            finally { _serial.Release(); }
+            catch (OperationCanceledException ex) when (!lifetime.IsCancellationRequested && timer.IsCancellationRequested)
+            {
+                throw AsPlcException(ex, lifetime.Token, timer.Token, false);
+            }
         }
         finally { Leave(); }
     }
@@ -155,33 +165,56 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         using var lifetime = Enter(cancellationToken);
         try
         {
-            await _serial.WaitAsync(lifetime.Token).ConfigureAwait(false);
+            long started = Clock.GetTimestamp();
+            using var total = new CancellationTokenSource(_options.TransactionTimeout, Clock);
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token, total.Token);
+            var ct = deadline.Token;
             try
             {
-                if (_stream is null) throw new PlcException(new(PlcErrorKind.Disconnected, "Call ConnectAsync first."));
-                for (int attempt = 0; ; attempt++)
+                await _serial.WaitAsync(ct).ConfigureAwait(false);
+                try
                 {
-                    try
+                    ct.ThrowIfCancellationRequested();
+                    if (_stream is null) throw new PlcException(new(PlcErrorKind.Disconnected, "Call ConnectAsync first."));
+                    int retries = write ? 0 : _options.ReadRetries;
+                    for (int attempt = 0; ; attempt++)
                     {
-                        if (_stream is null) await OpenAsync(lifetime.Token).ConfigureAwait(false);
-                        return await AttemptAsync(write, operation, lifetime.Token).ConfigureAwait(false);
-                    }
-                    catch (PlcException ex) when (!write && attempt < _options.ReadRetries &&
-                        ex.Error.Kind is PlcErrorKind.Transport or PlcErrorKind.Timeout)
-                    {
-                        await Task.Delay(_options.RetryDelay * (attempt + 1), Clock, lifetime.Token).ConfigureAwait(false);
+                        try
+                        {
+                            ct.ThrowIfCancellationRequested();
+                            if (_stream is null) await OpenAsync(ct).ConfigureAwait(false);
+                            var remaining = _options.TransactionTimeout - Clock.GetElapsedTime(started);
+                            if (remaining <= TimeSpan.Zero)
+                                throw new PlcException(new(PlcErrorKind.Timeout, "Session deadline expired before send."));
+                            // Share one budget across retries. Reserve time for another read after
+                            // packet loss while leaving the entire budget to a write or the last read.
+                            using var slice = attempt < retries
+                                ? new CancellationTokenSource(remaining / (retries - attempt + 1), Clock) : null;
+                            using var bounded = slice == null ? null :
+                                CancellationTokenSource.CreateLinkedTokenSource(total.Token, slice.Token);
+                            return await AttemptAsync(write, operation, lifetime.Token, bounded?.Token ?? total.Token).ConfigureAwait(false);
+                        }
+                        catch (PlcException ex) when (!ct.IsCancellationRequested && attempt < retries &&
+                            ex.Error.Kind is PlcErrorKind.Transport or PlcErrorKind.Timeout)
+                        {
+                            await Task.Delay(_options.RetryDelay * (attempt + 1), Clock, ct).ConfigureAwait(false);
+                        }
                     }
                 }
+                finally { _serial.Release(); }
             }
-            finally { _serial.Release(); }
+            catch (OperationCanceledException ex) when (!lifetime.IsCancellationRequested && total.IsCancellationRequested)
+            {
+                throw AsPlcException(ex, lifetime.Token, total.Token, false);
+            }
         }
         finally { Leave(); }
     }
 
-    async Task<T> AttemptAsync<T>(bool write, Func<WireExchange, Task<T>> operation, CancellationToken lifetime)
+    async Task<T> AttemptAsync<T>(bool write, Func<WireExchange, Task<T>> operation, CancellationToken lifetime,
+        CancellationToken timeout)
     {
-        using var timer = new CancellationTokenSource(_options.TransactionTimeout, Clock);
-        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(timer.Token, lifetime);
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(timeout, lifetime);
         // Some serial drivers ignore the cancellation token passed to ReadAsync. Close the owned
         // stream on cancellation so the next operation cannot consume a delayed serial reply.
         using var abort = _options is PlcStreamOptions ? deadline.Token.UnsafeRegister(static stream =>
@@ -194,7 +227,7 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         {
             var value = await operation(io).ConfigureAwait(false);
             abort.Dispose();
-            if (_options is PlcStreamOptions) deadline.Token.ThrowIfCancellationRequested();
+            deadline.Token.ThrowIfCancellationRequested();
             _state = PlcConnectionState.Communicating;
             io.Complete(null);
             return value;
@@ -210,7 +243,7 @@ public sealed class WireSession : IAsyncDisposable, IPlcTrafficSource
         catch (Exception ex)
         {
             abort.Dispose();
-            var failure = AsPlcException(ex, lifetime, timer.Token, write && io.Started);
+            var failure = AsPlcException(ex, lifetime, timeout, write && io.Started);
             if (io.Started || _options is PlcStreamOptions || failure.Error.Kind is PlcErrorKind.Frame or PlcErrorKind.Transport) Drop();
             io.Complete(failure.Error);
             throw failure;

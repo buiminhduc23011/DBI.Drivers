@@ -238,3 +238,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `sync-driver-libs.ps1` vẫn nhận Destination và Check. `scripts/DriverBundle/Sync.cs` kiểm tất cả đích trước khi thay DLL, không tự thêm file hay thay dependency ngoài. Bốn DLL gốc giữ lựa chọn lấy Sharp7 và Ports qua NuGet. Driver mới kiểm tra đầy đủ runtime. Chặn khi hash, dependency hoặc phiên bản không phù hợp.
 - `./scripts/test-sync.ps1` chạy dưới artifacts, đạt 11 / 0 / 0 ca lỗi, gồm rollback khi file thứ hai bị khóa trên Windows. Cập nhật và kiểm lại 10 DLL, gọi trực tiếp PowerShell qua đường dẫn tương đối có khoảng trắng, xác nhận Check không ghi và thiếu dependency ở đích sau không thay đổi đích trước. Không đồng bộ lên dự án thật. Kế tiếp rà soát trước bàn giao.
+
+
+### Hạn giao dịch khi xếp hàng và retry
+
+- `WireDeadlineTests` tái hiện 0 / 5 / 0 ca đầu, gồm chờ mở, chờ retry, mở lại, đọc trễ và ghi trả lời quá hạn. Đổi `WireSession` sang một hạn từ khi xếp hàng cho mỗi giao dịch. Chia phần còn lại cho các lần đọc có retry. Ghi không chia hạn, không xác nhận muộn và không gửi nếu đã hết hạn trong hàng đợi. Mỗi block trong batch vẫn là một giao dịch riêng.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter "FullyQualifiedName~WireDeadlineTests|FullyQualifiedName~Contract|FullyQualifiedName~Bacnet|FullyQualifiedName~FinsUdp|FullyQualifiedName~EtherNetIp|FullyQualifiedName~Logix|FullyQualifiedName~SessionTests"` đạt 298 / 0 / 0 sau bổ sung ca ghi khi xếp hàng. Tiếp theo kiểm tra lại consumer và toàn solution.
