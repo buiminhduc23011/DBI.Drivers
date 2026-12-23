@@ -6,7 +6,7 @@ function Invoke-DriverDotNet {
 }
 
 function Get-DriverBuildContext {
-    param([string]$RuntimeIdentifier)
+    param([string]$RuntimeIdentifier, [switch]$ForSync)
     $sdk = (& dotnet --version)
     if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the .NET SDK.' }
     if (-not $RuntimeIdentifier) {
@@ -16,6 +16,7 @@ function Get-DriverBuildContext {
     if ($RuntimeIdentifier -notmatch '^(win-(x86|x64|arm64)|linux(-musl)?-(arm|arm64|x64)|osx-(arm64|x64))$') {
         throw "Unsupported runtime identifier: $RuntimeIdentifier"
     }
+    if ($ForSync) { return @([string]$RuntimeIdentifier, [string]$sdk) }
     $commit = (& git rev-parse --verify HEAD)
     if ($LASTEXITCODE -ne 0) { throw 'A Git checkout is required for source provenance.' }
     $changes = @(& git status --porcelain --untracked-files=normal)

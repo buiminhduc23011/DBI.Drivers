@@ -232,3 +232,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `samples/DllConsumer`, `scripts/test-dll-consumer.ps1`. Dùng HintPath cho các DLL từ Mitsubishi, FactoryIO và FactoryIO.Modbus, không có ProjectReference hoặc PackageReference. Kiểm tra SHA-256 từng DLL copy ra thư mục riêng. Luồng mô phỏng cảm biến qua Web API, FX5U M101, băng tải và AO0 Modbus 2.5 đã chạy thành công.
 - `./scripts/test-dll-consumer.ps1` build 0 lỗi, 0 cảnh báo, kiểm hash và assembly reference trong 23 / 0 / 0 thư mục độc lập. Chưa thử cài ứng dụng bên ngoài. Tiếp theo thử đồng bộ nhiều thư mục giả.
+
+
+### Kiểm tra trước khi đồng bộ
+
+- `sync-driver-libs.ps1` vẫn nhận Destination và Check. `scripts/DriverBundle/Sync.cs` kiểm tất cả đích trước khi thay DLL, không tự thêm file hay thay dependency ngoài. Bốn DLL gốc giữ lựa chọn lấy Sharp7 và Ports qua NuGet. Driver mới kiểm tra đầy đủ runtime. Chặn khi hash, dependency hoặc phiên bản không phù hợp.
+- `./scripts/test-sync.ps1` chạy dưới artifacts, đạt 11 / 0 / 0 ca lỗi, gồm rollback khi file thứ hai bị khóa trên Windows. Cập nhật và kiểm lại 10 DLL, gọi trực tiếp PowerShell qua đường dẫn tương đối có khoảng trắng, xác nhận Check không ghi và thiếu dependency ở đích sau không thay đổi đích trước. Không đồng bộ lên dự án thật. Kế tiếp rà soát trước bàn giao.

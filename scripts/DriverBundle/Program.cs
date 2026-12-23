@@ -2,6 +2,14 @@ using DriverBundle;
 
 try
 {
+    if (args.Length >= 3 && args[0] is "sync" or "check-sync" or "test-sync")
+    {
+        var local = new BuildContext(args[1], args[2], "", true);
+        var syncPlans = Build.Plans(local);
+        if (args[0] == "test-sync") Console.WriteLine(SyncChecks.Run(syncPlans));
+        else Sync.Run(syncPlans, args.Skip(3), args[0] == "check-sync");
+        return 0;
+    }
     if (args.Length < 5) throw new ArgumentException("Run the PowerShell entry point in the repository.");
     var context = new BuildContext(args[1], args[2], args[3], bool.Parse(args[4]));
     if (context.Commit.Length is not (40 or 64) || !context.Commit.All(char.IsAsciiHexDigit))

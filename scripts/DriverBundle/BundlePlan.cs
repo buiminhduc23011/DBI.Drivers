@@ -71,6 +71,7 @@ internal sealed class BundlePlan(string id, string version, BuildContext build)
     readonly List<Library> _libraries = [];
     public string Id => id;
     public string Version => version;
+    public string RuntimeIdentifier => build.Rid;
     public string Module => Id["DBI.Drivers.".Length..];
     public IEnumerable<BundleFile> Assets => _assets.Values.Select(a => a.Info);
     public byte[] Contents(string name) => _assets[name].Content;
