@@ -173,3 +173,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `SessionGate` quản lý truy cập tuần tự cho SDK có transport riêng, cho phép đóng phiên, giới hạn chờ, hủy toàn bộ khi dispose và giữ trạng thái hợp lệ nếu callback thu hồi lỗi. Không đổi hợp đồng driver cũ.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~SessionGateTests|FullyQualifiedName~Contract"` đạt 121 / 0 / 0. Cần xác minh đường hủy trong SDK từng hãng. Tiếp theo tích hợp Beckhoff ADS.
+
+### Beckhoff TwinCAT ADS
+
+- `BeckhoffClient`, `AdsTag`, `AdsWatch`, `samples/BeckhoffLoopback` và `BeckhoffTests`. Router loopback tự kiểm tra AMS và handle khác nhau từng phiên. Lượt đầu 16 / 6 / 0 do peer chưa xử lý Sum Delete và Sum Write khi SDK thu hồi tài nguyên, SDK ném lỗi Dispose sau khi socket đã đứt. Đã sửa, giới hạn thời gian thu hồi và kiểm tra đổi phiên bản symbol.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Beckhoff` sau bổ sung hủy ghi và tràn hàng đợi đạt 24 / 0 / 0 mỗi lượt, 4 lượt liên tiếp. Kiểm tra cây package, build 0 cảnh báo. `dotnet run --project samples/BeckhoffLoopback -c Release` nhận 43 sau hai phiên, báo một khoảng gián đoạn. Cần kiểm chứng router thật và thời gian đóng của SDK. Tiếp theo Fatek FBs.

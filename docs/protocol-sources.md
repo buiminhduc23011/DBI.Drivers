@@ -123,3 +123,12 @@ Tra cứu 23-12-2026. [Magelis XBT G/XBT GT Modbus TCP/IP driver 35007091 03](ht
 | [M262 EIO0000003651.15, 10/2026](https://download.se.com/files?p_Doc_Ref=EIO0000003651&p_enDocType=User+guide) | tr. 17, 43, 130, 188, 200–202, 208 |
 
 Dùng ví dụ offset 2, length 3 đọc %MW2..4. Giới hạn profile ở server thường. Không suy diễn mapping động theo tên model.
+
+## Beckhoff TwinCAT ADS
+
+Tra cứu 23-12-2026. Các mục InfoSys dạng HTML không đánh số trang, phiên bản TwinCAT theo tiêu đề trang.
+
+- [TwinCAT 3, ADS device identification](https://infosys.beckhoff.com/content/1033/tc3_ads_intro/116159883.html) và [Structure AMS/TCP Packet](https://infosys.beckhoff.com/content/1033/tc3_grundlagen/115845259.html). [AMS Header](https://infosys.beckhoff.com/content/1033/tcadscommon/12440283915.html) và [ADS Read Write](https://infosys.beckhoff.com/content/1033/tcadscommon/12440300683.html) cho bố cục peer độc lập.
+- [Index-Group/Offset, TwinCAT ADS system services](https://infosys.beckhoff.com/content/1033/tcadscommon/12495372427.html) và [ADS sum command, đọc nhiều biến](https://infosys.beckhoff.com/content/1033/tcadsnetref/12466717579.html). Đối chiếu F003, F005, F006, F008, F009 và F080. [Add Device Notification](https://infosys.beckhoff.com/content/1033/tcadscommon/12440296075.html) và [Device Notification](https://infosys.beckhoff.com/content/1033/tcadscommon/12440299147.html) cho thời gian, mode và bản ghi mẫu. Simulator cũng xử lý F081/F086 mà SDK gửi khi thu hồi tài nguyên.
+- [Beckhoff.TwinCAT.Ads 8.0.123](https://www.nuget.org/packages/Beckhoff.TwinCAT.Ads/8.0.123) net8.0, XML của AdsClient, AmsPort.PlcRuntime_851, AdsReservedIndexGroup và NotificationSettings. Đã đọc License.md MIT trong các gói Ads, Ads.Abstractions, Ads.ConfigurationProviders và Ads.Server cùng phiên bản. Có yêu cầu chấp nhận giấy phép NuGet. Không đóng gói phần mềm TwinCAT hay router riêng.
+- `dotnet list DBI.Drivers.Beckhoff package --include-transitive` còn có System.Reactive 7.0.0, System.ComponentModel.Composition 8.0.0, System.Diagnostics.EventLog và System.ServiceProcess.ServiceController 8.0.1, Microsoft.Extensions.Configuration cùng Abstractions và Primitives 8.0.0, DependencyInjection.Abstractions 8.0.2, Logging.Abstractions 8.0.3, MIT.
