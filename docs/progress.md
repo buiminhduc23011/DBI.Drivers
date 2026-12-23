@@ -183,3 +183,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `FbsClient`, `FbsAddress`, `FbsFrame`, hai contract và `samples/FatekLoopback`. Vector từ phụ lục 1, giới hạn I/O theo cấu hình, kiểm tra lỗi LRC FF/FE lệnh 47 và chia đọc 257 bit, 65 word. `dotnet run --project samples/FatekLoopback -c Release` trả R13:R12 = 7FC410A5h và R14 = 1.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fbs` đạt 50 / 0 / 0. Cần FAT LRC và kích thước I/O thực tế. Tiếp theo xác định module MICREX của Fuji.
+
+### Fuji MICREX-SX SPH
+
+- `FujiSphModbusProfile`, `FujiSphTests`, `FujiSphContract`, `samples/FujiLoopback`. Chọn NP1L-ET1 hoặc CPU có Ethernet tích hợp và _C_emods2 trước khi định nghĩa các vùng cho phép. Tách đúng FC, vùng quyền khác nhau và trần 125/123. `dotnet run --project samples/FujiLoopback -c Release` trả 12.5 và True.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~FujiSph|FullyQualifiedName~ModbusProfile"` đạt 44 / 0 / 0. Chưa kiểm tra FB thật, không suy diễn bảng địa chỉ native hay cập nhật sau FEH321b. Tiếp theo BACnet/IP unicast.

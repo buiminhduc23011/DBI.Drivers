@@ -7,6 +7,7 @@
     <Project Path="samples/FactoryIOLoopback/FactoryIOLoopback.csproj" />
     <Project Path="samples/FactoryIOModbusLoopback/FactoryIOModbusLoopback.csproj" />
     <Project Path="samples/FatekLoopback/FatekLoopback.csproj" />
+    <Project Path="samples/FujiLoopback/FujiLoopback.csproj" />
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
     <Project Path="samples/InovanceLoopback/InovanceLoopback.csproj" />
     <Project Path="samples/KeyenceLoopback/KeyenceLoopback.csproj" />

@@ -35,3 +35,5 @@ Profile có thể hạ trần số điểm bằng `IModbusProfile.Limits`. [Delt
 Xem [profile Inovance H3U, H5U và AM](inovance.md) trong cùng DLL. Profile kiểm tra địa chỉ và quyền truy cập trước khi gọi adapter.
 
 Xem [Schneider Modicon](schneider.md) để chọn CPU, địa chỉ IEC hoặc tham chiếu 0x/4x trong cùng DLL.
+
+Xem [Fuji MICREX-SX SPH](fuji.md) để khai báo các vùng ứng dụng cho FB _C_emods2 qua TCP.
