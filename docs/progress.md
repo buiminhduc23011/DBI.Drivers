@@ -249,3 +249,7 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 ### Consumer tương thích ở lần rà soát cuối
 
 - Giới hạn số tiến trình build đồng thời trong `scripts/test-legacy-consumer.ps1` khi solution đã có 48 project. Chạy lại với PowerShell, hai lần Legacy consumer OK, SHA-256 của consumer giữ nguyên, build 0 lỗi và 0 cảnh báo. Kiểm tra `dotnet list DBI.Drivers.slnx package --vulnerable --include-transitive --no-restore` trên 48 project không trả package có cảnh báo tại thời điểm chạy. Đã chạy 24 / 0 / 0 sample trong solution. Còn kiểm tra lại Release và tài liệu bàn giao.
+
+### Hướng dẫn đóng gói và chọn dependency
+
+- Thêm `docs/packaging.md` mô tả file, phiên bản, cách kiểm hash, test tương thích và quy tắc đồng bộ. Chạy `./scripts/package-drivers.ps1 -RuntimeIdentifier linux-x64` và lặp lại với `-Check`. Hai lần đạt kiểm tra 23 module, 191 file và các gói NuGet, gồm thư viện native của Ports. Đây là kiểm tra đóng gói trên Windows, chưa thực thi trên Linux. Bước tiếp theo là kiểm tra nguồn sạch và bảng tổng hợp.
