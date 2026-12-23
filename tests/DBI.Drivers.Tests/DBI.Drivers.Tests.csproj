@@ -15,6 +15,7 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <Compile Include="../../samples/FanucLoopback/SimulatedFocas.cs" Link="Loopback/SimulatedFocas.cs" />
     <PackageReference Include="MQTTnet.Server" Version="5.2.0.1603" />
     <Compile Include="../../samples/MqttLoopback/MqttBroker.cs" Link="Loopback/MqttBroker.cs" />
     <PackageReference Include="BACnet" Version="4.0.0" />
@@ -45,5 +46,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.Fatek\DBI.Drivers.Fatek.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Bacnet\DBI.Drivers.Bacnet.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Mqtt\DBI.Drivers.Mqtt.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Fanuc\DBI.Drivers.Fanuc.csproj" />
   </ItemGroup>
 </Project>

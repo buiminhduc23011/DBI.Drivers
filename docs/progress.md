@@ -203,3 +203,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `MqttTopicClient`, `MqttTransport`, `MqttConfiguration`, `MqttTests` và `samples/MqttLoopback`. Lượt đầu 21 / 3 / 0 do broker xếp SUBACK theo QoS giảm dần và test đóng trước PUBCOMP. Sắp xếp yêu cầu, giữ kiểm tra từng kết quả, đồng bộ với peer rồi mới ngắt. Kiểm tra ID, từ chối QoS 2, phiên lưu lâu dài và kết nối lại có giới hạn.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Mqtt` đạt 40 / 0 / 0, lặp thêm 3 lượt cùng kết quả. `dotnet list DBI.Drivers.Mqtt package --include-transitive` và lệnh tương ứng cho sample khớp. `dotnet run --project samples/MqttLoopback -c Release` trả 21.5 qua TLS, giữ phiên và một đăng ký. Chưa FAT với broker đích, chưa lưu bền giao dịch sau khi dừng tiến trình. Tiếp theo FANUC FOCAS.
+
+### FANUC FOCAS2 và kiểm tra pha 5
+
+- `FocasClient`, `FocasWorker`, `FocasNativeSdk`, `FocasTests` và `samples/FanucLoopback`. Đọc thông tin CNC để xác nhận 0i-D/F M/T trước các lệnh trạng thái và S/F. `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Focas` đạt 34 / 0 / 0 và 4 lượt lặp lại, sau đó thêm 1 ca hủy trong hàng đợi vào bộ test toàn solution. `dotnet run --project samples/FanucLoopback -c Release` trả run 3, S 2470, F 1200.
+- `./scripts/test-focas-abi.ps1` biên dịch DLL giả từ C và chạy thành công trên x86 và x64 (.NET 8.0.34). Không có SDK hãng. Native call không hỗ trợ hủy trực tiếp, sẽ thu hồi handle trên cùng luồng sau khi SDK trả về. Cần giấy phép, phần mềm và thiết bị thật để FAT.
+- Kiểm tra solution đủ 4 lệnh có giới hạn MSBuild -m:4 đạt 909 / 0 / 0, 0 lỗi và 0 cảnh báo build. `dotnet list DBI.Drivers.Fanuc package --include-transitive` không có package ngoài. Tiếp theo đóng gói, đồng bộ giả lập và kiểm tra consumer.

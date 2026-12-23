@@ -2,7 +2,7 @@
 
 Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng chứng. Firmware chưa xác nhận nếu không ghi riêng. [Nguồn](protocol-sources.md) và [nhật ký](progress.md) ghi căn cứ, kết quả chạy và hạn chế. Không tự suy từ enum, tên dòng máy hay ví dụ của giao thức khác.
 
-| Pha | Phạm vi cần xác minh | Trạng thái ban đầu |
+| Pha | Phạm vi cần xác minh | Trạng thái hiện tại |
 | --- | --- | --- |
 | 1 | [Core](drivers/core.md), [FX5U](drivers/mitsubishi.md) Ethernet tích hợp 3E TCP binary 0401/1401 bit và word, [0403 cấp thấp](drivers/mcprotocol.md) | Đã kiểm thử mô phỏng |
 | 1 | [FX3U-ENET-ADP 1E, FX5U ASCII TCP và binary UDP, Q03UDVCPU, L02CPU và R04CPU với module rời 3E/4E binary TCP](drivers/mitsubishi.md) | Đã kiểm thử mô phỏng |
@@ -32,7 +32,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 5 | [Fuji MICREX-SX SPH, NP1L-ET1 và CPU E](drivers/fuji.md) qua Modbus TCP | Đã kiểm thử mô phỏng |
 | 5 | [BACnet/IP trực tiếp, RPM, COV và priority](drivers/bacnet.md) | Đã kiểm thử mô phỏng |
 | 5 | [MQTT 3.1.1 và 5, TLS, QoS 0..2 và phiên](drivers/mqtt.md) | Đã kiểm thử mô phỏng |
-| 5 | Fanuc | Chưa triển khai |
+| 5 | [FANUC 0i-D/F FOCAS2 M/T một path, chỉ đọc](drivers/fanuc.md) | Đã kiểm thử mô phỏng, cả ABI x86/x64 |
+| 5 | FANUC, chạy SDK chính hãng | Bị chặn, cần SDK được cấp phép và môi trường CNC được duyệt |
 
 ## Mức bằng chứng
 
