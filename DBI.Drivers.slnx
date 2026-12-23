@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/samples/">
+    <Project Path="samples/BacnetLoopback/BacnetLoopback.csproj" />
     <Project Path="samples/BeckhoffLoopback/BeckhoffLoopback.csproj" />
     <Project Path="samples/CnetLoopback/CnetLoopback.csproj" />
     <Project Path="samples/DeltaLoopback/DeltaLoopback.csproj" />
@@ -26,6 +27,7 @@
     <Project Path="tests/DBI.Drivers.Tests/DBI.Drivers.Tests.csproj" />
   </Folder>
   <Project Path="DBI.Drivers.AllenBradley/DBI.Drivers.AllenBradley.csproj" />
+  <Project Path="DBI.Drivers.Bacnet/DBI.Drivers.Bacnet.csproj" />
   <Project Path="DBI.Drivers.Beckhoff/DBI.Drivers.Beckhoff.csproj" />
   <Project Path="DBI.Drivers.Core/DBI.Drivers.Core.csproj" />
   <Project Path="DBI.Drivers.Delta.PLC/DBI.Drivers.Delta.PLC.csproj" />

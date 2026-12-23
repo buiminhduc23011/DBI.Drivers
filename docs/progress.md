@@ -193,3 +193,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `Core/Contracts.cs` cho phép mở rộng record PlcError để giữ thông tin như lớp lỗi và nguyên nhân Abort/Reject của BACnet. Không thay đổi chữ ký khởi tạo hoặc 4 DLL nền.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ProtocolErrorTests|FullyQualifiedName~Contract"` đạt 146 / 0 / 0. Bổ sung kiểm tra từ kết quả đọc đến exception. Bước tới là kiểm chứng BACnet/IP với stack độc lập.
+
+### BACnet/IP unicast
+
+- `BacnetIpClient`, `BacnetReader`, `BacnetWriter`, `BacnetCovSubscription`. Vector từ tài liệu, lỗi theo thuộc tính, tách từng nhóm, priority, gia hạn, sai địa chỉ UDP và hủy sau gửi. `samples/BacnetLoopback` dùng stack độc lập qua cổng động, `dotnet run --project samples/BacnetLoopback -c Release` trả 17.5 → 21.5 ưu tiên 8. Kiểm tra cây package sample không có thư viện native.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Bacnet` đạt 56 / 0 / 0 mỗi lượt, 3 lượt. Chưa kiểm thử thiết bị, không có segmentation hoặc COV có xác nhận. Tiếp theo MQTT.

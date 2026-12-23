@@ -30,7 +30,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 5 | [Beckhoff TwinCAT 3 ADS](drivers/beckhoff.md) | Đã kiểm thử mô phỏng |
 | 5 | [FATEK FBs-20MC, FBs-CBE và serial](drivers/fatek.md) | Đã kiểm thử mô phỏng |
 | 5 | [Fuji MICREX-SX SPH, NP1L-ET1 và CPU E](drivers/fuji.md) qua Modbus TCP | Đã kiểm thử mô phỏng |
-| 5 | BACnet, MQTT, Fanuc | Chưa triển khai |
+| 5 | [BACnet/IP trực tiếp, RPM, COV và priority](drivers/bacnet.md) | Đã kiểm thử mô phỏng |
+| 5 | MQTT, Fanuc | Chưa triển khai |
 
 ## Mức bằng chứng
 

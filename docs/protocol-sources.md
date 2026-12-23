@@ -147,3 +147,11 @@ Tra cứu 23-12-2026. [Fuji Electric FAQ 1470](https://faq.fujielectric.com/faq/
 
 - Căn cứ triển khai là [User’s Manual MODBUS_TCP FB for SX-Programmer Expert FEH321b, 09/2018](https://www.fujifactoryautomation.com/datasheet/fujifactoryautomation/FE_8685A4F8.pdf) qua nhà phân phối. §1-1, 1-2-2, 2-1 xác nhận SPH300/2000/3000, NP1L-ET1 V2037+, CPU Ethernet hậu tố E, Expert V3.5.3+. §2-2-5 tr. 2-9..2-14 cho trần request. §2-3-1, 2-3-4 và 2-3-5 tr. 2-19..2-30 cho FB slave _C_emods2, cổng, ID, FC01..06/15/16, địa chỉ do chương trình xử lý.
 - Vector độc lập từ sơ đồ trường tr. 2-25..2-30 với trạm 7, offset 100, 2 word 4148h và 0000h, coil 33 và offset cuối 65535. Mã lỗi 83 02 theo Modbus Application Protocol V1.1b3 §7. Các số cụ thể là dữ liệu giả lập của ứng dụng, không phải vùng nhà máy của PLC.
+
+## BACnet/IP
+
+Tra cứu 23-12-2026.
+
+- [ASHRAE 135-1995 Addendum a](https://bacnet.org/wp-content/uploads/sites/4/2022/08/Add-1995-135a.pdf) J.2.11, Original-Unicast-NPDU, 81 0A và độ dài toàn bản tin. [Sample BACnet Messages, 27-10-1998](https://bacnet.org/wp-content/uploads/sites/4/2022/08/Encoding.pdf) tr. 9–14, 20–24, 29–32, 38–40, ReadProperty, RPM, WriteProperty, Error, Reject và Abort. Tái lập các trường APDU trong test Analog Input 1, REAL 46.4, status, units và Binary Output 1 ưu tiên 7. Đổi lớp liên kết thành B/IP và không bật segmented-response-accepted.
+- [ASHRAE 135-2008 Addendum h](https://bacnet.org/wp-content/uploads/sites/4/2022/08/Add-135-2008h.pdf) 135-2008h-6, §13.14.2 quy tắc bỏ hai trường khi hủy. [BTL Implementation Guidelines v0.50, 25-04-2022](https://btl.org/wp-content/uploads/sites/3/2022/08/btl_implementation_guideline-1.pdf) §§5.7, 7.1, 7.20, 7.24–25, 8.5–6 về APDU, phản hồi từng thuộc tính, lifetime và priority 6. [Chipkin SubscribeCOV](https://docs.chipkin.com/protocols/bacnet/services/subscribe-cov/) và [UnconfirmedCOVNotification](https://docs.chipkin.com/protocols/bacnet/services/unconfirmed-cov-notification/), các mục How It Works, bản web không đánh trang.
+- Codec đối chiếu độc lập [BACnet 4.0.0](https://www.nuget.org/packages/BACnet/4.0.0), net8.0 MIT. Simulator dùng APDU và Services của thư viện cho request, ACK, error và COV qua UDP loopback riêng. Phụ thuộc bắc cầu Microsoft.Extensions.Logging.Abstractions 8.0.3 và DependencyInjection.Abstractions 8.0.2 MIT. Không thêm ba package này vào client BACnet.

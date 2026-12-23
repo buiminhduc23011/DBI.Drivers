@@ -15,6 +15,8 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <PackageReference Include="BACnet" Version="4.0.0" />
+    <Compile Include="../../samples/BacnetLoopback/BacnetPeer.cs" Link="Loopback/BacnetPeer.cs" />
     <Compile Include="../../samples/BeckhoffLoopback/AdsPeer.cs" Link="Loopback/AdsPeer.cs" />
     <Compile Include="../../samples/FactoryIOLoopback/FactoryIOPeer.cs" Link="Loopback/FactoryIOPeer.cs" />
     <Compile Include="../../samples/Fx5uLoopback/Fx5uSimulator.cs" Link="Loopback/Fx5uSimulator.cs" />
@@ -39,5 +41,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.Panasonic\DBI.Drivers.Panasonic.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Beckhoff\DBI.Drivers.Beckhoff.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Fatek\DBI.Drivers.Fatek.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Bacnet\DBI.Drivers.Bacnet.csproj" />
   </ItemGroup>
 </Project>
