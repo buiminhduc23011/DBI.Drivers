@@ -188,3 +188,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `FujiSphModbusProfile`, `FujiSphTests`, `FujiSphContract`, `samples/FujiLoopback`. Chọn NP1L-ET1 hoặc CPU có Ethernet tích hợp và _C_emods2 trước khi định nghĩa các vùng cho phép. Tách đúng FC, vùng quyền khác nhau và trần 125/123. `dotnet run --project samples/FujiLoopback -c Release` trả 12.5 và True.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~FujiSph|FullyQualifiedName~ModbusProfile"` đạt 44 / 0 / 0. Chưa kiểm tra FB thật, không suy diễn bảng địa chỉ native hay cập nhật sau FEH321b. Tiếp theo BACnet/IP unicast.
+
+### Lỗi thiết bị nhiều thành phần
+
+- `Core/Contracts.cs` cho phép mở rộng record PlcError để giữ thông tin như lớp lỗi và nguyên nhân Abort/Reject của BACnet. Không thay đổi chữ ký khởi tạo hoặc 4 DLL nền.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter "FullyQualifiedName~ProtocolErrorTests|FullyQualifiedName~Contract"` đạt 146 / 0 / 0. Bổ sung kiểm tra từ kết quả đọc đến exception. Bước tới là kiểm chứng BACnet/IP với stack độc lập.

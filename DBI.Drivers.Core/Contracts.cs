@@ -27,7 +27,8 @@ public sealed record PlcStringOptions(PlcEncoding Encoding = PlcEncoding.Ascii, 
 public sealed record PlcTagRequest(string Id, string Address, PlcDataType DataType, int Count = 1,
     ByteOrder ByteOrder = ByteOrder.Device, WordOrder WordOrder = WordOrder.Device, PlcStringOptions? Text = null);
 
-public sealed record PlcError(PlcErrorKind Kind, string Message, uint? NativeCode = null);
+/// <summary>Protocols may add structured details such as a native error class or response type.</summary>
+public record PlcError(PlcErrorKind Kind, string Message, uint? NativeCode = null);
 
 public sealed record PlcReadResult<T>(string Id, T? Value, PlcQuality Quality, PlcError? Error,
     DateTimeOffset TimestampUtc, TimestampSource TimestampSource = TimestampSource.Client)
