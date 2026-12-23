@@ -209,3 +209,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 - `FocasClient`, `FocasWorker`, `FocasNativeSdk`, `FocasTests` và `samples/FanucLoopback`. Đọc thông tin CNC để xác nhận 0i-D/F M/T trước các lệnh trạng thái và S/F. `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Focas` đạt 34 / 0 / 0 và 4 lượt lặp lại, sau đó thêm 1 ca hủy trong hàng đợi vào bộ test toàn solution. `dotnet run --project samples/FanucLoopback -c Release` trả run 3, S 2470, F 1200.
 - `./scripts/test-focas-abi.ps1` biên dịch DLL giả từ C và chạy thành công trên x86 và x64 (.NET 8.0.34). Không có SDK hãng. Native call không hỗ trợ hủy trực tiếp, sẽ thu hồi handle trên cùng luồng sau khi SDK trả về. Cần giấy phép, phần mềm và thiết bị thật để FAT.
 - Kiểm tra solution đủ 4 lệnh có giới hạn MSBuild -m:4 đạt 909 / 0 / 0, 0 lỗi và 0 cảnh báo build. `dotnet list DBI.Drivers.Fanuc package --include-transitive` không có package ngoài. Tiếp theo đóng gói, đồng bộ giả lập và kiểm tra consumer.
+
+
+### Kiểm tra giao diện native độc lập
+
+- `tests/FocasInterop` và `scripts/test-focas-abi.ps1` tách khỏi test mặc định để không yêu cầu MSVC khi build solution. Chạy lại `./scripts/test-focas-abi.ps1` trên mã cuối, cả x64 lẫn x86 đều đạt, 0 cảnh báo. `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter FullyQualifiedName~Focas` đạt 35 / 0 / 0. Chưa kiểm tra SDK chính hãng. Tiếp theo kiểm kê license và runtime theo module.
