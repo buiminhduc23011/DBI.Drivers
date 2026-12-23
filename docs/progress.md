@@ -214,3 +214,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 ### Kiểm tra giao diện native độc lập
 
 - `tests/FocasInterop` và `scripts/test-focas-abi.ps1` tách khỏi test mặc định để không yêu cầu MSVC khi build solution. Chạy lại `./scripts/test-focas-abi.ps1` trên mã cuối, cả x64 lẫn x86 đều đạt, 0 cảnh báo. `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter FullyQualifiedName~Focas` đạt 35 / 0 / 0. Chưa kiểm tra SDK chính hãng. Tiếp theo kiểm kê license và runtime theo module.
+
+
+### README của bốn gói cũ
+
+- Thay ví dụ địa chỉ mạng và cổng thật trong README cũ bằng cổng loopback động hoặc DB mô phỏng. Sửa tên API, kiểu trả về, lưu ý phiên bản và phạm vi đối chiếu. Không đổi code trong bước này.
+- `dotnet pack DBI.Drivers.slnx -c Release --no-build` với thư mục tạm riêng tạo 23 nupkg. `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter FullyQualifiedName~LegacyTests` đạt 5 / 0 / 0. `dotnet run --project samples/<tên> -c Release --no-build` cho ModbusLoopback, DeltaLoopback, OmronTcpLoopback và SiemensBlocks đều thành công. Cần kiểm tra nội dung phân phối và DLL phụ thuộc theo RID.
