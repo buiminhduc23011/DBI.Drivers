@@ -178,3 +178,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `BeckhoffClient`, `AdsTag`, `AdsWatch`, `samples/BeckhoffLoopback` và `BeckhoffTests`. Router loopback tự kiểm tra AMS và handle khác nhau từng phiên. Lượt đầu 16 / 6 / 0 do peer chưa xử lý Sum Delete và Sum Write khi SDK thu hồi tài nguyên, SDK ném lỗi Dispose sau khi socket đã đứt. Đã sửa, giới hạn thời gian thu hồi và kiểm tra đổi phiên bản symbol.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Beckhoff` sau bổ sung hủy ghi và tràn hàng đợi đạt 24 / 0 / 0 mỗi lượt, 4 lượt liên tiếp. Kiểm tra cây package, build 0 cảnh báo. `dotnet run --project samples/BeckhoffLoopback -c Release` nhận 43 sau hai phiên, báo một khoảng gián đoạn. Cần kiểm chứng router thật và thời gian đóng của SDK. Tiếp theo Fatek FBs.
+
+### FATEK FBs-20MC
+
+- `FbsClient`, `FbsAddress`, `FbsFrame`, hai contract và `samples/FatekLoopback`. Vector từ phụ lục 1, giới hạn I/O theo cấu hình, kiểm tra lỗi LRC FF/FE lệnh 47 và chia đọc 257 bit, 65 word. `dotnet run --project samples/FatekLoopback -c Release` trả R13:R12 = 7FC410A5h và R14 = 1.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Fbs` đạt 50 / 0 / 0. Cần FAT LRC và kích thước I/O thực tế. Tiếp theo xác định module MICREX của Fuji.

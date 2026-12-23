@@ -6,6 +6,7 @@
     <Project Path="samples/EtherNetIpLoopback/EtherNetIpLoopback.csproj" />
     <Project Path="samples/FactoryIOLoopback/FactoryIOLoopback.csproj" />
     <Project Path="samples/FactoryIOModbusLoopback/FactoryIOModbusLoopback.csproj" />
+    <Project Path="samples/FatekLoopback/FatekLoopback.csproj" />
     <Project Path="samples/Fx5uLoopback/Fx5uLoopback.csproj" />
     <Project Path="samples/InovanceLoopback/InovanceLoopback.csproj" />
     <Project Path="samples/KeyenceLoopback/KeyenceLoopback.csproj" />
@@ -30,6 +31,7 @@
   <Project Path="DBI.Drivers.EtherNetIP/DBI.Drivers.EtherNetIP.csproj" />
   <Project Path="DBI.Drivers.FactoryIO.Modbus/DBI.Drivers.FactoryIO.Modbus.csproj" />
   <Project Path="DBI.Drivers.FactoryIO/DBI.Drivers.FactoryIO.csproj" />
+  <Project Path="DBI.Drivers.Fatek/DBI.Drivers.Fatek.csproj" />
   <Project Path="DBI.Drivers.Keyence/DBI.Drivers.Keyence.csproj" />
   <Project Path="DBI.Drivers.LS/DBI.Drivers.LS.csproj" />
   <Project Path="DBI.Drivers.McProtocol/DBI.Drivers.McProtocol.csproj" />

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Authors>DBI Team</Authors>
+    <Company>DBI</Company>
+    <Description>FATEK FBs-20MC ASCII protocol over serial streams and FBs-CBE TCP.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/buiminhduc23011/DBI.Drivers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DBI.Drivers.Core/DBI.Drivers.Core.csproj" />
+    <None Include="../docs/drivers/fatek.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>

@@ -38,5 +38,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.LS\DBI.Drivers.LS.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Panasonic\DBI.Drivers.Panasonic.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Beckhoff\DBI.Drivers.Beckhoff.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Fatek\DBI.Drivers.Fatek.csproj" />
   </ItemGroup>
 </Project>
