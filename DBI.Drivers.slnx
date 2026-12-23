@@ -16,6 +16,7 @@
     <Project Path="samples/LsLoopback/LsLoopback.csproj" />
     <Project Path="samples/ModbusLoopback/ModbusLoopback.csproj" />
     <Project Path="samples/ModbusProfileLoopback/ModbusProfileLoopback.csproj" />
+    <Project Path="samples/MqttLoopback/MqttLoopback.csproj" />
     <Project Path="samples/OmronLoopback/OmronLoopback.csproj" />
     <Project Path="samples/OmronTcpLoopback/OmronTcpLoopback.csproj" />
     <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
@@ -42,6 +43,7 @@
   <Project Path="DBI.Drivers.Modbus.Profiles/DBI.Drivers.Modbus.Profiles.csproj" />
   <Project Path="DBI.Drivers.Modbus.Server/DBI.Drivers.Modbus.Server.csproj" />
   <Project Path="DBI.Drivers.Modbus/DBI.Drivers.Modbus.csproj" />
+  <Project Path="DBI.Drivers.Mqtt/DBI.Drivers.Mqtt.csproj" />
   <Project Path="DBI.Drivers.Omron.Fins/DBI.Drivers.Omron.Fins.csproj" />
   <Project Path="DBI.Drivers.Omron/DBI.Drivers.Omron.csproj" />
   <Project Path="DBI.Drivers.OpcUa/DBI.Drivers.OpcUa.csproj" />

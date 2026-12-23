@@ -198,3 +198,8 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `BacnetIpClient`, `BacnetReader`, `BacnetWriter`, `BacnetCovSubscription`. Vector từ tài liệu, lỗi theo thuộc tính, tách từng nhóm, priority, gia hạn, sai địa chỉ UDP và hủy sau gửi. `samples/BacnetLoopback` dùng stack độc lập qua cổng động, `dotnet run --project samples/BacnetLoopback -c Release` trả 17.5 → 21.5 ưu tiên 8. Kiểm tra cây package sample không có thư viện native.
 - `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Bacnet` đạt 56 / 0 / 0 mỗi lượt, 3 lượt. Chưa kiểm thử thiết bị, không có segmentation hoặc COV có xác nhận. Tiếp theo MQTT.
+
+### MQTT 3.1.1 và 5
+
+- `MqttTopicClient`, `MqttTransport`, `MqttConfiguration`, `MqttTests` và `samples/MqttLoopback`. Lượt đầu 21 / 3 / 0 do broker xếp SUBACK theo QoS giảm dần và test đóng trước PUBCOMP. Sắp xếp yêu cầu, giữ kiểm tra từng kết quả, đồng bộ với peer rồi mới ngắt. Kiểm tra ID, từ chối QoS 2, phiên lưu lâu dài và kết nối lại có giới hạn.
+- `dotnet test tests/DBI.Drivers.Tests -c Release --filter FullyQualifiedName~Mqtt` đạt 40 / 0 / 0, lặp thêm 3 lượt cùng kết quả. `dotnet list DBI.Drivers.Mqtt package --include-transitive` và lệnh tương ứng cho sample khớp. `dotnet run --project samples/MqttLoopback -c Release` trả 21.5 qua TLS, giữ phiên và một đăng ký. Chưa FAT với broker đích, chưa lưu bền giao dịch sau khi dừng tiến trình. Tiếp theo FANUC FOCAS.

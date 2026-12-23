@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Authors>DBI Team</Authors>
+    <Company>DBI</Company>
+    <Description>Bounded MQTT 3.1.1 and 5 client with explicit topics, TLS and session recovery.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/buiminhduc23011/DBI.Drivers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DBI.Drivers.Core/DBI.Drivers.Core.csproj" />
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
+    <None Include="../docs/drivers/mqtt.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>

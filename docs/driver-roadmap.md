@@ -31,7 +31,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 5 | [FATEK FBs-20MC, FBs-CBE và serial](drivers/fatek.md) | Đã kiểm thử mô phỏng |
 | 5 | [Fuji MICREX-SX SPH, NP1L-ET1 và CPU E](drivers/fuji.md) qua Modbus TCP | Đã kiểm thử mô phỏng |
 | 5 | [BACnet/IP trực tiếp, RPM, COV và priority](drivers/bacnet.md) | Đã kiểm thử mô phỏng |
-| 5 | MQTT, Fanuc | Chưa triển khai |
+| 5 | [MQTT 3.1.1 và 5, TLS, QoS 0..2 và phiên](drivers/mqtt.md) | Đã kiểm thử mô phỏng |
+| 5 | Fanuc | Chưa triển khai |
 
 ## Mức bằng chứng
 

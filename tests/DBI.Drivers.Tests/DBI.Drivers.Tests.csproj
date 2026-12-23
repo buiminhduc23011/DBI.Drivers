@@ -15,6 +15,8 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <Using Include="Xunit" />
+    <PackageReference Include="MQTTnet.Server" Version="5.2.0.1603" />
+    <Compile Include="../../samples/MqttLoopback/MqttBroker.cs" Link="Loopback/MqttBroker.cs" />
     <PackageReference Include="BACnet" Version="4.0.0" />
     <Compile Include="../../samples/BacnetLoopback/BacnetPeer.cs" Link="Loopback/BacnetPeer.cs" />
     <Compile Include="../../samples/BeckhoffLoopback/AdsPeer.cs" Link="Loopback/AdsPeer.cs" />
@@ -42,5 +44,6 @@
     <ProjectReference Include="..\..\DBI.Drivers.Beckhoff\DBI.Drivers.Beckhoff.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Fatek\DBI.Drivers.Fatek.csproj" />
     <ProjectReference Include="..\..\DBI.Drivers.Bacnet\DBI.Drivers.Bacnet.csproj" />
+    <ProjectReference Include="..\..\DBI.Drivers.Mqtt\DBI.Drivers.Mqtt.csproj" />
   </ItemGroup>
 </Project>
