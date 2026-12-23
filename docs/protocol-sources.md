@@ -111,6 +111,19 @@ Tra cứu 23-12-2026. Chỉ dùng Modbus chuẩn. Các manual lập trình tiế
 - [H5U and Easy Series Programming and Application Guide A11, 05/2023](https://idea-tech.in/wp-content/uploads/2024/01/INOVANCE-AutoShop-H5U-and-Easy-Series-Programming-and-Application-Guide-ENGLISH-09-01-23.pdf) tr. 59 về D100/D101, §6.5 tr. 242–244 và §7.5 tr. 256. [H5U Series User Guide 19011517 A02](https://portal-file.inovance.com/owfile/ProdDoc/SC/19011517-SC/A02/19011517-SC_A02%E3%80%8AH5U%20Series%20Programmable%20Logic%20Controller%20User%20Guide%E3%80%8B-EN.pdf?response-content-disposition=attachment) §1 PDF tr. 6–8. Chỉ chọn ánh xạ nêu cho H5U.
 - [Medium-Sized PLC Programming Software 19010980 A00](https://idea-tech.in/wp-content/uploads/2020/04/INOVANCE-AM400AM600AC800-PLC-SOFTWARE-MANUAL-ENGLISH-20-4-20.pdf) bảng 1-2 tr. 9–10, §§3.4.4–3.4.8 tr. 137–143, §§3.6.3–3.6.6 tr. 152–157. 8192 coil Q, 65536 MW, FC31h..40h là lệnh HMI riêng. [AM600 Hardware Manual 19010853 A00](https://idea-tech.in/wp-content/uploads/2020/04/INOVANCE-AM600-PLC-HARDWARE-MANUAL-ENGLISH-20-4-20.pdf) §2.1.1 bảng tổng quan PDF tr. 14 có dấu x ở AM600-CPU1608TP nhưng bảng interface tr. 28 nêu Modbus trên CN1/CN3 và manual phần mềm bảng 1-2 ghi TCP và serial. Yêu cầu xác nhận firmware và cấu hình slave trên chính thiết bị trước FAT. AM610-CPU1608TP có cả hai trong các bảng.
 
+## Samkoon
+
+Tra cứu 23-12-2026. [Instruction Manual of Samkoon PLC, Shenzhen Samkoon, V1.0.0, 2020](https://www.samkoon.store/wp-content/uploads/2024/01/Samkoon-PLC-Manual.pdf), bảng 1.1.1 tr. 1 cho X/Y bát phân và ngoại lệ FGs-16MR/MT, bảng 2.1.2 tr. 19 cho thanh ghi, bảng 14.1.1–2 tr. 147–148 cho FC, offset thập phân và thứ tự word CV200, phụ lục từ tr. 252 cho thanh ghi hệ thống và số trạm COM. Bảng 14.1.1 không liệt kê X trong nhóm ghi nên chỉ đọc X bằng FC02. Giới hạn M và D theo bảng Modbus, hẹp hơn dải lập trình. Profile bảo vệ cả vùng từ 8000, kể cả địa chỉ chưa rõ quyền.
+
+Tham khảo cấu hình cổng từ nhà phân phối [FGs-32MT-AC](https://thdtech.com.vn/samkoon/plc-samkoon-fgs-32mt-ac) và [FAs-32MT-AC-E](https://factonation.com/products/plc/FAs-32MT-AC-E). Bảng địa chỉ lấy từ manual chung. Cần đối chiếu phiên bản firmware, vai trò slave/server, Unit ID TCP và thứ tự word D trên thiết bị.
+
+## Xinje
+
+Tra cứu 23-12-2026. Hai tài liệu của Wuxi Xinje lưu trên trang nhà phân phối.
+
+- [XD/XL series PLC User manual – Instruction, PD05 20190410 3.5](https://xinje.pl/wp-content/uploads/2021/05/XDXL-instruction-manual.pdf), PDF tr. 49 cho D1/D0, §6-2-3 và §6-2-4 tr. PDF 219–226 cho bảng địa chỉ XD3, XD5, XD5E, số bát phân, RTU, ASCII, khoảng nghỉ ≥10 ms và mẫu FC06 ghi D2. Bảng ghi FC02 không hỗ trợ trên PLC Xinje. X đọc bằng FC01.
+- [TCP/IP communication based on Ethernet, PD07 20240223EN 1.4.3](https://xinje.com.my/wp-content/uploads/2025/05/XD-XL-series-PLC-TCPIP-communication-manual.pdf), §3-2-1 đến §3-2-3 tr. 16–24, 33–34 cho server TCP, bảng XD3E và XD5E, module mở rộng và giới hạn lệnh. Dùng bảng địa chỉ và quy tắc bát phân cho X30, tức 0x5000 + 24. Ví dụ 16384 + 24 ở chú thích 7 không khớp bảng. Dùng giới hạn chung của adapter khi thấp hơn giới hạn hãng.
+
 ## Schneider Electric
 
 Tra cứu 23-12-2026. [Magelis XBT G/XBT GT Modbus TCP/IP driver 35007091 03](https://download.se.com/doc/35007091K01000/35007091_K01_000_03.pdf), tr. 16 cho 00001+i và 40001+i. [FAQ FA308725](https://www.se.com/us/en/faqs/FA308725/) ngày 05-07-2024 phân biệt bảng bit. [FAQ000209286](https://www.se.com/vn/en/faqs/FAQ000209286/) cập nhật 21-07-2026 cho M221 Unit ID 255, cú pháp IEC và thứ tự word.

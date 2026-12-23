@@ -28,6 +28,7 @@ public interface IModbusProfile
 
 internal interface IModbusTransportProfile
 {
+    int MinimumRtuGapMs => 0;
     void ValidateTransport(byte unit, ModbusSerialMode? mode);
 }
 

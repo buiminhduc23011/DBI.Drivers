@@ -1,4 +1,5 @@
 using DBI.Drivers.Core;
+using Window = DBI.Drivers.Modbus.Profiles.DeviceWindow;
 using static DBI.Drivers.Modbus.Profiles.ModbusArea;
 
 namespace DBI.Drivers.Modbus.Profiles;
@@ -78,16 +79,5 @@ public sealed class DeltaModbusProfile : IModbusProfile
             _ => throw PlcException.Address("Unknown or unsupported AS/AH device.")
         };
         return map.Resolve(area, i, bit, units, write);
-    }
-
-    readonly record struct Window(ModbusArea Table, int Offset, int EndExclusive, int First = 0, bool ReadOnly = false)
-    {
-        public ModbusPoint Resolve(string name, int i, bool bit, int units, bool write)
-        {
-            if (units < 1 || i < First || units > EndExclusive - i ||
-                bit != (Table is Coil or DiscreteInput) || write && ReadOnly)
-                throw PlcException.Address("Delta span, unit or permission is invalid.");
-            return new(Table, Offset + (i - First), name + First);
-        }
     }
 }

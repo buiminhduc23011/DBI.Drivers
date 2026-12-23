@@ -22,11 +22,15 @@ public sealed class ModbusSerialClient : ModbusProfileClient
         if (unitId is 0 or > 247) throw new ArgumentOutOfRangeException(nameof(unitId));
         if (baudRate is < 300 or > 12000000) throw new ArgumentOutOfRangeException(nameof(baudRate));
         if (!Enum.IsDefined(mode)) throw new ArgumentOutOfRangeException(nameof(mode));
-        (profile as IModbusTransportProfile)?.ValidateTransport(unitId, mode);
+        var transport = profile as IModbusTransportProfile;
+        transport?.ValidateTransport(unitId, mode);
         _mode = mode;
         // Serial Line V1.02 §2.5.1.1. Round up to whole milliseconds for Task.Delay.
         if (mode == ModbusSerialMode.Rtu)
-            InterFrame = TimeSpan.FromMilliseconds(baudRate > 19200 ? 2 : (38500 + baudRate - 1) / baudRate);
+        {
+            int gap = baudRate > 19200 ? 2 : (38500 + baudRate - 1) / baudRate;
+            InterFrame = TimeSpan.FromMilliseconds(Math.Max(gap, transport?.MinimumRtuGapMs ?? 0));
+        }
     }
 
     private protected override Task<byte[]> TransactAsync(WireExchange io, byte[] frame) =>

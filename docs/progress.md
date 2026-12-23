@@ -265,3 +265,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 - Dựng thêm ứng dụng tạm khai báo 23 PackageReference tại phiên bản chính xác. Dùng thư mục package mới và ánh xạ các gói DBI về nguồn cục bộ. Restore, build Release với `-warnaserror` và chạy thành công. Kiểm tra 23 hash nupkg từ cache và 23 DLL đầu ra. Cả hai cách dùng đều chạy luồng cảm biến Factory I/O → FX5U M101 → băng tải và AO0 bằng 2,5 trên simulator.
 - Chạy lại `./scripts/test-sync.ps1` đạt 11 / 0 / 0 ca lỗi, kiểm cập nhật và kiểm lại thành công trên các đích giả. `git diff --check 22c7bca HEAD` không phát hiện lỗi. Rà soát 389 file Git, không có DLL, tài liệu hãng tải xuống, chứng chỉ, khóa hoặc cấu hình máy cá nhân. Dọn file thử trong `artifacts/`, giữ gói ra và các file có sẵn. Không push, publish hay thay DLL ứng dụng.
 - [Mức nghiệm thu](driver-roadmap.md) dừng ở mô phỏng. Còn thiếu bảng mã MC của KV theo module và SDK FOCAS được cấp phép cho môi trường đích. Chưa xác minh firmware, kết nối thật, COM, scene trong ứng dụng Factory I/O hoặc điều kiện phân phối sản phẩm EtherNet/IP. Bước tiếp theo khi có căn cứ và được phép là xác nhận các cấu hình đó theo checklist FAT.
+
+### Samkoon và Xinje · 23-12-2026
+
+- Bổ sung [Samkoon](drivers/samkoon.md) và [Xinje](drivers/xinje.md) trong Modbus.Profiles. Dùng chung kiểm tra vùng với Delta. Khoảng nghỉ RTU của Xinje tối thiểu 10 ms. Xem [nguồn](protocol-sources.md#samkoon).
+- Build Release toàn solution đạt 0 lỗi, 0 cảnh báo. Test đạt 980 / 0 / 0, gồm 65 ca mới với bảng địa chỉ, giới hạn, quyền, khung TCP, RTU và ASCII trên peer giả. Ví dụ [SamkoonXinjeLoopback](../samples/SamkoonXinjeLoopback) kiểm tra D100 và M10 trong store cục bộ.
+- Đóng gói win-x64 và chạy lại với `-Check` đạt 23 module, 177 file. Chạy ví dụ từ các DLL trong bundle thành công. Chưa kiểm thử PLC hoặc đường truyền serial thật.

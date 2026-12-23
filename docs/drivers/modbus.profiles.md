@@ -34,6 +34,8 @@ Profile có thể hạ trần số điểm bằng `IModbusProfile.Limits`. [Delt
 
 Xem [profile Inovance H3U, H5U và AM](inovance.md) trong cùng DLL. Profile kiểm tra địa chỉ và quyền truy cập trước khi gọi adapter.
 
+Với [Samkoon FGs và FAs-32MT-AC-E](samkoon.md) hoặc [Xinje XD3, XD5, XD3E và XD5E](xinje.md), chọn đúng model. Cùng địa chỉ D100 ứng với HR40100 trên Samkoon và HR100 trên Xinje. Chạy `dotnet run --project samples/SamkoonXinjeLoopback -c Release` để xem cả hai trên server cục bộ.
+
 Xem [Schneider Modicon](schneider.md) để chọn CPU, địa chỉ IEC hoặc tham chiếu 0x/4x trong cùng DLL.
 
 Xem [Fuji MICREX-SX SPH](fuji.md) để khai báo các vùng ứng dụng cho FB _C_emods2 qua TCP.

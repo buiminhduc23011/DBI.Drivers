@@ -26,6 +26,8 @@ Mỗi dòng chỉ áp dụng cho CPU, module, giao thức và lệnh có bằng 
 | 4 | [XGT Cnet XGK, XGI, XGB](drivers/ls.md#cnet-serial) | Đã kiểm thử mô phỏng |
 | 5 | [Panasonic FP0R, FP-X, FP7 MEWTOCOL-COM](drivers/panasonic.md) | Đã kiểm thử mô phỏng |
 | 5 | [Inovance H3U, H5U, AM600 và AM610](drivers/inovance.md) qua Modbus | Đã kiểm thử mô phỏng |
+| Bổ sung | [Samkoon FGs-16MR, FGs-16MT, FGs-32MT và FAs-32MT-AC-E](drivers/samkoon.md) qua Modbus | Đã kiểm thử mô phỏng |
+| Bổ sung | [Xinje XD3, XD5, XD3E và XD5E](drivers/xinje.md) qua Modbus | Đã kiểm thử mô phỏng |
 | 5 | [Schneider Modicon M221, M241, M251, M262](drivers/schneider.md) qua Modbus | Đã kiểm thử mô phỏng |
 | 5 | [Beckhoff TwinCAT 3 ADS](drivers/beckhoff.md) | Đã kiểm thử mô phỏng |
 | 5 | [FATEK FBs-20MC, FBs-CBE và serial](drivers/fatek.md) | Đã kiểm thử mô phỏng |

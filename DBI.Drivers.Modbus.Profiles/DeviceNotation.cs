@@ -2,6 +2,18 @@ using DBI.Drivers.Core;
 
 namespace DBI.Drivers.Modbus.Profiles;
 
+/// <summary>A contiguous device range with a common Modbus table and access policy.</summary>
+internal readonly record struct DeviceWindow(ModbusArea Table, int Offset, int EndExclusive, int First = 0, bool ReadOnly = false)
+{
+    public ModbusPoint Resolve(string name, int i, bool bit, int units, bool write)
+    {
+        if (units < 1 || i < First || units > EndExclusive - i ||
+            bit != (Table is ModbusArea.Coil or ModbusArea.DiscreteInput) || write && ReadOnly)
+            throw PlcException.Address($"Invalid span, unit or access for {name}.");
+        return new(Table, Offset + (i - First), name + First);
+    }
+}
+
 internal static class DeviceNotation
 {
     public static (string Area, string Suffix) Split(string address)

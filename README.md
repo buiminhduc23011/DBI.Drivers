@@ -1,6 +1,6 @@
 # DBI.Drivers
 
-Thư viện .NET 8 cho PLC, CNC, hệ thống giám sát và Factory I/O. Solution có 23 thư viện, 24 ví dụ chạy độc lập và một project xUnit. Mức kiểm chứng hiện tại là **đã kiểm thử mô phỏng** theo từng chức năng. Chưa có biên bản nghiệm thu phần cứng hoặc lần chạy trên ứng dụng Factory I/O thật.
+Thư viện .NET 8 cho PLC, CNC, hệ thống giám sát và Factory I/O. Solution có 23 thư viện, 25 ví dụ chạy độc lập và một project xUnit. Mức kiểm chứng hiện tại là **đã kiểm thử mô phỏng** theo từng chức năng. Chưa có biên bản nghiệm thu phần cứng hoặc lần chạy trên ứng dụng Factory I/O thật.
 
 ## Chạy thử trong vài phút
 
@@ -45,6 +45,8 @@ Tên module trong bảng cũng là tên thư mục con của `artifacts/drivers/
 | [LS](docs/drivers/ls.md) | XGT FEnet và Cnet theo cú pháp XGB, XGK và XGI | [TCP](samples/LsLoopback) · [Serial giả](samples/CnetLoopback) |
 | [Panasonic](docs/drivers/panasonic.md) | MEWTOCOL-COM cho FP0R, FP-X và FP7 | [Panasonic](samples/PanasonicLoopback) |
 | Modbus.Profiles · [Inovance](docs/drivers/inovance.md) | H3U, H5U, AM600 và AM610 | [Inovance](samples/InovanceLoopback) |
+| Modbus.Profiles · [Samkoon](docs/drivers/samkoon.md) | FGs-16MR, FGs-16MT, FGs-32MT và FAs-32MT-AC-E | [Samkoon và Xinje](samples/SamkoonXinjeLoopback) |
+| Modbus.Profiles · [Xinje](docs/drivers/xinje.md) | XD3, XD5, XD3E và XD5E | [Samkoon và Xinje](samples/SamkoonXinjeLoopback) |
 | Modbus.Profiles · [Schneider](docs/drivers/schneider.md) | Modicon M221, M241, M251 và M262 | [Schneider](samples/SchneiderLoopback) |
 | [Beckhoff](docs/drivers/beckhoff.md) | TwinCAT 3 ADS, symbol, handle và notification sau kết nối lại | [ADS](samples/BeckhoffLoopback) |
 | [Fatek](docs/drivers/fatek.md) | FBs-20MC, serial và FBs-CBE TCP, lệnh 44–47 | [FATEK](samples/FatekLoopback) |

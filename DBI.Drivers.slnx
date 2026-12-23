@@ -22,6 +22,7 @@
     <Project Path="samples/OmronTcpLoopback/OmronTcpLoopback.csproj" />
     <Project Path="samples/OpcUaLoopback/OpcUaLoopback.csproj" />
     <Project Path="samples/PanasonicLoopback/PanasonicLoopback.csproj" />
+    <Project Path="samples/SamkoonXinjeLoopback/SamkoonXinjeLoopback.csproj" />
     <Project Path="samples/SchneiderLoopback/SchneiderLoopback.csproj" />
     <Project Path="samples/SiemensBlocks/SiemensBlocks.csproj" />
   </Folder>
