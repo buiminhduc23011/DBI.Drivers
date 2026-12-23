@@ -220,3 +220,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - Thay ví dụ địa chỉ mạng và cổng thật trong README cũ bằng cổng loopback động hoặc DB mô phỏng. Sửa tên API, kiểu trả về, lưu ý phiên bản và phạm vi đối chiếu. Không đổi code trong bước này.
 - `dotnet pack DBI.Drivers.slnx -c Release --no-build` với thư mục tạm riêng tạo 23 nupkg. `dotnet test tests/DBI.Drivers.Tests -c Release --no-build --filter FullyQualifiedName~LegacyTests` đạt 5 / 0 / 0. `dotnet run --project samples/<tên> -c Release --no-build` cho ModbusLoopback, DeltaLoopback, OmronTcpLoopback và SiemensBlocks đều thành công. Cần kiểm tra nội dung phân phối và DLL phụ thuộc theo RID.
+
+
+### Đóng gói theo runtime
+
+- `scripts/package-drivers.ps1`, `scripts/DriverBuild.ps1` và `scripts/DriverBundle`. Thử nghiệm `-RuntimeIdentifier win-x64` và RID mặc định. Build 0 lỗi và cảnh báo, tạo 23 bộ DLL với 177 file và 23 manifest riêng, 23 nupkg và 4 snupkg. Kiểm tra phiên bản, commit, phụ thuộc, license, notice, tên file, nội dung NuGet và mã SHA-256.
+- `./scripts/package-drivers.ps1 -Check` đạt, `./scripts/package-drivers.ps1 -Test` kiểm tra 15 / 0 / 0 trường hợp lỗi trên bản sao tạm. Tách phiên bản phụ thuộc Beckhoff và OPC UA, không tự ghép. Chưa phát hành, không chứa FOCAS hoặc DLL test. Tiếp theo consumer chỉ dùng DLL và kiểm tra đồng bộ.
