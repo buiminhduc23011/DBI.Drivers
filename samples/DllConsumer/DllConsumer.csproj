@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <BundleRoot Condition="'$(BundleRoot)' == ''">../../artifacts/drivers</BundleRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DBI.Drivers.Core" HintPath="$(BundleRoot)/Mitsubishi/DBI.Drivers.Core.dll" />
+    <Reference Include="DBI.Drivers.McProtocol" HintPath="$(BundleRoot)/Mitsubishi/DBI.Drivers.McProtocol.dll" />
+    <Reference Include="DBI.Drivers.Mitsubishi" HintPath="$(BundleRoot)/Mitsubishi/DBI.Drivers.Mitsubishi.dll" />
+    <Reference Include="DBI.Drivers.FactoryIO" HintPath="$(BundleRoot)/FactoryIO/DBI.Drivers.FactoryIO.dll" />
+    <Reference Include="DBI.Drivers.FactoryIO.Modbus" HintPath="$(BundleRoot)/FactoryIO.Modbus/DBI.Drivers.FactoryIO.Modbus.dll" />
+    <Reference Include="DBI.Drivers.Modbus" HintPath="$(BundleRoot)/FactoryIO.Modbus/DBI.Drivers.Modbus.dll" />
+    <Reference Include="DBI.Drivers.Modbus.Server" HintPath="$(BundleRoot)/FactoryIO.Modbus/DBI.Drivers.Modbus.Server.dll" />
+    <Reference Include="DBI.Drivers.Modbus.Profiles" HintPath="$(BundleRoot)/FactoryIO.Modbus/DBI.Drivers.Modbus.Profiles.dll" />
+    <Reference Include="System.IO.Ports" HintPath="$(BundleRoot)/FactoryIO.Modbus/System.IO.Ports.dll" />
+    <Compile Include="../Fx5uLoopback/Fx5uSimulator.cs" Link="Fx5uSimulator.cs" />
+    <Compile Include="../FactoryIOLoopback/FactoryIOPeer.cs" Link="FactoryIOPeer.cs" />
+  </ItemGroup>
+</Project>

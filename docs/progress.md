@@ -226,3 +226,9 @@ Mọi số liệu dưới đây của chính solution này. Thứ tự số là 
 
 - `scripts/package-drivers.ps1`, `scripts/DriverBuild.ps1` và `scripts/DriverBundle`. Thử nghiệm `-RuntimeIdentifier win-x64` và RID mặc định. Build 0 lỗi và cảnh báo, tạo 23 bộ DLL với 177 file và 23 manifest riêng, 23 nupkg và 4 snupkg. Kiểm tra phiên bản, commit, phụ thuộc, license, notice, tên file, nội dung NuGet và mã SHA-256.
 - `./scripts/package-drivers.ps1 -Check` đạt, `./scripts/package-drivers.ps1 -Test` kiểm tra 15 / 0 / 0 trường hợp lỗi trên bản sao tạm. Tách phiên bản phụ thuộc Beckhoff và OPC UA, không tự ghép. Chưa phát hành, không chứa FOCAS hoặc DLL test. Tiếp theo consumer chỉ dùng DLL và kiểm tra đồng bộ.
+
+
+### Consumer chỉ dùng DLL
+
+- `samples/DllConsumer`, `scripts/test-dll-consumer.ps1`. Dùng HintPath cho các DLL từ Mitsubishi, FactoryIO và FactoryIO.Modbus, không có ProjectReference hoặc PackageReference. Kiểm tra SHA-256 từng DLL copy ra thư mục riêng. Luồng mô phỏng cảm biến qua Web API, FX5U M101, băng tải và AO0 Modbus 2.5 đã chạy thành công.
+- `./scripts/test-dll-consumer.ps1` build 0 lỗi, 0 cảnh báo, kiểm hash và assembly reference trong 23 / 0 / 0 thư mục độc lập. Chưa thử cài ứng dụng bên ngoài. Tiếp theo thử đồng bộ nhiều thư mục giả.
