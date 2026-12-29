@@ -1,11 +1,3 @@
-<p align="center">
-  <img src="docs/images/hero.svg" alt="DBI.Drivers" width="100%">
-</p>
-
-<p align="center"><img alt=".NET 8" src="https://img.shields.io/badge/.NET%208-512BD4?style=for-the-badge&logo=dotnet&logoColor=white"> <img alt="23 libraries" src="https://img.shields.io/badge/23%20libraries-0B1F4B?style=for-the-badge"> <img alt="25 samples" src="https://img.shields.io/badge/25%20samples-059669?style=for-the-badge"> <img alt="DLL · NuGet" src="https://img.shields.io/badge/DLL%20·%20NuGet-F59E0B?style=for-the-badge"></p>
-
----
-
 # DBI.Drivers
 
 **Bộ thư viện .NET 8 giao tiếp PLC, CNC, thiết bị công nghiệp và Factory I/O — thống nhất một mô hình lập trình, kèm ví dụ loopback chạy độc lập không cần phần cứng.**
